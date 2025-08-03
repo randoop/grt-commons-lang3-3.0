@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.reflect;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -54,6 +56,7 @@ public class MethodUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public MethodUtils() {
         super();
     }
@@ -80,6 +83,7 @@ public class MethodUtils {
      * @throws InvocationTargetException wraps an exception thrown by the method invoked
      * @throws IllegalAccessException if the requested method is not accessible via reflection
      */
+    @Impure
     public static Object invokeMethod(Object object, String methodName,
             Object... args) throws NoSuchMethodException,
             IllegalAccessException, InvocationTargetException {
@@ -113,6 +117,7 @@ public class MethodUtils {
      * @throws InvocationTargetException wraps an exception thrown by the method invoked
      * @throws IllegalAccessException if the requested method is not accessible via reflection
      */
+    @Impure
     public static Object invokeMethod(Object object, String methodName,
             Object[] args, Class<?>[] parameterTypes)
             throws NoSuchMethodException, IllegalAccessException,
@@ -151,6 +156,7 @@ public class MethodUtils {
      * @throws IllegalAccessException if the requested method is not accessible
      *  via reflection
      */
+    @Impure
     public static Object invokeExactMethod(Object object, String methodName,
             Object... args) throws NoSuchMethodException,
             IllegalAccessException, InvocationTargetException {
@@ -184,6 +190,7 @@ public class MethodUtils {
      * @throws IllegalAccessException if the requested method is not accessible
      *  via reflection
      */
+    @Impure
     public static Object invokeExactMethod(Object object, String methodName,
             Object[] args, Class<?>[] parameterTypes)
             throws NoSuchMethodException, IllegalAccessException,
@@ -223,6 +230,7 @@ public class MethodUtils {
      * @throws IllegalAccessException if the requested method is not accessible
      *  via reflection
      */
+    @Impure
     public static Object invokeExactStaticMethod(Class<?> cls, String methodName,
             Object[] args, Class<?>[] parameterTypes)
             throws NoSuchMethodException, IllegalAccessException,
@@ -265,6 +273,7 @@ public class MethodUtils {
      * @throws IllegalAccessException if the requested method is not accessible
      *  via reflection
      */
+    @Impure
     public static Object invokeStaticMethod(Class<?> cls, String methodName,
             Object... args) throws NoSuchMethodException,
             IllegalAccessException, InvocationTargetException {
@@ -301,6 +310,7 @@ public class MethodUtils {
      * @throws IllegalAccessException if the requested method is not accessible
      *  via reflection
      */
+    @Impure
     public static Object invokeStaticMethod(Class<?> cls, String methodName,
             Object[] args, Class<?>[] parameterTypes)
             throws NoSuchMethodException, IllegalAccessException,
@@ -338,6 +348,7 @@ public class MethodUtils {
      * @throws IllegalAccessException if the requested method is not accessible
      *  via reflection
      */
+    @Impure
     public static Object invokeExactStaticMethod(Class<?> cls, String methodName,
             Object... args) throws NoSuchMethodException,
             IllegalAccessException, InvocationTargetException {
@@ -364,6 +375,7 @@ public class MethodUtils {
      * @param parameterTypes with these parameters types
      * @return The accessible method
      */
+    @Impure
     public static Method getAccessibleMethod(Class<?> cls, String methodName,
             Class<?>... parameterTypes) {
         try {
@@ -382,6 +394,7 @@ public class MethodUtils {
      * @param method The method that we wish to call
      * @return The accessible method
      */
+    @Impure
     public static Method getAccessibleMethod(Method method) {
         if (!MemberUtils.isAccessible(method)) {
             return null;
@@ -416,6 +429,7 @@ public class MethodUtils {
      * @param parameterTypes The parameter type signatures
      * @return the accessible method or <code>null</code> if not found
      */
+    @Impure
     private static Method getAccessibleMethodFromSuperclass(Class<?> cls,
             String methodName, Class<?>... parameterTypes) {
         Class<?> parentClass = cls.getSuperclass();
@@ -447,6 +461,7 @@ public class MethodUtils {
      * @param parameterTypes The parameter type signatures
      * @return the accessible method or <code>null</code> if not found
      */
+    @Impure
     private static Method getAccessibleMethodFromInterfaceNest(Class<?> cls,
             String methodName, Class<?>... parameterTypes) {
         Method method = null;
@@ -505,6 +520,7 @@ public class MethodUtils {
      * @param parameterTypes find method with most compatible parameters 
      * @return The accessible method
      */
+    @Impure
     public static Method getMatchingAccessibleMethod(Class<?> cls,
             String methodName, Class<?>... parameterTypes) {
         try {

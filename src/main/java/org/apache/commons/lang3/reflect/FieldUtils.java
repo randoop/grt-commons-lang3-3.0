@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.reflect;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 
@@ -40,6 +42,7 @@ public class FieldUtils {
      * This constructor is public to permit tools that require a JavaBean instance
      * to operate.
      */
+    @SideEffectFree
     public FieldUtils() {
         super();
     }
@@ -53,6 +56,7 @@ public class FieldUtils {
      * @return the Field object
      * @throws IllegalArgumentException if the class or field name is null
      */
+    @Impure
     public static Field getField(Class<?> cls, String fieldName) {
         Field field = getField(cls, fieldName, false);
         MemberUtils.setAccessibleWorkaround(field);
@@ -71,6 +75,7 @@ public class FieldUtils {
      * @return the Field object
      * @throws IllegalArgumentException if the class or field name is null
      */
+    @Impure
     public static Field getField(final Class<?> cls, String fieldName, boolean forceAccess) {
         if (cls == null) {
             throw new IllegalArgumentException("The class must not be null");
@@ -137,6 +142,7 @@ public class FieldUtils {
      * @return the Field object
      * @throws IllegalArgumentException if the class or field name is null
      */
+    @Impure
     public static Field getDeclaredField(Class<?> cls, String fieldName) {
         return getDeclaredField(cls, fieldName, false);
     }
@@ -152,6 +158,7 @@ public class FieldUtils {
      * @return the Field object
      * @throws IllegalArgumentException if the class or field name is null
      */
+    @Impure
     public static Field getDeclaredField(Class<?> cls, String fieldName, boolean forceAccess) {
         if (cls == null) {
             throw new IllegalArgumentException("The class must not be null");
@@ -183,6 +190,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null or not static
      * @throws IllegalAccessException if the field is not accessible
      */
+    @Impure
     public static Object readStaticField(Field field) throws IllegalAccessException {
         return readStaticField(field, false);
     }
@@ -196,6 +204,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null or not static
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static Object readStaticField(Field field, boolean forceAccess) throws IllegalAccessException {
         if (field == null) {
             throw new IllegalArgumentException("The field must not be null");
@@ -214,6 +223,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the class is null, the field name is null or if the field could not be found
      * @throws IllegalAccessException if the field is not accessible
      */
+    @Impure
     public static Object readStaticField(Class<?> cls, String fieldName) throws IllegalAccessException {
         return readStaticField(cls, fieldName, false);
     }
@@ -229,6 +239,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the class is null, the field name is null or if the field could not be found
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static Object readStaticField(Class<?> cls, String fieldName, boolean forceAccess)
         throws IllegalAccessException {
         Field field = getField(cls, fieldName, forceAccess);
@@ -249,6 +260,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the class is null, the field name is null or if the field could not be found
      * @throws IllegalAccessException if the field is not accessible
      */
+    @Impure
     public static Object readDeclaredStaticField(Class<?> cls, String fieldName) throws IllegalAccessException {
         return readDeclaredStaticField(cls, fieldName, false);
     }
@@ -266,6 +278,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the class is null, the field name is null or if the field could not be found
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static Object readDeclaredStaticField(Class<?> cls, String fieldName, boolean forceAccess)
             throws IllegalAccessException {
         Field field = getDeclaredField(cls, fieldName, forceAccess);
@@ -284,6 +297,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null
      * @throws IllegalAccessException if the field is not accessible
      */
+    @Impure
     public static Object readField(Field field, Object target) throws IllegalAccessException {
         return readField(field, target, false);
     }
@@ -298,6 +312,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static Object readField(Field field, Object target, boolean forceAccess) throws IllegalAccessException {
         if (field == null) {
             throw new IllegalArgumentException("The field must not be null");
@@ -318,6 +333,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the class or field name is null
      * @throws IllegalAccessException if the named field is not public
      */
+    @Impure
     public static Object readField(Object target, String fieldName) throws IllegalAccessException {
         return readField(target, fieldName, false);
     }
@@ -333,6 +349,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the class or field name is null
      * @throws IllegalAccessException if the named field is not made accessible
      */
+    @Impure
     public static Object readField(Object target, String fieldName, boolean forceAccess) throws IllegalAccessException {
         if (target == null) {
             throw new IllegalArgumentException("target object must not be null");
@@ -354,6 +371,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the class or field name is null
      * @throws IllegalAccessException if the named field is not public
      */
+    @Impure
     public static Object readDeclaredField(Object target, String fieldName) throws IllegalAccessException {
         return readDeclaredField(target, fieldName, false);
     }
@@ -371,6 +389,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if <code>target</code> or <code>fieldName</code> is null
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static Object readDeclaredField(Object target, String fieldName, boolean forceAccess)
         throws IllegalAccessException {
         if (target == null) {
@@ -392,6 +411,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null or not static
      * @throws IllegalAccessException if the field is not public or is final
      */
+    @Impure
     public static void writeStaticField(Field field, Object value) throws IllegalAccessException {
         writeStaticField(field, value, false);
     }
@@ -406,6 +426,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null or not static
      * @throws IllegalAccessException if the field is not made accessible or is final
      */
+    @Impure
     public static void writeStaticField(Field field, Object value, boolean forceAccess) throws IllegalAccessException {
         if (field == null) {
             throw new IllegalArgumentException("The field must not be null");
@@ -424,6 +445,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field cannot be located or is not static
      * @throws IllegalAccessException if the field is not public or is final
      */
+    @Impure
     public static void writeStaticField(Class<?> cls, String fieldName, Object value) throws IllegalAccessException {
         writeStaticField(cls, fieldName, value, false);
     }
@@ -439,6 +461,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field cannot be located or is not static
      * @throws IllegalAccessException if the field is not made accessible or is final
      */
+    @Impure
     public static void writeStaticField(Class<?> cls, String fieldName, Object value, boolean forceAccess)
             throws IllegalAccessException {
         Field field = getField(cls, fieldName, forceAccess);
@@ -457,6 +480,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field cannot be located or is not static
      * @throws IllegalAccessException if the field is not public or is final
      */
+    @Impure
     public static void writeDeclaredStaticField(Class<?> cls, String fieldName, Object value)
             throws IllegalAccessException {
         writeDeclaredStaticField(cls, fieldName, value, false);
@@ -473,6 +497,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field cannot be located or is not static
      * @throws IllegalAccessException if the field is not made accessible or is final
       */
+    @Impure
     public static void writeDeclaredStaticField(Class<?> cls, String fieldName, Object value, boolean forceAccess)
             throws IllegalAccessException {
         Field field = getDeclaredField(cls, fieldName, forceAccess);
@@ -491,6 +516,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null
      * @throws IllegalAccessException if the field is not accessible or is final
      */
+    @Impure
     public static void writeField(Field field, Object target, Object value) throws IllegalAccessException {
         writeField(field, target, value, false);
     }
@@ -506,6 +532,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if the field is null
      * @throws IllegalAccessException if the field is not made accessible or is final
      */
+    @Impure
     public static void writeField(Field field, Object target, Object value, boolean forceAccess)
         throws IllegalAccessException {
         if (field == null) {
@@ -527,6 +554,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if <code>target</code> or <code>fieldName</code> is null
      * @throws IllegalAccessException if the field is not accessible
      */
+    @Impure
     public static void writeField(Object target, String fieldName, Object value) throws IllegalAccessException {
         writeField(target, fieldName, value, false);
     }
@@ -542,6 +570,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if <code>target</code> or <code>fieldName</code> is null
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static void writeField(Object target, String fieldName, Object value, boolean forceAccess)
             throws IllegalAccessException {
         if (target == null) {
@@ -564,6 +593,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if <code>target</code> or <code>fieldName</code> is null
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static void writeDeclaredField(Object target, String fieldName, Object value) throws IllegalAccessException {
         writeDeclaredField(target, fieldName, value, false);
     }
@@ -579,6 +609,7 @@ public class FieldUtils {
      * @throws IllegalArgumentException if <code>target</code> or <code>fieldName</code> is null
      * @throws IllegalAccessException if the field is not made accessible
      */
+    @Impure
     public static void writeDeclaredField(Object target, String fieldName, Object value, boolean forceAccess)
             throws IllegalAccessException {
         if (target == null) {

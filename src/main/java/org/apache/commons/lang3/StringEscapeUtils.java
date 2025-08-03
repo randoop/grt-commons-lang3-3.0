@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -150,6 +152,7 @@ public class StringEscapeUtils {
         private static final char[] CSV_SEARCH_CHARS = 
             new char[] {CSV_DELIMITER, CSV_QUOTE, CharUtils.CR, CharUtils.LF};
 
+        @Impure
         @Override
         public int translate(CharSequence input, int index, Writer out) throws IOException {
 
@@ -273,6 +276,7 @@ public class StringEscapeUtils {
         private static final char[] CSV_SEARCH_CHARS = 
             new char[] {CSV_DELIMITER, CSV_QUOTE, CharUtils.CR, CharUtils.LF};
 
+        @Impure
         @Override
         public int translate(CharSequence input, int index, Writer out) throws IOException {
 
@@ -310,6 +314,7 @@ public class StringEscapeUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public StringEscapeUtils() {
       super();
     }
@@ -337,6 +342,7 @@ public class StringEscapeUtils {
      * @param input  String to escape values in, may be null
      * @return String with escaped values, {@code null} if null string input
      */
+    @Impure
     public static final String escapeJava(String input) {
         return ESCAPE_JAVA.translate(input);
     }
@@ -366,6 +372,7 @@ public class StringEscapeUtils {
      *
      * @since 3.0
      */
+    @Impure
     public static final String escapeEcmaScript(String input) {
         return ESCAPE_ECMASCRIPT.translate(input);
     }
@@ -379,6 +386,7 @@ public class StringEscapeUtils {
      * @param input  the {@code String} to unescape, may be null
      * @return a new unescaped {@code String}, {@code null} if null string input
      */
+    @Impure
     public static final String unescapeJava(String input) {
         return UNESCAPE_JAVA.translate(input);
     }
@@ -396,6 +404,7 @@ public class StringEscapeUtils {
      *
      * @since 3.0
      */
+    @Impure
     public static final String unescapeEcmaScript(String input) {
         return UNESCAPE_ECMASCRIPT.translate(input);
     }
@@ -429,6 +438,7 @@ public class StringEscapeUtils {
      * 
      * @since 3.0
      */
+    @Impure
     public static final String escapeHtml4(String input) {
         return ESCAPE_HTML4.translate(input);
     }
@@ -442,6 +452,7 @@ public class StringEscapeUtils {
      * 
      * @since 3.0
      */
+    @Impure
     public static final String escapeHtml3(String input) {
         return ESCAPE_HTML3.translate(input);
     }
@@ -464,6 +475,7 @@ public class StringEscapeUtils {
      * 
      * @since 3.0
      */
+    @Impure
     public static final String unescapeHtml4(String input) {
         return UNESCAPE_HTML4.translate(input);
     }
@@ -478,6 +490,7 @@ public class StringEscapeUtils {
      * 
      * @since 3.0
      */
+    @Impure
     public static final String unescapeHtml3(String input) {
         return UNESCAPE_HTML3.translate(input);
     }
@@ -502,6 +515,7 @@ public class StringEscapeUtils {
      * @return a new escaped {@code String}, {@code null} if null string input
      * @see #unescapeXml(java.lang.String)
      */
+    @Impure
     public static final String escapeXml(String input) {
         return ESCAPE_XML.translate(input);
     }
@@ -523,6 +537,7 @@ public class StringEscapeUtils {
      * @return a new unescaped {@code String}, {@code null} if null string input
      * @see #escapeXml(String)
      */
+    @Impure
     public static final String unescapeXml(String input) {
         return UNESCAPE_XML.translate(input);
     }
@@ -552,6 +567,7 @@ public class StringEscapeUtils {
      * newline or double quote, {@code null} if null string input
      * @since 2.4
      */
+    @Impure
     public static final String escapeCsv(String input) {
         return ESCAPE_CSV.translate(input);
     }
@@ -578,6 +594,7 @@ public class StringEscapeUtils {
      * quotes unescaped, {@code null} if null string input
      * @since 2.4
      */
+    @Impure
     public static final String unescapeCsv(String input) {
         return UNESCAPE_CSV.translate(input);
     }

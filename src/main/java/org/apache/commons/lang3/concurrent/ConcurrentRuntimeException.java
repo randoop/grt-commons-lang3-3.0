@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.concurrent;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * <p>
@@ -43,6 +45,7 @@ public class ConcurrentRuntimeException extends RuntimeException {
      * Creates a new, uninitialized instance of {@code
      * ConcurrentRuntimeException}.
      */
+    @SideEffectFree
     protected ConcurrentRuntimeException() {
         super();
     }
@@ -54,6 +57,8 @@ public class ConcurrentRuntimeException extends RuntimeException {
      * @param cause the cause of this exception
      * @throws IllegalArgumentException if the cause is not a checked exception
      */
+    @SideEffectFree
+    @Impure
     public ConcurrentRuntimeException(Throwable cause) {
         super(ConcurrentUtils.checkedException(cause));
     }
@@ -66,6 +71,8 @@ public class ConcurrentRuntimeException extends RuntimeException {
      * @param cause the cause of this exception
      * @throws IllegalArgumentException if the cause is not a checked exception
      */
+    @SideEffectFree
+    @Impure
     public ConcurrentRuntimeException(String msg, Throwable cause) {
         super(msg, ConcurrentUtils.checkedException(cause));
     }

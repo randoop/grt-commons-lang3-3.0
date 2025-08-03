@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Pure;
 import java.text.Format;
 import java.util.Locale;
 
@@ -37,6 +38,7 @@ public interface FormatFactory {
      * @param locale The locale, may be null
      * @return The format instance
      */
+    @Pure
     Format getFormat(String name, String arguments, Locale locale);
 
 }

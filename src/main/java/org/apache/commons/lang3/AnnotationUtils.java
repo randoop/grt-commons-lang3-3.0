@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -68,6 +70,7 @@ public class AnnotationUtils {
         /**
          * {@inheritDoc}
          */
+        @Impure
         @Override
         protected String getShortClassName(java.lang.Class<?> cls) {
             Class<? extends Annotation> annotationType = null;
@@ -87,6 +90,7 @@ public class AnnotationUtils {
         /**
          * {@inheritDoc}
          */
+        @Impure
         @Override
         protected void appendDetail(StringBuffer buffer, String fieldName, Object value) {
             if (value instanceof Annotation) {
@@ -119,6 +123,7 @@ public class AnnotationUtils {
      * @return {@code true} if the two annotations are {@code equal} or both
      * {@code null}
      */
+    @Impure
     public static boolean equals(Annotation a1, Annotation a2) {
         if (a1 == a2) {
             return true;
@@ -164,6 +169,7 @@ public class AnnotationUtils {
      * @throws IllegalStateException if an annotation method invocation returns
      * {@code null}
      */
+    @Impure
     public static int hashCode(Annotation a) {
         int result = 0;
         Class<? extends Annotation> type = a.annotationType();
@@ -192,6 +198,7 @@ public class AnnotationUtils {
      * @return the standard string representation of an annotation, not
      * {@code null}
      */
+    @Impure
     public static String toString(final Annotation a) {
         ToStringBuilder builder = new ToStringBuilder(a, TO_STRING_STYLE);
         for (Method m : a.annotationType().getDeclaredMethods()) {
@@ -220,6 +227,7 @@ public class AnnotationUtils {
      * @param type the type to check, {@code null}
      * @return {@code true} if the type is a valid type to use in an annotation
      */
+    @Pure
     public static boolean isValidAnnotationMemberType(Class<?> type) {
         if (type == null) {
             return false;
@@ -239,6 +247,7 @@ public class AnnotationUtils {
      * @param value the value of the member
      * @return a hash code for this member
      */
+    @Impure
     private static int hashMember(String name, Object value) {
         int part1 = name.hashCode() * 127;
         if (value.getClass().isArray()) {
@@ -260,6 +269,7 @@ public class AnnotationUtils {
      * @param o2 the second object
      * @return a flag whether these objects are equal
      */
+    @Impure
     private static boolean memberEquals(Class<?> type, Object o1, Object o2) {
         if (o1 == o2) {
             return true;
@@ -284,6 +294,7 @@ public class AnnotationUtils {
      * @param o2 the second object
      * @return a flag whether these objects are equal
      */
+    @Impure
     private static boolean arrayMemberEquals(Class<?> componentType, Object o1, Object o2) {
         if (componentType.isAnnotation()) {
             return annotationArrayMemberEquals((Annotation[]) o1, (Annotation[]) o2);
@@ -322,6 +333,7 @@ public class AnnotationUtils {
      * @param a2 the second array
      * @return a flag whether these arrays are equal
      */
+    @Impure
     private static boolean annotationArrayMemberEquals(Annotation[] a1, Annotation[] a2) {
         if (a1.length != a2.length) {
             return false;
@@ -341,6 +353,7 @@ public class AnnotationUtils {
      * @param o the array
      * @return a hash code for the specified array
      */
+    @Pure
     private static int arrayMemberHash(Class<?> componentType, Object o) {
         if (componentType.equals(Byte.TYPE)) {
             return Arrays.hashCode((byte[]) o);

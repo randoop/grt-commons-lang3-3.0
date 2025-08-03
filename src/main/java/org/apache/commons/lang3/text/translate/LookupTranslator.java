@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.HashMap;
@@ -37,6 +38,7 @@ public class LookupTranslator extends CharSequenceTranslator {
      *
      * @param lookup CharSequence[][] table of size [*][2]
      */
+    @Impure
     public LookupTranslator(CharSequence[]... lookup) {
         lookupMap = new HashMap<CharSequence, CharSequence>();
         int _shortest = Integer.MAX_VALUE;
@@ -60,6 +62,7 @@ public class LookupTranslator extends CharSequenceTranslator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public int translate(CharSequence input, int index, Writer out) throws IOException {
         int max = longest;

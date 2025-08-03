@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -98,6 +101,7 @@ public abstract class BackgroundInitializer<T> implements
      * Creates a new instance of {@code BackgroundInitializer}. No external
      * {@code ExecutorService} is used.
      */
+    @Impure
     protected BackgroundInitializer() {
         this(null);
     }
@@ -112,6 +116,7 @@ public abstract class BackgroundInitializer<T> implements
      * @param exec an external {@code ExecutorService} to be used for task
      * execution
      */
+    @Impure
     protected BackgroundInitializer(ExecutorService exec) {
         setExternalExecutor(exec);
     }
@@ -121,6 +126,7 @@ public abstract class BackgroundInitializer<T> implements
      *
      * @return the {@code ExecutorService}
      */
+    @Pure
     public final synchronized ExecutorService getExternalExecutor() {
         return externalExecutor;
     }
@@ -132,6 +138,7 @@ public abstract class BackgroundInitializer<T> implements
      * @return a flag whether the {@link #start()} method has already been
      * called
      */
+    @Pure
     public synchronized boolean isStarted() {
         return future != null;
     }
@@ -150,6 +157,7 @@ public abstract class BackgroundInitializer<T> implements
      * @throws IllegalStateException if this initializer has already been
      * started
      */
+    @Impure
     public final synchronized void setExternalExecutor(
             ExecutorService externalExecutor) {
         if (isStarted()) {
@@ -170,6 +178,7 @@ public abstract class BackgroundInitializer<T> implements
      *
      * @return a flag whether the initializer could be started successfully
      */
+    @Impure
     public synchronized boolean start() {
         // Not yet started?
         if (!isStarted()) {
@@ -206,6 +215,7 @@ public abstract class BackgroundInitializer<T> implements
      * background processing
      * @throws IllegalStateException if {@link #start()} has not been called
      */
+    @Impure
     public T get() throws ConcurrentException {
         try {
             return getFuture().get();
@@ -227,6 +237,7 @@ public abstract class BackgroundInitializer<T> implements
      * @return the {@code Future} object wrapped by this initializer
      * @throws IllegalStateException if {@link #start()} has not been called
      */
+    @Pure
     public synchronized Future<T> getFuture() {
         if (future == null) {
             throw new IllegalStateException("start() must be called first!");
@@ -244,6 +255,7 @@ public abstract class BackgroundInitializer<T> implements
      *
      * @return the {@code ExecutorService} for executing the background task
      */
+    @Pure
     protected synchronized final ExecutorService getActiveExecutor() {
         return executor;
     }
@@ -259,6 +271,7 @@ public abstract class BackgroundInitializer<T> implements
      *
      * @return the number of background tasks required by this initializer
      */
+    @Impure
     protected int getTaskCount() {
         return 1;
     }
@@ -273,6 +286,7 @@ public abstract class BackgroundInitializer<T> implements
      * @return a result object
      * @throws Exception if an error occurs
      */
+    @Impure
     protected abstract T initialize() throws Exception;
 
     /**
@@ -286,6 +300,8 @@ public abstract class BackgroundInitializer<T> implements
      * task
      * @return a task for the background initialization
      */
+    @SideEffectFree
+    @Impure
     private Callable<T> createTask(ExecutorService execDestroy) {
         return new InitializationTask(execDestroy);
     }
@@ -296,6 +312,7 @@ public abstract class BackgroundInitializer<T> implements
      *
      * @return the {@code ExecutorService} to be used
      */
+    @Impure
     private ExecutorService createExecutor() {
         return Executors.newFixedThreadPool(getTaskCount());
     }
@@ -310,6 +327,7 @@ public abstract class BackgroundInitializer<T> implements
          *
          * @param exec the {@code ExecutorService}
          */
+        @SideEffectFree
         public InitializationTask(ExecutorService exec) {
             execFinally = exec;
         }
@@ -320,6 +338,7 @@ public abstract class BackgroundInitializer<T> implements
          * @return the result object
          * @throws Exception if an error occurs
          */
+        @Impure
         public T call() throws Exception {
             try {
                 return initialize();

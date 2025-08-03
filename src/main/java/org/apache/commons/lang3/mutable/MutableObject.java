@@ -17,6 +17,9 @@
 
 package org.apache.commons.lang3.mutable;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 /**
@@ -40,6 +43,7 @@ public class MutableObject<T> implements Mutable<T>, Serializable {
     /**
      * Constructs a new MutableObject with the default value of <code>null</code>.
      */
+    @SideEffectFree
     public MutableObject() {
         super();
     }
@@ -49,6 +53,7 @@ public class MutableObject<T> implements Mutable<T>, Serializable {
      * 
      * @param value  the initial value to store
      */
+    @SideEffectFree
     public MutableObject(T value) {
         super();
         this.value = value;
@@ -60,6 +65,7 @@ public class MutableObject<T> implements Mutable<T>, Serializable {
      * 
      * @return the value, may be null
      */
+    @Pure
     public T getValue() {
         return this.value;
     }
@@ -69,6 +75,7 @@ public class MutableObject<T> implements Mutable<T>, Serializable {
      * 
      * @param value  the value to set
      */
+    @Impure
     public void setValue(T value) {
         this.value = value;
     }
@@ -86,6 +93,7 @@ public class MutableObject<T> implements Mutable<T>, Serializable {
      *          <code>true</code> if the objects have equivalent <code>value</code> fields;
      *          <code>false</code> otherwise.
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj == null) {
@@ -107,6 +115,7 @@ public class MutableObject<T> implements Mutable<T>, Serializable {
      * 
      * @return the value's hash code or <code>0</code> if the value is <code>null</code>.
      */
+    @Pure
     @Override
     public int hashCode() {
         return value == null ? 0 : value.hashCode();
@@ -118,6 +127,7 @@ public class MutableObject<T> implements Mutable<T>, Serializable {
      * 
      * @return the mutable value as a string
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return value == null ? "null" : value.toString();

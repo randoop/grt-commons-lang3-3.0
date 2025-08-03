@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.IOException;
 import java.io.Writer;
 import java.util.Arrays;
@@ -53,6 +55,7 @@ public class NumericEntityUnescaper extends CharSequenceTranslator {
      *
      * @param options to apply to this unescaper
      */
+    @Impure
     public NumericEntityUnescaper(OPTION... options) {
         if(options.length > 0) {
             this.options = EnumSet.copyOf(Arrays.asList(options));
@@ -67,6 +70,7 @@ public class NumericEntityUnescaper extends CharSequenceTranslator {
      * @param option to check state of
      * @return whether the option is set
      */
+    @Pure
     public boolean isSet(OPTION option) { 
         return (options == null) ? false : options.contains(option);
     }
@@ -74,6 +78,7 @@ public class NumericEntityUnescaper extends CharSequenceTranslator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public int translate(CharSequence input, int index, Writer out) throws IOException {
         int seqEnd = input.length();

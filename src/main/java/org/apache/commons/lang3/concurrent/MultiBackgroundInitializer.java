@@ -16,6 +16,10 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -104,6 +108,7 @@ public class MultiBackgroundInitializer
     /**
      * Creates a new instance of {@code MultiBackgroundInitializer}.
      */
+    @Impure
     public MultiBackgroundInitializer() {
         super();
     }
@@ -115,6 +120,7 @@ public class MultiBackgroundInitializer
      * @param exec the {@code ExecutorService} for executing the background
      * tasks
      */
+    @Impure
     public MultiBackgroundInitializer(ExecutorService exec) {
         super(exec);
     }
@@ -131,6 +137,7 @@ public class MultiBackgroundInitializer
      * @throws IllegalArgumentException if a required parameter is missing
      * @throws IllegalStateException if {@code start()} has already been called
      */
+    @Impure
     public void addInitializer(String name, BackgroundInitializer<?> init) {
         if (name == null) {
             throw new IllegalArgumentException(
@@ -160,6 +167,7 @@ public class MultiBackgroundInitializer
      *
      * @return the number of tasks required for background processing
      */
+    @Impure
     @Override
     protected int getTaskCount() {
         int result = 1;
@@ -181,6 +189,7 @@ public class MultiBackgroundInitializer
      * @return the results object
      * @throws Exception if an error occurs
      */
+    @Impure
     @Override
     protected MultiBackgroundInitializerResults initialize() throws Exception {
         Map<String, BackgroundInitializer<?>> inits;
@@ -243,6 +252,7 @@ public class MultiBackgroundInitializer
          * @param results the result objects
          * @param excepts the exceptions
          */
+        @SideEffectFree
         private MultiBackgroundInitializerResults(
                 Map<String, BackgroundInitializer<?>> inits,
                 Map<String, Object> results,
@@ -260,6 +270,8 @@ public class MultiBackgroundInitializer
          * @return the {@code BackgroundInitializer} with this name
          * @throws NoSuchElementException if the name cannot be resolved
          */
+        @Deterministic
+        @Impure
         public BackgroundInitializer<?> getInitializer(String name) {
             return checkName(name);
         }
@@ -276,6 +288,8 @@ public class MultiBackgroundInitializer
          * BackgroundInitializer}
          * @throws NoSuchElementException if the name cannot be resolved
          */
+        @Deterministic
+        @Impure
         public Object getResultObject(String name) {
             checkName(name);
             return resultObjects.get(name);
@@ -289,6 +303,8 @@ public class MultiBackgroundInitializer
          * @return a flag whether this initializer caused an exception
          * @throws NoSuchElementException if the name cannot be resolved
          */
+        @Deterministic
+        @Impure
         public boolean isException(String name) {
             checkName(name);
             return exceptions.containsKey(name);
@@ -304,6 +320,8 @@ public class MultiBackgroundInitializer
          * @return the exception thrown by this initializer
          * @throws NoSuchElementException if the name cannot be resolved
          */
+        @Deterministic
+        @Impure
         public ConcurrentException getException(String name) {
             checkName(name);
             return exceptions.get(name);
@@ -316,6 +334,7 @@ public class MultiBackgroundInitializer
          * @return an (unmodifiable) set with the names of the managed {@code
          * BackgroundInitializer} objects
          */
+        @SideEffectFree
         public Set<String> initializerNames() {
             return Collections.unmodifiableSet(initializers.keySet());
         }
@@ -326,6 +345,7 @@ public class MultiBackgroundInitializer
          *
          * @return a flag whether the initialization was successful
          */
+        @Pure
         public boolean isSuccessful() {
             return exceptions.isEmpty();
         }
@@ -339,6 +359,7 @@ public class MultiBackgroundInitializer
          * @return the initializer with this name
          * @throws NoSuchElementException if the name is unknown
          */
+        @Deterministic
         private BackgroundInitializer<?> checkName(String name) {
             BackgroundInitializer<?> init = initializers.get(name);
             if (init == null) {

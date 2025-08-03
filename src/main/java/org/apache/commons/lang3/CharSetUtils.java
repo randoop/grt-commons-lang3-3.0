@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * <p>Operations on {@code CharSet} instances.</p>
@@ -37,6 +40,7 @@ public class CharSetUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public CharSetUtils() {
       super();
     }
@@ -61,6 +65,7 @@ public class CharSetUtils {
      * @param set  the character set to use for manipulation, may be null
      * @return the modified String, {@code null} if null string input
      */
+    @Impure
     public static String squeeze(String str, String... set) {
         if (StringUtils.isEmpty(str) || deepEmpty(set)) {
             return str;
@@ -103,6 +108,7 @@ public class CharSetUtils {
      * @param set  String[] set of characters to count, may be null
      * @return the character count, zero if null string input
      */
+    @Impure
     public static int count(String str, String... set) {
         if (StringUtils.isEmpty(str) || deepEmpty(set)) {
             return 0;
@@ -138,6 +144,7 @@ public class CharSetUtils {
      * @return the modified String, {@code null} if null string input
      * @since 2.0
      */
+    @Impure
     public static String keep(String str, String... set) {
         if (str == null) {
             return null;
@@ -168,6 +175,7 @@ public class CharSetUtils {
      * @param set  String[] set of characters to delete, may be null
      * @return the modified String, {@code null} if null string input
      */
+    @Impure
     public static String delete(String str, String... set) {
         if (StringUtils.isEmpty(str) || deepEmpty(set)) {
             return str;
@@ -184,6 +192,7 @@ public class CharSetUtils {
      * @param expect whether to evaluate on match, or non-match
      * @return the modified String, not null
      */
+    @Impure
     private static String modify(String str, String[] set, boolean expect) {
         CharSet chars = CharSet.getInstance(set);
         StringBuilder buffer = new StringBuilder(str.length());
@@ -204,6 +213,8 @@ public class CharSetUtils {
      * @param strings String[] whose elements are being checked for emptiness
      * @return whether or not the String is empty
      */
+    @Pure
+    @Impure
     private static boolean deepEmpty(String[] strings) {
         if (strings != null) {
             for (String s : strings) {

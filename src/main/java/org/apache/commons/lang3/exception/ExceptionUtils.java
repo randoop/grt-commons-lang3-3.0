@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -72,6 +74,7 @@ public class ExceptionUtils {
      * normally necessary.
      * </p>
      */
+    @SideEffectFree
     public ExceptionUtils() {
         super();
     }
@@ -86,6 +89,8 @@ public class ExceptionUtils {
      * @since 3.0
      * @deprecated This feature will be removed in Lang 4.0
      */
+    @SideEffectFree
+    @Impure
     @Deprecated
     public static String[] getDefaultCauseMethodNames() {
         return ArrayUtils.clone(CAUSE_METHOD_NAMES);
@@ -119,6 +124,7 @@ public class ExceptionUtils {
      * @since 1.0
      * @deprecated This feature will be removed in Lang 4.0
      */
+    @Impure
     @Deprecated
     public static Throwable getCause(Throwable throwable) {
         return getCause(throwable, CAUSE_METHOD_NAMES);
@@ -137,6 +143,7 @@ public class ExceptionUtils {
      * @since 1.0
      * @deprecated This feature will be removed in Lang 4.0
      */
+    @Impure
     @Deprecated
     public static Throwable getCause(Throwable throwable, String[] methodNames) {
         if (throwable == null) {
@@ -176,6 +183,7 @@ public class ExceptionUtils {
      * @return the root cause of the <code>Throwable</code>,
      *  <code>null</code> if none found or null throwable input
      */
+    @Impure
     public static Throwable getRootCause(Throwable throwable) {
         List<Throwable> list = getThrowableList(throwable);
         return (list.size() < 2 ? null : (Throwable)list.get(list.size() - 1));
@@ -189,6 +197,7 @@ public class ExceptionUtils {
      * @return the wrapped exception, or <code>null</code> if not found
      */
     // TODO: Remove in Lang 4.0
+    @Impure
     private static Throwable getCauseUsingMethodName(Throwable throwable, String methodName) {
         Method method = null;
         try {
@@ -230,6 +239,7 @@ public class ExceptionUtils {
      * @param throwable  the throwable to inspect, may be null
      * @return the count of throwables, zero if null input
      */
+    @Impure
     public static int getThrowableCount(Throwable throwable) {
         return getThrowableList(throwable).size();
     }
@@ -253,6 +263,7 @@ public class ExceptionUtils {
      * @param throwable  the throwable to inspect, may be null
      * @return the array of throwables, never null
      */
+    @Impure
     public static Throwable[] getThrowables(Throwable throwable) {
         List<Throwable> list = getThrowableList(throwable);
         return list.toArray(new Throwable[list.size()]);
@@ -277,6 +288,7 @@ public class ExceptionUtils {
      * @return the list of throwables, never null
      * @since Commons Lang 2.2
      */
+    @Impure
     public static List<Throwable> getThrowableList(Throwable throwable) {
         List<Throwable> list = new ArrayList<Throwable>();
         while (throwable != null && list.contains(throwable) == false) {
@@ -301,6 +313,7 @@ public class ExceptionUtils {
      * @param clazz  the class to search for, subclasses do not match, null returns -1
      * @return the index into the throwable chain, -1 if no match or null input
      */
+    @Impure
     public static int indexOfThrowable(Throwable throwable, Class<?> clazz) {
         return indexOf(throwable, clazz, 0, false);
     }
@@ -324,6 +337,7 @@ public class ExceptionUtils {
      *  negative treated as zero, larger than chain size returns -1
      * @return the index into the throwable chain, -1 if no match or null input
      */
+    @Impure
     public static int indexOfThrowable(Throwable throwable, Class<?> clazz, int fromIndex) {
         return indexOf(throwable, clazz, fromIndex, false);
     }
@@ -344,6 +358,7 @@ public class ExceptionUtils {
      * @return the index into the throwable chain, -1 if no match or null input
      * @since 2.1
      */
+    @Impure
     public static int indexOfType(Throwable throwable, Class<?> type) {
         return indexOf(throwable, type, 0, true);
     }
@@ -368,6 +383,7 @@ public class ExceptionUtils {
      * @return the index into the throwable chain, -1 if no match or null input
      * @since 2.1
      */
+    @Impure
     public static int indexOfType(Throwable throwable, Class<?> type, int fromIndex) {
         return indexOf(throwable, type, fromIndex, true);
     }
@@ -383,6 +399,7 @@ public class ExceptionUtils {
      * using references
      * @return index of the <code>type</code> within throwables nested withing the specified <code>throwable</code>
      */
+    @Impure
     private static int indexOf(Throwable throwable, Class<?> type, int fromIndex, boolean subclass) {
         if (throwable == null || type == null) {
             return -1;
@@ -429,6 +446,7 @@ public class ExceptionUtils {
      * @param throwable  the throwable to output
      * @since 2.0
      */
+    @Impure
     public static void printRootCauseStackTrace(Throwable throwable) {
         printRootCauseStackTrace(throwable, System.err);
     }
@@ -452,6 +470,7 @@ public class ExceptionUtils {
      * @throws IllegalArgumentException if the stream is <code>null</code>
      * @since 2.0
      */
+    @Impure
     public static void printRootCauseStackTrace(Throwable throwable, PrintStream stream) {
         if (throwable == null) {
             return;
@@ -485,6 +504,7 @@ public class ExceptionUtils {
      * @throws IllegalArgumentException if the writer is <code>null</code>
      * @since 2.0
      */
+    @Impure
     public static void printRootCauseStackTrace(Throwable throwable, PrintWriter writer) {
         if (throwable == null) {
             return;
@@ -513,6 +533,7 @@ public class ExceptionUtils {
      * @return an array of stack trace frames, never null
      * @since 2.0
      */
+    @Impure
     public static String[] getRootCauseStackTrace(Throwable throwable) {
         if (throwable == null) {
             return ArrayUtils.EMPTY_STRING_ARRAY;
@@ -547,6 +568,7 @@ public class ExceptionUtils {
      * @throws IllegalArgumentException if either argument is null
      * @since 2.0
      */
+    @Impure
     public static void removeCommonFrames(List<String> causeFrames, List<String> wrapperFrames) {
         if (causeFrames == null || wrapperFrames == null) {
             throw new IllegalArgumentException("The List must not be null");
@@ -579,6 +601,7 @@ public class ExceptionUtils {
      * @return the stack trace as generated by the exception's
      *  <code>printStackTrace(PrintWriter)</code> method
      */
+    @Impure
     public static String getStackTrace(Throwable throwable) {
         StringWriter sw = new StringWriter();
         PrintWriter pw = new PrintWriter(sw, true);
@@ -599,6 +622,7 @@ public class ExceptionUtils {
      * @param throwable  the <code>Throwable</code> to examine, may be null
      * @return an array of strings describing each stack frame, never null
      */
+    @Impure
     public static String[] getStackFrames(Throwable throwable) {
         if (throwable == null) {
             return ArrayUtils.EMPTY_STRING_ARRAY;
@@ -615,6 +639,7 @@ public class ExceptionUtils {
      * @param stackTrace  a stack trace String
      * @return an array where each element is a line from the argument
      */
+    @Impure
     static String[] getStackFrames(String stackTrace) {
         String linebreak = SystemUtils.LINE_SEPARATOR;
         StringTokenizer frames = new StringTokenizer(stackTrace, linebreak);
@@ -637,6 +662,7 @@ public class ExceptionUtils {
      * @param t is any throwable
      * @return List of stack frames
      */
+    @Impure
     static List<String> getStackFrameList(Throwable t) {
         String stackTrace = getStackTrace(t);
         String linebreak = SystemUtils.LINE_SEPARATOR;
@@ -668,6 +694,7 @@ public class ExceptionUtils {
      * @return the message, non-null
      * @since Commons Lang 2.2
      */
+    @Impure
     public static String getMessage(Throwable th) {
         if (th == null) {
             return "";
@@ -688,6 +715,7 @@ public class ExceptionUtils {
      * @return the message, non-null
      * @since Commons Lang 2.2
      */
+    @Impure
     public static String getRootCauseMessage(Throwable th) {
         Throwable root = ExceptionUtils.getRootCause(th);
         root = (root == null ? th : root);

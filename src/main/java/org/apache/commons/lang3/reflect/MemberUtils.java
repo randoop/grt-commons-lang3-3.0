@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.reflect;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Member;
 import java.lang.reflect.Modifier;
@@ -51,6 +53,7 @@ abstract class MemberUtils {
      * accepted.
      * @param o the AccessibleObject to set as accessible
      */
+    @Impure
     static void setAccessibleWorkaround(AccessibleObject o) {
         if (o == null || o.isAccessible()) {
             return;
@@ -71,6 +74,7 @@ abstract class MemberUtils {
      * @param modifiers to test
      * @return true unless package/protected/private modifier detected
      */
+    @Pure
     static boolean isPackageAccess(int modifiers) {
         return (modifiers & ACCESS_TEST) == 0;
     }
@@ -80,6 +84,7 @@ abstract class MemberUtils {
      * @param m Member to check
      * @return true if <code>m</code> is accessible
      */
+    @Impure
     static boolean isAccessible(Member m) {
         return m != null && Modifier.isPublic(m.getModifiers()) && !m.isSynthetic();
     }
@@ -96,6 +101,8 @@ abstract class MemberUtils {
      * <code>left</code>/<code>right</code>
      * @return int consistent with <code>compare</code> semantics
      */
+    @Pure
+    @Impure
     static int compareParameterTypes(Class<?>[] left, Class<?>[] right, Class<?>[] actual) {
         float leftCost = getTotalTransformationCost(actual, left);
         float rightCost = getTotalTransformationCost(actual, right);
@@ -109,6 +116,8 @@ abstract class MemberUtils {
      * @param destArgs The destination arguments
      * @return The total transformation cost
      */
+    @Pure
+    @Impure
     private static float getTotalTransformationCost(Class<?>[] srcArgs, Class<?>[] destArgs) {
         float totalCost = 0.0f;
         for (int i = 0; i < srcArgs.length; i++) {
@@ -128,6 +137,8 @@ abstract class MemberUtils {
      * @param destClass The destination class
      * @return The cost of transforming an object
      */
+    @Pure
+    @Impure
     private static float getObjectTransformationCost(Class<?> srcClass, Class<?> destClass) {
         if (destClass.isPrimitive()) {
             return getPrimitivePromotionCost(srcClass, destClass);
@@ -163,6 +174,8 @@ abstract class MemberUtils {
      * @param destClass the (primitive) destination class
      * @return The cost of promoting the primitive
      */
+    @Pure
+    @Impure
     private static float getPrimitivePromotionCost(final Class<?> srcClass, final Class<?> destClass) {
         float cost = 0.0f;
         Class<?> cls = srcClass;

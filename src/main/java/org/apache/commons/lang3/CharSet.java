@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.HashMap;
@@ -135,6 +138,7 @@ public class CharSet implements Serializable {
      * @return a CharSet instance
      * @since 2.4
      */
+    @Impure
     public static CharSet getInstance(String... setStrs) {
         if (setStrs == null) {
             return null;
@@ -156,6 +160,7 @@ public class CharSet implements Serializable {
      * @param set  Strings to merge into the initial set
      * @throws NullPointerException if set is {@code null}
      */
+    @Impure
     protected CharSet(String... set) {
         super();
         int sz = set.length;
@@ -170,6 +175,7 @@ public class CharSet implements Serializable {
      *
      * @param str  set definition string
      */
+    @Impure
     protected void add(String str) {
         if (str == null) {
             return;
@@ -208,7 +214,7 @@ public class CharSet implements Serializable {
      */
 // NOTE: This is no longer public as CharRange is no longer a public class. 
 //       It may be replaced when CharSet moves to Range.
-    /*public*/ CharRange[] getCharRanges() {
+    /*public*/ @SideEffectFree CharRange[] getCharRanges() {
         return set.toArray(new CharRange[set.size()]);
     }
 
@@ -220,6 +226,8 @@ public class CharSet implements Serializable {
      * @param ch  the character to check for
      * @return {@code true} if the set contains the characters
      */
+    @Pure
+    @Impure
     public boolean contains(char ch) {
         for (CharRange range : set) {
             if (range.contains(ch)) {
@@ -242,6 +250,7 @@ public class CharSet implements Serializable {
      * @return true if equal
      * @since 2.0
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {
@@ -260,6 +269,7 @@ public class CharSet implements Serializable {
      * @return a suitable hash code
      * @since 2.0
      */
+    @Pure
     @Override
     public int hashCode() {
         return 89 + set.hashCode();
@@ -270,6 +280,7 @@ public class CharSet implements Serializable {
      *
      * @return string representation of the set
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return set.toString();

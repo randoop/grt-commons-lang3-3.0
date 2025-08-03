@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.builder;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -99,6 +102,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * then made to the various append methods, followed by a call to 
      * {@link #toComparison} to get the result.</p>
      */
+    @SideEffectFree
     public CompareToBuilder() {
         super();
         comparison = 0;
@@ -131,6 +135,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @throws ClassCastException  if <code>rhs</code> is not assignment-compatible
      *  with <code>lhs</code>
      */
+    @Impure
     public static int reflectionCompare(Object lhs, Object rhs) {
         return reflectionCompare(lhs, rhs, false, null);
     }
@@ -163,6 +168,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @throws ClassCastException  if <code>rhs</code> is not assignment-compatible
      *  with <code>lhs</code>
      */
+    @Impure
     public static int reflectionCompare(Object lhs, Object rhs, boolean compareTransients) {
         return reflectionCompare(lhs, rhs, compareTransients, null);
     }
@@ -196,6 +202,7 @@ public class CompareToBuilder implements Builder<Integer> {
      *  with <code>lhs</code>
      * @since 2.2
      */
+    @Impure
     public static int reflectionCompare(Object lhs, Object rhs, Collection<String> excludeFields) {
         return reflectionCompare(lhs, rhs, ReflectionToStringBuilder.toNoNullStringArray(excludeFields));
     }
@@ -229,6 +236,7 @@ public class CompareToBuilder implements Builder<Integer> {
      *  with <code>lhs</code>
      * @since 2.2
      */
+    @Impure
     public static int reflectionCompare(Object lhs, Object rhs, String... excludeFields) {
         return reflectionCompare(lhs, rhs, false, null, excludeFields);
     }
@@ -265,6 +273,7 @@ public class CompareToBuilder implements Builder<Integer> {
      *  with <code>lhs</code>
      * @since 2.2 (2.0 as <code>reflectionCompare(Object, Object, boolean, Class)</code>)
      */
+    @Impure
     public static int reflectionCompare(
         Object lhs, 
         Object rhs, 
@@ -302,6 +311,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param useTransients  whether to compare transient fields
      * @param excludeFields  fields to exclude
      */
+    @Impure
     private static void reflectionAppend(
         Object lhs,
         Object rhs,
@@ -338,6 +348,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @return this - used to chain append calls
      * @since 2.0
      */
+    @Impure
     public CompareToBuilder appendSuper(int superCompareTo) {
         if (comparison != 0) {
             return this;
@@ -366,6 +377,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @throws ClassCastException  if <code>rhs</code> is not assignment-compatible
      *  with <code>lhs</code>
      */
+    @Impure
     public CompareToBuilder append(Object lhs, Object rhs) {
         return append(lhs, rhs, null);
     }
@@ -395,6 +407,7 @@ public class CompareToBuilder implements Builder<Integer> {
      *  with <code>lhs</code>
      * @since 2.0
      */
+    @Impure
     public CompareToBuilder append(Object lhs, Object rhs, Comparator<?> comparator) {
         if (comparison != 0) {
             return this;
@@ -459,6 +472,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(long lhs, long rhs) {
         if (comparison != 0) {
             return this;
@@ -475,6 +489,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(int lhs, int rhs) {
         if (comparison != 0) {
             return this;
@@ -491,6 +506,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(short lhs, short rhs) {
         if (comparison != 0) {
             return this;
@@ -507,6 +523,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(char lhs, char rhs) {
         if (comparison != 0) {
             return this;
@@ -523,6 +540,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(byte lhs, byte rhs) {
         if (comparison != 0) {
             return this;
@@ -544,6 +562,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(double lhs, double rhs) {
         if (comparison != 0) {
             return this;
@@ -565,6 +584,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(float lhs, float rhs) {
         if (comparison != 0) {
             return this;
@@ -581,6 +601,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand value
      * @return this - used to chain append calls
       */
+    @Impure
     public CompareToBuilder append(boolean lhs, boolean rhs) {
         if (comparison != 0) {
             return this;
@@ -617,6 +638,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @throws ClassCastException  if <code>rhs</code> is not assignment-compatible
      *  with <code>lhs</code>
      */
+    @Impure
     public CompareToBuilder append(Object[] lhs, Object[] rhs) {
         return append(lhs, rhs, null);
     }
@@ -644,6 +666,7 @@ public class CompareToBuilder implements Builder<Integer> {
      *  with <code>lhs</code>
      * @since 2.0
      */
+    @Impure
     public CompareToBuilder append(Object[] lhs, Object[] rhs, Comparator<?> comparator) {
         if (comparison != 0) {
             return this;
@@ -684,6 +707,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(long[] lhs, long[] rhs) {
         if (comparison != 0) {
             return this;
@@ -724,6 +748,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(int[] lhs, int[] rhs) {
         if (comparison != 0) {
             return this;
@@ -764,6 +789,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(short[] lhs, short[] rhs) {
         if (comparison != 0) {
             return this;
@@ -804,6 +830,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(char[] lhs, char[] rhs) {
         if (comparison != 0) {
             return this;
@@ -844,6 +871,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(byte[] lhs, byte[] rhs) {
         if (comparison != 0) {
             return this;
@@ -884,6 +912,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(double[] lhs, double[] rhs) {
         if (comparison != 0) {
             return this;
@@ -924,6 +953,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(float[] lhs, float[] rhs) {
         if (comparison != 0) {
             return this;
@@ -964,6 +994,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * @param rhs  right-hand array
      * @return this - used to chain append calls
      */
+    @Impure
     public CompareToBuilder append(boolean[] lhs, boolean[] rhs) {
         if (comparison != 0) {
             return this;
@@ -998,6 +1029,7 @@ public class CompareToBuilder implements Builder<Integer> {
      * 
      * @return final comparison result
      */
+    @Pure
     public int toComparison() {
         return comparison;
     }
@@ -1012,6 +1044,8 @@ public class CompareToBuilder implements Builder<Integer> {
      * 
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public Integer build() {
         return Integer.valueOf(toComparison());
     }

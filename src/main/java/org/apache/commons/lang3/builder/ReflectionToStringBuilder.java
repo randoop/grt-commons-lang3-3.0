@@ -17,6 +17,9 @@
 
 package org.apache.commons.lang3.builder;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -115,6 +118,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @throws IllegalArgumentException
      *             if the Object is <code>null</code>
      */
+    @Impure
     public static String toString(Object object) {
         return toString(object, null, false, false, null);
     }
@@ -147,6 +151,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @throws IllegalArgumentException
      *             if the Object or <code>ToStringStyle</code> is <code>null</code>
      */
+    @Impure
     public static String toString(Object object, ToStringStyle style) {
         return toString(object, style, false, false, null);
     }
@@ -185,6 +190,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @throws IllegalArgumentException
      *             if the Object is <code>null</code>
      */
+    @Impure
     public static String toString(Object object, ToStringStyle style, boolean outputTransients) {
         return toString(object, style, outputTransients, false, null);
     }
@@ -231,6 +237,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *             if the Object is <code>null</code>
      * @since 2.1
      */
+    @Impure
     public static String toString(Object object, ToStringStyle style, boolean outputTransients, boolean outputStatics) {
         return toString(object, style, outputTransients, outputStatics, null);
     }
@@ -282,6 +289,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *             if the Object is <code>null</code>
      * @since 2.1
      */
+    @Impure
     public static <T> String toString(
             T object, ToStringStyle style, boolean outputTransients,
             boolean outputStatics, Class<? super T> reflectUpToClass) {
@@ -298,6 +306,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            The field names to exclude. Null excludes nothing.
      * @return The toString value.
      */
+    @Impure
     public static String toStringExclude(Object object, Collection<String> excludeFieldNames) {
         return toStringExclude(object, toNoNullStringArray(excludeFieldNames));
     }
@@ -311,6 +320,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            The collection to convert
      * @return A new array of Strings.
      */
+    @Impure
     static String[] toNoNullStringArray(Collection<String> collection) {
         if (collection == null) {
             return ArrayUtils.EMPTY_STRING_ARRAY;
@@ -327,6 +337,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            The array to check
      * @return The given array or a new array without null.
      */
+    @Impure
     static String[] toNoNullStringArray(Object[] array) {
         List<String> list = new ArrayList<String>(array.length);
         for (Object e : array) {
@@ -347,6 +358,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            The field names to exclude
      * @return The toString value.
      */
+    @Impure
     public static String toStringExclude(Object object, String... excludeFieldNames) {
         return new ReflectionToStringBuilder(object).setExcludeFieldNames(excludeFieldNames).toString();
     }
@@ -387,6 +399,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @throws IllegalArgumentException
      *             if the Object passed in is <code>null</code>
      */
+    @Impure
     public ReflectionToStringBuilder(Object object) {
         super(object);
     }
@@ -407,6 +420,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @throws IllegalArgumentException
      *             if the Object passed in is <code>null</code>
      */
+    @Impure
     public ReflectionToStringBuilder(Object object, ToStringStyle style) {
         super(object, style);
     }
@@ -433,6 +447,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @throws IllegalArgumentException
      *             if the Object passed in is <code>null</code>
      */
+    @Impure
     public ReflectionToStringBuilder(Object object, ToStringStyle style, StringBuffer buffer) {
         super(object, style, buffer);
     }
@@ -456,6 +471,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            whether to include static fields
      * @since 2.1
      */
+    @Impure
     public <T> ReflectionToStringBuilder(
             T object, ToStringStyle style, StringBuffer buffer,
             Class<? super T> reflectUpToClass, boolean outputTransients, boolean outputStatics) {
@@ -477,6 +493,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            The Field to test.
      * @return Whether or not to append the given <code>Field</code>.
      */
+    @Impure
     protected boolean accept(Field field) {
         if (field.getName().indexOf(ClassUtils.INNER_CLASS_SEPARATOR_CHAR) != -1) {
             // Reject field from inner class.
@@ -511,6 +528,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @param clazz
      *            The class of object parameter
      */
+    @Impure
     protected void appendFieldsIn(Class<?> clazz) {
         if (clazz.isArray()) {
             this.reflectionAppendArray(this.getObject());
@@ -540,6 +558,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
     /**
      * @return Returns the excludeFieldNames.
      */
+    @SideEffectFree
     public String[] getExcludeFieldNames() {
         return this.excludeFieldNames.clone();
     }
@@ -551,6 +570,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *
      * @return The last super class to stop appending fields for.
      */
+    @Pure
     public Class<?> getUpToClass() {
         return this.upToClass;
     }
@@ -571,6 +591,8 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *
      * @see java.lang.reflect.Field#get(Object)
      */
+    @SideEffectFree
+    @Impure
     protected Object getValue(Field field) throws IllegalArgumentException, IllegalAccessException {
         return field.get(this.getObject());
     }
@@ -583,6 +605,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @return Whether or not to append static fields.
      * @since 2.1
      */
+    @Pure
     public boolean isAppendStatics() {
         return this.appendStatics;
     }
@@ -594,6 +617,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *
      * @return Whether or not to append transient fields.
      */
+    @Pure
     public boolean isAppendTransients() {
         return this.appendTransients;
     }
@@ -607,6 +631,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ReflectionToStringBuilder reflectionAppendArray(Object array) {
         this.getStyle().reflectionAppendArrayDetail(this.getStringBuffer(), null, array);
         return this;
@@ -621,6 +646,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            Whether or not to append static fields.
      * @since 2.1
      */
+    @Impure
     public void setAppendStatics(boolean appendStatics) {
         this.appendStatics = appendStatics;
     }
@@ -633,6 +659,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @param appendTransients
      *            Whether or not to append transient fields.
      */
+    @Impure
     public void setAppendTransients(boolean appendTransients) {
         this.appendTransients = appendTransients;
     }
@@ -644,6 +671,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *            The excludeFieldNames to excluding from toString or <code>null</code>.
      * @return <code>this</code>
      */
+    @Impure
     public ReflectionToStringBuilder setExcludeFieldNames(String... excludeFieldNamesParam) {
         if (excludeFieldNamesParam == null) {
             this.excludeFieldNames = null;
@@ -663,6 +691,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      * @param clazz
      *            The last super class to stop appending fields for.
      */
+    @Impure
     public void setUpToClass(Class<?> clazz) {
         if (clazz != null) {
             Object object = getObject();
@@ -680,6 +709,7 @@ public class ReflectionToStringBuilder extends ToStringBuilder {
      *
      * @return the built string
      */
+    @Impure
     @Override
     public String toString() {
         if (this.getObject() == null) {

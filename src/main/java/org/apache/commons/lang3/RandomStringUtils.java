@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Random;
 
 /**
@@ -50,6 +52,7 @@ public class RandomStringUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public RandomStringUtils() {
       super();
     }
@@ -65,6 +68,7 @@ public class RandomStringUtils {
      * @param count  the length of random string to create
      * @return the random string
      */
+    @Impure
     public static String random(int count) {
         return random(count, false, false);
     }
@@ -79,6 +83,7 @@ public class RandomStringUtils {
      * @param count  the length of random string to create
      * @return the random string
      */
+    @Impure
     public static String randomAscii(int count) {
         return random(count, 32, 127, false, false);
     }
@@ -93,6 +98,7 @@ public class RandomStringUtils {
      * @param count  the length of random string to create
      * @return the random string
      */
+    @Impure
     public static String randomAlphabetic(int count) {
         return random(count, true, false);
     }
@@ -107,6 +113,7 @@ public class RandomStringUtils {
      * @param count  the length of random string to create
      * @return the random string
      */
+    @Impure
     public static String randomAlphanumeric(int count) {
         return random(count, true, true);
     }
@@ -121,6 +128,7 @@ public class RandomStringUtils {
      * @param count  the length of random string to create
      * @return the random string
      */
+    @Impure
     public static String randomNumeric(int count) {
         return random(count, false, true);
     }
@@ -139,6 +147,7 @@ public class RandomStringUtils {
      *  numeric characters
      * @return the random string
      */
+    @Impure
     public static String random(int count, boolean letters, boolean numbers) {
         return random(count, 0, 0, letters, numbers);
     }
@@ -159,6 +168,7 @@ public class RandomStringUtils {
      *  numeric characters
      * @return the random string
      */
+    @Impure
     public static String random(int count, int start, int end, boolean letters, boolean numbers) {
         return random(count, start, end, letters, numbers, null, RANDOM);
     }
@@ -183,6 +193,7 @@ public class RandomStringUtils {
      * @throws ArrayIndexOutOfBoundsException if there are not
      *  {@code (end - start) + 1} characters in the set array.
      */
+    @Impure
     public static String random(int count, int start, int end, boolean letters, boolean numbers, char... chars) {
         return random(count, start, end, letters, numbers, chars, RANDOM);
     }
@@ -220,6 +231,7 @@ public class RandomStringUtils {
      * @throws IllegalArgumentException if {@code count} &lt; 0.
      * @since 2.0
      */
+    @Impure
     public static String random(int count, int start, int end, boolean letters, boolean numbers,
                                 char[] chars, Random random) {
         if (count == 0) {
@@ -293,6 +305,7 @@ public class RandomStringUtils {
      * @return the random string
      * @throws IllegalArgumentException if {@code count} &lt; 0.
      */
+    @Impure
     public static String random(int count, String chars) {
         if (chars == null) {
             return random(count, 0, 0, false, false, null, RANDOM);
@@ -312,6 +325,7 @@ public class RandomStringUtils {
      * @return the random string
      * @throws IllegalArgumentException if {@code count} &lt; 0.
      */
+    @Impure
     public static String random(int count, char... chars) {
         if (chars == null) {
             return random(count, 0, 0, false, false, null, RANDOM);

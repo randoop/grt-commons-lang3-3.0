@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.builder;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.apache.commons.lang3.ObjectUtils;
 
 /**
@@ -113,6 +116,7 @@ public class ToStringBuilder implements Builder<String> {
      *
      * @return the default <code>ToStringStyle</code>, never null
      */
+    @Pure
     public static ToStringStyle getDefaultStyle() {
         return defaultStyle;
     }
@@ -132,6 +136,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param style  the default <code>ToStringStyle</code>
      * @throws IllegalArgumentException if the style is <code>null</code>
      */
+    @Impure
     public static void setDefaultStyle(ToStringStyle style) {
         if (style == null) {
             throw new IllegalArgumentException("The style must not be null");
@@ -148,6 +153,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return the String result
      * @see ReflectionToStringBuilder#toString(Object)
      */
+    @Impure
     public static String reflectionToString(Object object) {
         return ReflectionToStringBuilder.toString(object);
     }
@@ -161,6 +167,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return the String result
      * @see ReflectionToStringBuilder#toString(Object,ToStringStyle)
      */
+    @Impure
     public static String reflectionToString(Object object, ToStringStyle style) {
         return ReflectionToStringBuilder.toString(object, style);
     }
@@ -175,6 +182,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return the String result
      * @see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean)
      */
+    @Impure
     public static String reflectionToString(Object object, ToStringStyle style, boolean outputTransients) {
         return ReflectionToStringBuilder.toString(object, style, outputTransients, false, null);
     }
@@ -192,6 +200,7 @@ public class ToStringBuilder implements Builder<String> {
      * @see ReflectionToStringBuilder#toString(Object,ToStringStyle,boolean,boolean,Class)
      * @since 2.0
      */
+    @Impure
     public static <T> String reflectionToString(
         T object,
         ToStringStyle style,
@@ -222,6 +231,7 @@ public class ToStringBuilder implements Builder<String> {
      *
      * @param object  the Object to build a <code>toString</code> for, not recommended to be null
      */
+    @Impure
     public ToStringBuilder(Object object) {
         this(object, null, null);
     }
@@ -234,6 +244,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param object  the Object to build a <code>toString</code> for, not recommended to be null
      * @param style  the style of the <code>toString</code> to create, null uses the default style
      */
+    @Impure
     public ToStringBuilder(Object object, ToStringStyle style) {
         this(object, style, null);
     }
@@ -249,6 +260,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param style  the style of the <code>toString</code> to create, null uses the default style
      * @param buffer  the <code>StringBuffer</code> to populate, may be null
      */
+    @Impure
     public ToStringBuilder(Object object, ToStringStyle style, StringBuffer buffer) {
         if (style == null) {
             style = getDefaultStyle();
@@ -272,6 +284,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(boolean value) {
         style.append(buffer, null, value);
         return this;
@@ -286,6 +299,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(boolean[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -300,6 +314,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(byte value) {
         style.append(buffer, null, value);
         return this;
@@ -314,6 +329,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(byte[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -328,6 +344,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(char value) {
         style.append(buffer, null, value);
         return this;
@@ -342,6 +359,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(char[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -356,6 +374,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(double value) {
         style.append(buffer, null, value);
         return this;
@@ -370,6 +389,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(double[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -384,6 +404,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(float value) {
         style.append(buffer, null, value);
         return this;
@@ -398,6 +419,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(float[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -412,6 +434,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(int value) {
         style.append(buffer, null, value);
         return this;
@@ -426,6 +449,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(int[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -440,6 +464,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(long value) {
         style.append(buffer, null, value);
         return this;
@@ -454,6 +479,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(long[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -468,6 +494,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param obj  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(Object obj) {
         style.append(buffer, null, obj, null);
         return this;
@@ -482,6 +509,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(Object[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -496,6 +524,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(short value) {
         style.append(buffer, null, value);
         return this;
@@ -510,6 +539,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(short[] array) {
         style.append(buffer, null, array, null);
         return this;
@@ -523,6 +553,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, boolean value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -536,6 +567,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, boolean[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -556,6 +588,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, boolean[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -569,6 +602,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, byte value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -581,6 +615,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, byte[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -601,6 +636,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, byte[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -614,6 +650,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, char value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -627,6 +664,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, char[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -647,6 +685,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, char[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -660,6 +699,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, double value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -673,6 +713,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, double[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -693,6 +734,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, double[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -706,6 +748,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, float value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -719,6 +762,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, float[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -739,6 +783,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, float[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -752,6 +797,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, int value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -765,6 +811,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, int[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -785,6 +832,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, int[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -798,6 +846,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, long value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -811,6 +860,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, long[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -831,6 +881,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, long[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -844,6 +895,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param obj  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, Object obj) {
         style.append(buffer, fieldName, obj, null);
         return this;
@@ -859,6 +911,7 @@ public class ToStringBuilder implements Builder<String> {
      *  <code>false</code> for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, Object obj, boolean fullDetail) {
         style.append(buffer, fieldName, obj, Boolean.valueOf(fullDetail));
         return this;
@@ -872,6 +925,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, Object[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -892,6 +946,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, Object[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -905,6 +960,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param value  the value to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, short value) {
         style.append(buffer, fieldName, value);
         return this;
@@ -918,6 +974,7 @@ public class ToStringBuilder implements Builder<String> {
      * @param array  the array to add to the <code>toString</code>
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, short[] array) {
         style.append(buffer, fieldName, array, null);
         return this;
@@ -938,6 +995,7 @@ public class ToStringBuilder implements Builder<String> {
      *  for summary info
      * @return this
      */
+    @Impure
     public ToStringBuilder append(String fieldName, short[] array, boolean fullDetail) {
         style.append(buffer, fieldName, array, Boolean.valueOf(fullDetail));
         return this;
@@ -952,6 +1010,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return this
      * @since 2.0
      */
+    @Impure
     public ToStringBuilder appendAsObjectToString(Object object) {
         ObjectUtils.identityToString(this.getStringBuffer(), object);
         return this;
@@ -971,6 +1030,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return this
      * @since 2.0
      */
+    @Impure
     public ToStringBuilder appendSuper(String superToString) {
         if (superToString != null) {
             style.appendSuper(buffer, superToString);
@@ -1005,6 +1065,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return this
      * @since 2.0
      */
+    @Impure
     public ToStringBuilder appendToString(String toString) {
         if (toString != null) {
             style.appendToString(buffer, toString);
@@ -1018,6 +1079,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return The object being output.
      * @since 2.0
      */
+    @Pure
     public Object getObject() {
         return object;
     }
@@ -1027,6 +1089,7 @@ public class ToStringBuilder implements Builder<String> {
      *
      * @return the <code>StringBuffer</code> being populated
      */
+    @Pure
     public StringBuffer getStringBuffer() {
         return buffer;
     }
@@ -1039,6 +1102,7 @@ public class ToStringBuilder implements Builder<String> {
      * @return the <code>ToStringStyle</code> being used
      * @since 2.0
      */
+    @Pure
     public ToStringStyle getStyle() {
         return style;
     }
@@ -1053,6 +1117,7 @@ public class ToStringBuilder implements Builder<String> {
      *
      * @return the String <code>toString</code>
      */
+    @Impure
     @Override
     public String toString() {
         if (this.getObject() == null) {
@@ -1073,6 +1138,7 @@ public class ToStringBuilder implements Builder<String> {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public String build() {
         return toString();
     }

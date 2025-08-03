@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -41,6 +42,7 @@ public class NumericEntityEscaper extends CodePointTranslator {
      * @param above int value representing the highest codepoint boundary
      * @param between whether to escape between the boundaries or outside them
      */
+    @Impure
     private NumericEntityEscaper(int below, int above, boolean between) {
         this.below = below;
         this.above = above;
@@ -50,6 +52,7 @@ public class NumericEntityEscaper extends CodePointTranslator {
     /**
      * <p>Constructs a <code>NumericEntityEscaper</code> for all characters. </p>
      */
+    @Impure
     public NumericEntityEscaper() {
         this(0, Integer.MAX_VALUE, true);
     }
@@ -60,6 +63,7 @@ public class NumericEntityEscaper extends CodePointTranslator {
      * @param codepoint below which to escape
      * @return the newly created {@code NumericEntityEscaper} instance
      */
+    @Impure
     public static NumericEntityEscaper below(int codepoint) {
         return outsideOf(codepoint, Integer.MAX_VALUE);
     }
@@ -70,6 +74,7 @@ public class NumericEntityEscaper extends CodePointTranslator {
      * @param codepoint above which to escape
      * @return the newly created {@code NumericEntityEscaper} instance
      */
+    @Impure
     public static NumericEntityEscaper above(int codepoint) {
         return outsideOf(0, codepoint);
     }
@@ -81,6 +86,7 @@ public class NumericEntityEscaper extends CodePointTranslator {
      * @param codepointHigh below which to escape
      * @return the newly created {@code NumericEntityEscaper} instance
      */
+    @Impure
     public static NumericEntityEscaper between(int codepointLow, int codepointHigh) {
         return new NumericEntityEscaper(codepointLow, codepointHigh, true);
     }
@@ -92,6 +98,7 @@ public class NumericEntityEscaper extends CodePointTranslator {
      * @param codepointHigh above which to escape
      * @return the newly created {@code NumericEntityEscaper} instance
      */
+    @Impure
     public static NumericEntityEscaper outsideOf(int codepointLow, int codepointHigh) {
         return new NumericEntityEscaper(codepointLow, codepointHigh, false);
     }
@@ -99,6 +106,7 @@ public class NumericEntityEscaper extends CodePointTranslator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public boolean translate(int codepoint, Writer out) throws IOException {
         if(between) {

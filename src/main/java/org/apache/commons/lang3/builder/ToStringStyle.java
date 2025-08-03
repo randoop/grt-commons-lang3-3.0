@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.builder;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.util.Collection;
@@ -144,6 +147,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return Set the registry of objects being traversed
      */
+    @Impure
     static Map<Object, Object> getRegistry() {
         return REGISTRY.get();
     }
@@ -159,6 +163,7 @@ public abstract class ToStringStyle implements Serializable {
      * @return boolean <code>true</code> if the registry contains the given
      *             object.
      */
+    @Impure
     static boolean isRegistered(Object value) {
         Map<Object, Object> m = getRegistry();
         return m != null && m.containsKey(value);
@@ -173,6 +178,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param value
      *                  The object to register.
      */
+    @Impure
     static void register(Object value) {
         if (value != null) {
             Map<Object, Object> m = getRegistry();
@@ -195,6 +201,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param value
      *                  The object to unregister.
      */
+    @Impure
     static void unregister(Object value) {
         if (value != null) {
             Map<Object, Object> m = getRegistry();
@@ -313,6 +320,7 @@ public abstract class ToStringStyle implements Serializable {
     /**
      * <p>Constructor.</p>
      */
+    @SideEffectFree
     protected ToStringStyle() {
         super();
     }
@@ -329,6 +337,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param superToString  the <code>super.toString()</code>
      * @since 2.0
      */
+    @Impure
     public void appendSuper(StringBuffer buffer, String superToString) {
         appendToString(buffer, superToString);
     }
@@ -343,6 +352,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param toString  the additional <code>toString</code>
      * @since 2.0
      */
+    @Impure
     public void appendToString(StringBuffer buffer, String toString) {
         if (toString != null) {
             int pos1 = toString.indexOf(contentStart) + contentStart.length();
@@ -364,6 +374,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param buffer  the <code>StringBuffer</code> to populate
      * @param object  the <code>Object</code> to build a <code>toString</code> for
      */
+    @Impure
     public void appendStart(StringBuffer buffer, Object object) {
         if (object != null) {
             appendClassName(buffer, object);
@@ -382,6 +393,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param object  the <code>Object</code> to build a
      *  <code>toString</code> for.
      */
+    @Impure
     public void appendEnd(StringBuffer buffer, Object object) {
         if (this.fieldSeparatorAtEnd == false) {
             removeLastFieldSeparator(buffer);
@@ -396,6 +408,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param buffer  the <code>StringBuffer</code> to populate
      * @since 2.0
      */
+    @Impure
     protected void removeLastFieldSeparator(StringBuffer buffer) {
         int len = buffer.length();
         int sepLen = fieldSeparator.length();
@@ -426,6 +439,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, Object value, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -458,6 +472,7 @@ public abstract class ToStringStyle implements Serializable {
      *  not <code>null</code>
      * @param detail  output detail or not
      */
+    @Impure
     protected void appendInternal(StringBuffer buffer, String fieldName, Object value, boolean detail) {
         if (isRegistered(value)
             && !(value instanceof Number || value instanceof Boolean || value instanceof Character)) {
@@ -569,6 +584,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @since 2.2
      */
+    @Impure
     protected void appendCyclicObject(StringBuffer buffer, String fieldName, Object value) {
        ObjectUtils.identityToString(buffer, value);
     }
@@ -582,6 +598,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param value  the value to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, Object value) {
         buffer.append(value);
     }
@@ -594,6 +611,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param coll  the <code>Collection</code> to add to the
      *  <code>toString</code>, not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, Collection<?> coll) {
         buffer.append(coll);
     }
@@ -606,6 +624,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param map  the <code>Map</code> to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, Map<?, ?> map) {
         buffer.append(map);
     }
@@ -619,6 +638,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param value  the value to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, Object value) {
         buffer.append(summaryObjectStartText);
         buffer.append(getShortClassName(value.getClass()));
@@ -635,6 +655,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, long value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -649,6 +670,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, long value) {
         buffer.append(value);
     }
@@ -663,6 +685,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, int value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -677,6 +700,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, int value) {
         buffer.append(value);
     }
@@ -691,6 +715,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, short value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -705,6 +730,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, short value) {
         buffer.append(value);
     }
@@ -719,6 +745,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, byte value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -733,6 +760,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, byte value) {
         buffer.append(value);
     }
@@ -747,6 +775,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, char value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -761,6 +790,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, char value) {
         buffer.append(value);
     }
@@ -775,6 +805,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, double value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -789,6 +820,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, double value) {
         buffer.append(value);
     }
@@ -803,6 +835,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, float value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -817,6 +850,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, float value) {
         buffer.append(value);
     }
@@ -831,6 +865,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, boolean value) {
         appendFieldStart(buffer, fieldName);
         appendDetail(buffer, fieldName, value);
@@ -845,6 +880,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param value  the value to add to the <code>toString</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, boolean value) {
         buffer.append(value);
     }
@@ -859,6 +895,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, Object[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -886,6 +923,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, Object[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -912,6 +950,7 @@ public abstract class ToStringStyle implements Serializable {
      *  not <code>null</code>
      * @since 2.0
      */
+    @Impure
     protected void reflectionAppendArrayDetail(StringBuffer buffer, String fieldName, Object array) {
         buffer.append(arrayStart);
         int length = Array.getLength(array);
@@ -939,6 +978,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, Object[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -955,6 +995,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, long[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -980,6 +1021,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, long[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1000,6 +1042,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, long[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1016,6 +1059,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, int[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -1041,6 +1085,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, int[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1061,6 +1106,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, int[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1077,6 +1123,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, short[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -1102,6 +1149,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, short[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1122,6 +1170,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, short[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1138,6 +1187,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, byte[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -1163,6 +1213,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, byte[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1183,6 +1234,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, byte[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1199,6 +1251,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, char[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -1224,6 +1277,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, char[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1244,6 +1298,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, char[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1260,6 +1315,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, double[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -1285,6 +1341,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, double[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1305,6 +1362,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, double[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1321,6 +1379,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, float[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -1346,6 +1405,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, float[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1366,6 +1426,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, float[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1382,6 +1443,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetail  <code>true</code> for detail, <code>false</code>
      *  for summary info, <code>null</code> for style decides
      */
+    @Impure
     public void append(StringBuffer buffer, String fieldName, boolean[] array, Boolean fullDetail) {
         appendFieldStart(buffer, fieldName);
 
@@ -1407,6 +1469,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendDetail(StringBuffer buffer, String fieldName, boolean[] array) {
         buffer.append(arrayStart);
         for (int i = 0; i < array.length; i++) {
@@ -1427,6 +1490,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param array  the array to add to the <code>toString</code>,
      *  not <code>null</code>
      */
+    @Impure
     protected void appendSummary(StringBuffer buffer, String fieldName, boolean[] array) {
         appendSummarySize(buffer, fieldName, array.length);
     }
@@ -1439,6 +1503,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param buffer  the <code>StringBuffer</code> to populate
      * @param object  the <code>Object</code> whose name to output
      */
+    @Impure
     protected void appendClassName(StringBuffer buffer, Object object) {
         if (useClassName && object != null) {
             register(object);
@@ -1456,6 +1521,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param buffer  the <code>StringBuffer</code> to populate
      * @param object  the <code>Object</code> whose id to output
      */
+    @Impure
     protected void appendIdentityHashCode(StringBuffer buffer, Object object) {
         if (this.isUseIdentityHashCode() && object!=null) {
             register(object);
@@ -1469,6 +1535,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param buffer  the <code>StringBuffer</code> to populate
      */
+    @Impure
     protected void appendContentStart(StringBuffer buffer) {
         buffer.append(contentStart);
     }
@@ -1478,6 +1545,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param buffer  the <code>StringBuffer</code> to populate
      */
+    @Impure
     protected void appendContentEnd(StringBuffer buffer) {
         buffer.append(contentEnd);
     }
@@ -1490,6 +1558,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param buffer  the <code>StringBuffer</code> to populate
      * @param fieldName  the field name, typically not used as already appended
      */
+    @Impure
     protected void appendNullText(StringBuffer buffer, String fieldName) {
         buffer.append(nullText);
     }
@@ -1499,6 +1568,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param buffer  the <code>StringBuffer</code> to populate
      */
+    @Impure
     protected void appendFieldSeparator(StringBuffer buffer) {
         buffer.append(fieldSeparator);
     }
@@ -1509,6 +1579,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param buffer  the <code>StringBuffer</code> to populate
      * @param fieldName  the field name
      */
+    @Impure
     protected void appendFieldStart(StringBuffer buffer, String fieldName) {
         if (useFieldNames && fieldName != null) {
             buffer.append(fieldName);
@@ -1522,6 +1593,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param buffer  the <code>StringBuffer</code> to populate
      * @param fieldName  the field name, typically not used as already appended
      */
+    @Impure
     protected void appendFieldEnd(StringBuffer buffer, String fieldName) {
         appendFieldSeparator(buffer);
     }
@@ -1541,6 +1613,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldName  the field name, typically not used as already appended
      * @param size  the size to append
      */
+    @Impure
     protected void appendSummarySize(StringBuffer buffer, String fieldName, int size) {
         buffer.append(sizeStartText);
         buffer.append(size);
@@ -1561,6 +1634,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fullDetailRequest  the detail level requested
      * @return whether full detail is to be shown
      */
+    @Pure
     protected boolean isFullDetail(Boolean fullDetailRequest) {
         if (fullDetailRequest == null) {
             return defaultFullDetail;
@@ -1577,6 +1651,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param cls  the <code>Class</code> to get the short name of
      * @return the short name
      */
+    @Impure
     protected String getShortClassName(Class<?> cls) {
         return ClassUtils.getShortClassName(cls);
     }
@@ -1591,6 +1666,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current useClassName flag
      */
+    @Impure
     protected boolean isUseClassName() {
         return useClassName;
     }
@@ -1600,6 +1676,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param useClassName  the new useClassName flag
      */
+    @Impure
     protected void setUseClassName(boolean useClassName) {
         this.useClassName = useClassName;
     }
@@ -1612,6 +1689,7 @@ public abstract class ToStringStyle implements Serializable {
      * @return the current useShortClassName flag
      * @since 2.0
      */
+    @Impure
     protected boolean isUseShortClassName() {
         return useShortClassName;
     }
@@ -1622,6 +1700,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param useShortClassName  the new useShortClassName flag
      * @since 2.0
      */
+    @Impure
     protected void setUseShortClassName(boolean useShortClassName) {
         this.useShortClassName = useShortClassName;
     }
@@ -1633,6 +1712,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current useIdentityHashCode flag
      */
+    @Impure
     protected boolean isUseIdentityHashCode() {
         return useIdentityHashCode;
     }
@@ -1642,6 +1722,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param useIdentityHashCode  the new useIdentityHashCode flag
      */
+    @Impure
     protected void setUseIdentityHashCode(boolean useIdentityHashCode) {
         this.useIdentityHashCode = useIdentityHashCode;
     }
@@ -1653,6 +1734,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current useFieldNames flag
      */
+    @Impure
     protected boolean isUseFieldNames() {
         return useFieldNames;
     }
@@ -1662,6 +1744,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param useFieldNames  the new useFieldNames flag
      */
+    @Impure
     protected void setUseFieldNames(boolean useFieldNames) {
         this.useFieldNames = useFieldNames;
     }
@@ -1674,6 +1757,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current defaultFullDetail flag
      */
+    @Impure
     protected boolean isDefaultFullDetail() {
         return defaultFullDetail;
     }
@@ -1684,6 +1768,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param defaultFullDetail  the new defaultFullDetail flag
      */
+    @Impure
     protected void setDefaultFullDetail(boolean defaultFullDetail) {
         this.defaultFullDetail = defaultFullDetail;
     }
@@ -1695,6 +1780,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current array content detail setting
      */
+    @Impure
     protected boolean isArrayContentDetail() {
         return arrayContentDetail;
     }
@@ -1704,6 +1790,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param arrayContentDetail  the new arrayContentDetail flag
      */
+    @Impure
     protected void setArrayContentDetail(boolean arrayContentDetail) {
         this.arrayContentDetail = arrayContentDetail;
     }
@@ -1715,6 +1802,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current array start text
      */
+    @Impure
     protected String getArrayStart() {
         return arrayStart;
     }
@@ -1727,6 +1815,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param arrayStart  the new array start text
      */
+    @Impure
     protected void setArrayStart(String arrayStart) {
         if (arrayStart == null) {
             arrayStart = "";
@@ -1741,6 +1830,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current array end text
      */
+    @Impure
     protected String getArrayEnd() {
         return arrayEnd;
     }
@@ -1753,6 +1843,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param arrayEnd  the new array end text
      */
+    @Impure
     protected void setArrayEnd(String arrayEnd) {
         if (arrayEnd == null) {
             arrayEnd = "";
@@ -1767,6 +1858,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current array separator text
      */
+    @Impure
     protected String getArraySeparator() {
         return arraySeparator;
     }
@@ -1779,6 +1871,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param arraySeparator  the new array separator text
      */
+    @Impure
     protected void setArraySeparator(String arraySeparator) {
         if (arraySeparator == null) {
             arraySeparator = "";
@@ -1793,6 +1886,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current content start text
      */
+    @Impure
     protected String getContentStart() {
         return contentStart;
     }
@@ -1805,6 +1899,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param contentStart  the new content start text
      */
+    @Impure
     protected void setContentStart(String contentStart) {
         if (contentStart == null) {
             contentStart = "";
@@ -1819,6 +1914,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current content end text
      */
+    @Impure
     protected String getContentEnd() {
         return contentEnd;
     }
@@ -1831,6 +1927,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param contentEnd  the new content end text
      */
+    @Impure
     protected void setContentEnd(String contentEnd) {
         if (contentEnd == null) {
             contentEnd = "";
@@ -1845,6 +1942,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current field name value separator text
      */
+    @Impure
     protected String getFieldNameValueSeparator() {
         return fieldNameValueSeparator;
     }
@@ -1857,6 +1955,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param fieldNameValueSeparator  the new field name value separator text
      */
+    @Impure
     protected void setFieldNameValueSeparator(String fieldNameValueSeparator) {
         if (fieldNameValueSeparator == null) {
             fieldNameValueSeparator = "";
@@ -1871,6 +1970,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current field separator text
      */
+    @Impure
     protected String getFieldSeparator() {
         return fieldSeparator;
     }
@@ -1883,6 +1983,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param fieldSeparator  the new field separator text
      */
+    @Impure
     protected void setFieldSeparator(String fieldSeparator) {
         if (fieldSeparator == null) {
             fieldSeparator = "";
@@ -1899,6 +2000,7 @@ public abstract class ToStringStyle implements Serializable {
      * @return the fieldSeparatorAtStart flag
      * @since 2.0
      */
+    @Impure
     protected boolean isFieldSeparatorAtStart() {
         return fieldSeparatorAtStart;
     }
@@ -1910,6 +2012,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldSeparatorAtStart  the fieldSeparatorAtStart flag
      * @since 2.0
      */
+    @Impure
     protected void setFieldSeparatorAtStart(boolean fieldSeparatorAtStart) {
         this.fieldSeparatorAtStart = fieldSeparatorAtStart;
     }
@@ -1923,6 +2026,7 @@ public abstract class ToStringStyle implements Serializable {
      * @return fieldSeparatorAtEnd flag
      * @since 2.0
      */
+    @Impure
     protected boolean isFieldSeparatorAtEnd() {
         return fieldSeparatorAtEnd;
     }
@@ -1934,6 +2038,7 @@ public abstract class ToStringStyle implements Serializable {
      * @param fieldSeparatorAtEnd  the fieldSeparatorAtEnd flag
      * @since 2.0
      */
+    @Impure
     protected void setFieldSeparatorAtEnd(boolean fieldSeparatorAtEnd) {
         this.fieldSeparatorAtEnd = fieldSeparatorAtEnd;
     }
@@ -1945,6 +2050,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current text to output when null found
      */
+    @Impure
     protected String getNullText() {
         return nullText;
     }
@@ -1957,6 +2063,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param nullText  the new text to output when null found
      */
+    @Impure
     protected void setNullText(String nullText) {
         if (nullText == null) {
             nullText = "";
@@ -1974,6 +2081,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current start of size text
      */
+    @Impure
     protected String getSizeStartText() {
         return sizeStartText;
     }
@@ -1989,6 +2097,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param sizeStartText  the new start of size text
      */
+    @Impure
     protected void setSizeStartText(String sizeStartText) {
         if (sizeStartText == null) {
             sizeStartText = "";
@@ -2006,6 +2115,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current end of size text
      */
+    @Impure
     protected String getSizeEndText() {
         return sizeEndText;
     }
@@ -2021,6 +2131,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param sizeEndText  the new end of size text
      */
+    @Impure
     protected void setSizeEndText(String sizeEndText) {
         if (sizeEndText == null) {
             sizeEndText = "";
@@ -2038,6 +2149,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current start of summary text
      */
+    @Impure
     protected String getSummaryObjectStartText() {
         return summaryObjectStartText;
     }
@@ -2053,6 +2165,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param summaryObjectStartText  the new start of summary text
      */
+    @Impure
     protected void setSummaryObjectStartText(String summaryObjectStartText) {
         if (summaryObjectStartText == null) {
             summaryObjectStartText = "";
@@ -2070,6 +2183,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @return the current end of summary text
      */
+    @Impure
     protected String getSummaryObjectEndText() {
         return summaryObjectEndText;
     }
@@ -2085,6 +2199,7 @@ public abstract class ToStringStyle implements Serializable {
      *
      * @param summaryObjectEndText  the new end of summary text
      */
+    @Impure
     protected void setSummaryObjectEndText(String summaryObjectEndText) {
         if (summaryObjectEndText == null) {
             summaryObjectEndText = "";
@@ -2114,6 +2229,8 @@ public abstract class ToStringStyle implements Serializable {
          *
          * <p>Use the static constant rather than instantiating.</p>
          */
+        @SideEffectFree
+        @Impure
         DefaultToStringStyle() {
             super();
         }
@@ -2123,6 +2240,7 @@ public abstract class ToStringStyle implements Serializable {
          *
          * @return the singleton
          */
+        @Pure
         private Object readResolve() {
             return ToStringStyle.DEFAULT_STYLE;
         }
@@ -2147,6 +2265,7 @@ public abstract class ToStringStyle implements Serializable {
          *
          * <p>Use the static constant rather than instantiating.</p>
          */
+        @Impure
         NoFieldNameToStringStyle() {
             super();
             this.setUseFieldNames(false);
@@ -2157,6 +2276,7 @@ public abstract class ToStringStyle implements Serializable {
          *
          * @return the singleton
          */
+        @Pure
         private Object readResolve() {
             return ToStringStyle.NO_FIELD_NAMES_STYLE;
         }
@@ -2181,6 +2301,7 @@ public abstract class ToStringStyle implements Serializable {
          *
          * <p>Use the static constant rather than instantiating.</p>
          */
+        @Impure
         ShortPrefixToStringStyle() {
             super();
             this.setUseShortClassName(true);
@@ -2191,6 +2312,7 @@ public abstract class ToStringStyle implements Serializable {
          * <p>Ensure <code>Singleton</ode> after serialization.</p>
          * @return the singleton
          */
+        @Pure
         private Object readResolve() {
             return ToStringStyle.SHORT_PREFIX_STYLE;
         }
@@ -2213,6 +2335,7 @@ public abstract class ToStringStyle implements Serializable {
          *
          * <p>Use the static constant rather than instantiating.</p>
          */
+        @Impure
         SimpleToStringStyle() {
             super();
             this.setUseClassName(false);
@@ -2226,6 +2349,7 @@ public abstract class ToStringStyle implements Serializable {
          * <p>Ensure <code>Singleton</ode> after serialization.</p>
          * @return the singleton
          */
+        @Pure
         private Object readResolve() {
             return ToStringStyle.SIMPLE_STYLE;
         }
@@ -2249,6 +2373,7 @@ public abstract class ToStringStyle implements Serializable {
          *
          * <p>Use the static constant rather than instantiating.</p>
          */
+        @Impure
         MultiLineToStringStyle() {
             super();
             this.setContentStart("[");
@@ -2262,6 +2387,7 @@ public abstract class ToStringStyle implements Serializable {
          *
          * @return the singleton
          */
+        @Pure
         private Object readResolve() {
             return ToStringStyle.MULTI_LINE_STYLE;
         }

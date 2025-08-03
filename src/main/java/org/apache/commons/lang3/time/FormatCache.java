@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.time;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.text.DateFormat;
 import java.text.Format;
 import java.text.SimpleDateFormat;
@@ -50,6 +53,7 @@ abstract class FormatCache<F extends Format> {
      * 
      * @return a date/time formatter
      */
+    @Impure
     public F getInstance() {
         return getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, TimeZone.getDefault(), Locale.getDefault());
     }
@@ -66,6 +70,7 @@ abstract class FormatCache<F extends Format> {
      * @throws IllegalArgumentException if pattern is invalid
      *  or <code>null</code>
      */
+    @Impure
     public F getInstance(String pattern, TimeZone timeZone, Locale locale) {
         if (pattern == null) {
             throw new NullPointerException("pattern must not be null");
@@ -101,6 +106,7 @@ abstract class FormatCache<F extends Format> {
      * @throws IllegalArgumentException if pattern is invalid
      *  or <code>null</code>
      */
+    @Impure
     abstract protected F createInstance(String pattern, TimeZone timeZone, Locale locale);
         
     /**
@@ -116,6 +122,7 @@ abstract class FormatCache<F extends Format> {
      * @throws IllegalArgumentException if the Locale has no date/time
      *  pattern defined
      */
+    @Impure
     public F getDateTimeInstance(Integer dateStyle, Integer timeStyle, TimeZone timeZone, Locale locale) {
         if (locale == null) {
             locale = Locale.getDefault();
@@ -163,6 +170,7 @@ abstract class FormatCache<F extends Format> {
          * Constructs an instance of <code>MultipartKey</code> to hold the specified objects.
          * @param keys the set of objects that make up the key.  Each key may be null.
          */
+        @SideEffectFree
         public MultipartKey(Object... keys) {
             this.keys = keys;
         }
@@ -170,6 +178,7 @@ abstract class FormatCache<F extends Format> {
         /**
          * {@inheritDoc}
          */
+        @Pure
         @Override
         public boolean equals(Object obj) {
             if (this == obj) {
@@ -184,6 +193,7 @@ abstract class FormatCache<F extends Format> {
         /**
          * {@inheritDoc}
          */
+        @Impure
         @Override
         public int hashCode() {
             if(hashCode==0) {

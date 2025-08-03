@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.lang3.math.NumberUtils;
 
 /**
@@ -38,6 +41,7 @@ public class BooleanUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public BooleanUtils() {
       super();
     }
@@ -60,6 +64,7 @@ public class BooleanUtils {
      * @param bool  the Boolean to negate, may be null
      * @return the negated Boolean, or {@code null} if {@code null} input
      */
+    @Pure
     public static Boolean negate(Boolean bool) {
         if (bool == null) {
             return null;
@@ -83,6 +88,7 @@ public class BooleanUtils {
      * @return {@code true} only if the input is non-null and true
      * @since 2.1
      */
+    @Pure
     public static boolean isTrue(Boolean bool) {
         return Boolean.TRUE.equals(bool);
     }
@@ -101,6 +107,8 @@ public class BooleanUtils {
      * @return {@code true} if the input is null or false
      * @since 2.3
      */
+    @Pure
+    @Impure
     public static boolean isNotTrue(Boolean bool) {
         return !isTrue(bool);
     }
@@ -119,6 +127,7 @@ public class BooleanUtils {
      * @return {@code true} only if the input is non-null and false
      * @since 2.1
      */
+    @Pure
     public static boolean isFalse(Boolean bool) {
         return Boolean.FALSE.equals(bool);
     }
@@ -137,6 +146,8 @@ public class BooleanUtils {
      * @return {@code true} if the input is null or true
      * @since 2.3
      */
+    @Pure
+    @Impure
     public static boolean isNotFalse(Boolean bool) {
         return !isFalse(bool);
     }
@@ -155,6 +166,7 @@ public class BooleanUtils {
      * @param bool  the boolean to convert
      * @return {@code true} or {@code false}, {@code null} returns {@code false}
      */
+    @Pure
     public static boolean toBoolean(Boolean bool) {
         return bool != null && bool.booleanValue();
     }
@@ -172,6 +184,7 @@ public class BooleanUtils {
      * @param valueIfNull  the boolean value to return if {@code null}
      * @return {@code true} or {@code false}
      */
+    @Pure
     public static boolean toBooleanDefaultIfNull(Boolean bool, boolean valueIfNull) {
         if (bool == null) {
             return valueIfNull;
@@ -195,6 +208,7 @@ public class BooleanUtils {
      * @return {@code true} if non-zero, {@code false}
      *  if zero
      */
+    @Pure
     public static boolean toBoolean(int value) {
         return value != 0;
     }
@@ -213,6 +227,7 @@ public class BooleanUtils {
      * @return Boolean.TRUE if non-zero, Boolean.FALSE if zero,
      *  {@code null} if {@code null}
      */
+    @Pure
     public static Boolean toBooleanObject(int value) {
         return value == 0 ? Boolean.FALSE : Boolean.TRUE;
     }
@@ -235,6 +250,7 @@ public class BooleanUtils {
      * @return Boolean.TRUE if non-zero, Boolean.FALSE if zero,
      *  {@code null} if {@code null} input
      */
+    @Pure
     public static Boolean toBooleanObject(Integer value) {
         if (value == null) {
             return null;
@@ -258,6 +274,7 @@ public class BooleanUtils {
      * @return {@code true} or {@code false}
      * @throws IllegalArgumentException if no match
      */
+    @Pure
     public static boolean toBoolean(int value, int trueValue, int falseValue) {
         if (value == trueValue) {
             return true;
@@ -286,6 +303,7 @@ public class BooleanUtils {
      * @return {@code true} or {@code false}
      * @throws IllegalArgumentException if no match
      */
+    @Pure
     public static boolean toBoolean(Integer value, Integer trueValue, Integer falseValue) {
         if (value == null) {
             if (trueValue == null) {
@@ -321,6 +339,7 @@ public class BooleanUtils {
      * @return Boolean.TRUE, Boolean.FALSE, or {@code null}
      * @throws IllegalArgumentException if no match
      */
+    @Pure
     public static Boolean toBooleanObject(int value, int trueValue, int falseValue, int nullValue) {
         if (value == trueValue) {
             return Boolean.TRUE;
@@ -353,6 +372,7 @@ public class BooleanUtils {
      * @return Boolean.TRUE, Boolean.FALSE, or {@code null}
      * @throws IllegalArgumentException if no match
      */
+    @Pure
     public static Boolean toBooleanObject(Integer value, Integer trueValue, Integer falseValue, Integer nullValue) {
         if (value == null) {
             if (trueValue == null) {
@@ -389,6 +409,7 @@ public class BooleanUtils {
      * @param bool  the boolean to convert
      * @return one if {@code true}, zero if {@code false}
      */
+    @Pure
     public static int toInteger(boolean bool) {
         return bool ? 1 : 0;
     }
@@ -405,6 +426,7 @@ public class BooleanUtils {
      * @param bool  the boolean to convert
      * @return one if {@code true}, zero if {@code false}
      */
+    @Pure
     public static Integer toIntegerObject(boolean bool) {
         return bool ? NumberUtils.INTEGER_ONE : NumberUtils.INTEGER_ZERO;
     }
@@ -423,6 +445,7 @@ public class BooleanUtils {
      * @param bool  the Boolean to convert
      * @return one if Boolean.TRUE, zero if Boolean.FALSE, {@code null} if {@code null}
      */
+    @Pure
     public static Integer toIntegerObject(Boolean bool) {
         if (bool == null) {
             return null;
@@ -443,6 +466,7 @@ public class BooleanUtils {
      * @param falseValue  the value to return if {@code false}
      * @return the appropriate value
      */
+    @Pure
     public static int toInteger(boolean bool, int trueValue, int falseValue) {
         return bool ? trueValue : falseValue;
     }
@@ -462,6 +486,7 @@ public class BooleanUtils {
      * @param nullValue  the value to return if {@code null}
      * @return the appropriate value
      */
+    @Pure
     public static int toInteger(Boolean bool, int trueValue, int falseValue, int nullValue) {
         if (bool == null) {
             return nullValue;
@@ -482,6 +507,7 @@ public class BooleanUtils {
      * @param falseValue  the value to return if {@code false}, may be {@code null}
      * @return the appropriate value
      */
+    @Pure
     public static Integer toIntegerObject(boolean bool, Integer trueValue, Integer falseValue) {
         return bool ? trueValue : falseValue;
     }
@@ -501,6 +527,7 @@ public class BooleanUtils {
      * @param nullValue  the value to return if {@code null}, may be {@code null}
      * @return the appropriate value
      */
+    @Pure
     public static Integer toIntegerObject(Boolean bool, Integer trueValue, Integer falseValue, Integer nullValue) {
         if (bool == null) {
             return nullValue;
@@ -535,6 +562,7 @@ public class BooleanUtils {
      * @param str  the String to check
      * @return the Boolean value of the string, {@code null} if no match or {@code null} input
      */
+    @Pure
     public static Boolean toBooleanObject(String str) {
         // Previously used equalsIgnoreCase, which was fast for interned 'true'.
         // Non interned 'true' matched 15 times slower.
@@ -642,6 +670,7 @@ public class BooleanUtils {
      *  or if {@code null} input and {@code nullString} is {@code null}
      * @throws IllegalArgumentException if the String doesn't match
      */
+    @Pure
     public static Boolean toBooleanObject(String str, String trueString, String falseString, String nullString) {
         if (str == null) {
             if (trueString == null) {
@@ -691,6 +720,8 @@ public class BooleanUtils {
      * @param str  the String to check
      * @return the boolean value of the string, {@code false} if no match or the String is null
      */
+    @Pure
+    @Impure
     public static boolean toBoolean(String str) {
         return toBooleanObject(str) == Boolean.TRUE;
     }
@@ -709,6 +740,7 @@ public class BooleanUtils {
      * @return the boolean value of the string
      * @throws IllegalArgumentException if the String doesn't match
      */
+    @Pure
     public static boolean toBoolean(String str, String trueString, String falseString) {
         if (str == trueString) {
             return true;
@@ -740,6 +772,8 @@ public class BooleanUtils {
      * @param bool  the Boolean to check
      * @return {@code 'true'}, {@code 'false'}, or {@code null}
      */
+    @Pure
+    @Impure
     public static String toStringTrueFalse(Boolean bool) {
         return toString(bool, "true", "false", null);
     }
@@ -757,6 +791,8 @@ public class BooleanUtils {
      * @param bool  the Boolean to check
      * @return {@code 'on'}, {@code 'off'}, or {@code null}
      */
+    @Pure
+    @Impure
     public static String toStringOnOff(Boolean bool) {
         return toString(bool, "on", "off", null);
     }
@@ -774,6 +810,8 @@ public class BooleanUtils {
      * @param bool  the Boolean to check
      * @return {@code 'yes'}, {@code 'no'}, or {@code null}
      */
+    @Pure
+    @Impure
     public static String toStringYesNo(Boolean bool) {
         return toString(bool, "yes", "no", null);
     }
@@ -793,6 +831,7 @@ public class BooleanUtils {
      * @param nullString  the String to return if {@code null}, may be {@code null}
      * @return one of the three input Strings
      */
+    @Pure
     public static String toString(Boolean bool, String trueString, String falseString, String nullString) {
         if (bool == null) {
             return nullString;
@@ -814,6 +853,8 @@ public class BooleanUtils {
      * @param bool  the Boolean to check
      * @return {@code 'true'}, {@code 'false'}, or {@code null}
      */
+    @Pure
+    @Impure
     public static String toStringTrueFalse(boolean bool) {
         return toString(bool, "true", "false");
     }
@@ -830,6 +871,8 @@ public class BooleanUtils {
      * @param bool  the Boolean to check
      * @return {@code 'on'}, {@code 'off'}, or {@code null}
      */
+    @Pure
+    @Impure
     public static String toStringOnOff(boolean bool) {
         return toString(bool, "on", "off");
     }
@@ -846,6 +889,8 @@ public class BooleanUtils {
      * @param bool  the Boolean to check
      * @return {@code 'yes'}, {@code 'no'}, or {@code null}
      */
+    @Pure
+    @Impure
     public static String toStringYesNo(boolean bool) {
         return toString(bool, "yes", "no");
     }
@@ -863,6 +908,7 @@ public class BooleanUtils {
      * @param falseString  the String to return if {@code false}, may be {@code null}
      * @return one of the two input Strings
      */
+    @Pure
     public static String toString(boolean bool, String trueString, String falseString) {
         return bool ? trueString : falseString;
     }
@@ -883,6 +929,7 @@ public class BooleanUtils {
      * @throws IllegalArgumentException if {@code array} is {@code null}
      * @throws IllegalArgumentException if {@code array} is empty.
      */
+    @Pure
     public static boolean xor(boolean... array) {
         // Validates input
         if (array == null) {
@@ -925,6 +972,7 @@ public class BooleanUtils {
      * @throws IllegalArgumentException if {@code array} is empty.
      * @throws IllegalArgumentException if {@code array} contains a {@code null}
      */
+    @Impure
     public static Boolean xor(Boolean... array) {
         if (array == null) {
             throw new IllegalArgumentException("The Array must not be null");

@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * <p>Operations on bit-mapped fields.</p>
@@ -34,6 +37,7 @@ public class BitField {
      *  BitField. Bits that are set in this mask are the bits
      *  that this BitField operates on
      */
+    @SideEffectFree
     public BitField(int mask) {
         _mask = mask;
         int count = 0;
@@ -62,6 +66,8 @@ public class BitField {
      *  in
      * @return the selected bits, shifted right appropriately
      */
+    @Pure
+    @Impure
     public int getValue(int holder) {
         return getRawValue(holder) >> _shift_count;
     }
@@ -80,6 +86,8 @@ public class BitField {
      *  interested in
      * @return the selected bits, shifted right appropriately
      */
+    @Pure
+    @Impure
     public short getShortValue(short holder) {
         return (short) getValue(holder);
     }
@@ -91,6 +99,7 @@ public class BitField {
      *  interested in
      * @return the selected bits
      */
+    @Pure
     public int getRawValue(int holder) {
         return holder & _mask;
     }
@@ -102,6 +111,8 @@ public class BitField {
      *  interested in
      * @return the selected bits
      */
+    @Pure
+    @Impure
     public short getShortRawValue(short holder) {
         return (short) getRawValue(holder);
     }
@@ -119,6 +130,7 @@ public class BitField {
      * @return {@code true} if any of the bits are set,
      *  else {@code false}
      */
+    @Pure
     public boolean isSet(int holder) {
         return (holder & _mask) != 0;
     }
@@ -135,6 +147,7 @@ public class BitField {
      * @return {@code true} if all of the bits are set,
      *  else {@code false}
      */
+    @Pure
     public boolean isAllSet(int holder) {
         return (holder & _mask) == _mask;
     }
@@ -149,6 +162,7 @@ public class BitField {
      * @return the value of holder with the bits from the value
      *  parameter replacing the old bits
      */
+    @Pure
     public int setValue(int holder, int value) {
         return (holder & ~_mask) | ((value << _shift_count) & _mask);
     }
@@ -163,6 +177,8 @@ public class BitField {
      * @return the value of holder with the bits from the value
      *  parameter replacing the old bits
      */
+    @Pure
+    @Impure
     public short setShortValue(short holder, short value) {
         return (short) setValue(holder, value);
     }
@@ -175,6 +191,7 @@ public class BitField {
      * @return the value of holder with the specified bits cleared
      *  (set to {@code 0})
      */
+    @Pure
     public int clear(int holder) {
         return holder & ~_mask;
     }
@@ -187,6 +204,8 @@ public class BitField {
      * @return the value of holder with the specified bits cleared
      *  (set to {@code 0})
      */
+    @Pure
+    @Impure
     public short clearShort(short holder) {
         return (short) clear(holder);
     }
@@ -200,6 +219,8 @@ public class BitField {
      * @return the value of holder with the specified bits cleared
      *  (set to {@code 0})
      */
+    @Pure
+    @Impure
     public byte clearByte(byte holder) {
         return (byte) clear(holder);
     }
@@ -212,6 +233,7 @@ public class BitField {
      * @return the value of holder with the specified bits set
      *  to {@code 1}
      */
+    @Pure
     public int set(int holder) {
         return holder | _mask;
     }
@@ -224,6 +246,8 @@ public class BitField {
      * @return the value of holder with the specified bits set
      *  to {@code 1}
      */
+    @Pure
+    @Impure
     public short setShort(short holder) {
         return (short) set(holder);
     }
@@ -237,6 +261,8 @@ public class BitField {
      * @return the value of holder with the specified bits set
      *  to {@code 1}
      */
+    @Pure
+    @Impure
     public byte setByte(byte holder) {
         return (byte) set(holder);
     }
@@ -250,6 +276,8 @@ public class BitField {
      * @return the value of holder with the specified bits set or
      *         cleared
      */
+    @Pure
+    @Impure
     public int setBoolean(int holder, boolean flag) {
         return flag ? set(holder) : clear(holder);
     }
@@ -263,6 +291,8 @@ public class BitField {
      * @return the value of holder with the specified bits set or
      *  cleared
      */
+    @Pure
+    @Impure
     public short setShortBoolean(short holder, boolean flag) {
         return flag ? setShort(holder) : clearShort(holder);
     }
@@ -276,6 +306,8 @@ public class BitField {
      * @return the value of holder with the specified bits set or
      *  cleared
      */
+    @Pure
+    @Impure
     public byte setByteBoolean(byte holder, boolean flag) {
         return flag ? setByte(holder) : clearByte(holder);
     }

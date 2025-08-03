@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.math;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.math.BigInteger;
 
 /**
@@ -120,6 +122,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @param numerator  the numerator, for example the three in 'three sevenths'
      * @param denominator  the denominator, for example the seven in 'three sevenths'
      */
+    @Impure
     private Fraction(int numerator, int denominator) {
         super();
         this.numerator = numerator;
@@ -138,6 +141,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the denominator is <code>zero</code>
      * or the denominator is {@code negative} and the numerator is {@code Integer#MIN_VALUE}
      */
+    @Impure
     public static Fraction getFraction(int numerator, int denominator) {
         if (denominator == 0) {
             throw new ArithmeticException("The denominator must not be zero");
@@ -169,6 +173,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the resulting numerator exceeds 
      *  <code>Integer.MAX_VALUE</code>
      */
+    @Impure
     public static Fraction getFraction(int whole, int numerator, int denominator) {
         if (denominator == 0) {
             throw new ArithmeticException("The denominator must not be zero");
@@ -206,6 +211,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @return a new fraction instance, with the numerator and denominator reduced
      * @throws ArithmeticException if the denominator is <code>zero</code>
      */
+    @Impure
     public static Fraction getReducedFraction(int numerator, int denominator) {
         if (denominator == 0) {
             throw new ArithmeticException("The denominator must not be zero");
@@ -246,6 +252,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the calculated denominator is <code>zero</code>
      * @throws ArithmeticException if the the algorithm does not converge
      */
+    @Impure
     public static Fraction getFraction(double value) {
         int sign = (value < 0 ? -1 : 1);
         value = Math.abs(value);
@@ -316,6 +323,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws IllegalArgumentException if the string is <code>null</code>
      * @throws NumberFormatException if the number format is invalid
      */
+    @Impure
     public static Fraction getFraction(String str) {
         if (str == null) {
             throw new IllegalArgumentException("The string must not be null");
@@ -364,6 +372,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the numerator fraction part
      */
+    @Pure
     public int getNumerator() {
         return numerator;
     }
@@ -373,6 +382,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the denominator fraction part
      */
+    @Pure
     public int getDenominator() {
         return denominator;
     }
@@ -388,6 +398,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the numerator fraction part of a proper fraction, always positive
      */
+    @Pure
     public int getProperNumerator() {
         return Math.abs(numerator % denominator);
     }
@@ -403,6 +414,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the whole fraction part of a proper fraction, that includes the sign
      */
+    @Pure
     public int getProperWhole() {
         return numerator / denominator;
     }
@@ -416,6 +428,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the whole number fraction part
      */
+    @Pure
     @Override
     public int intValue() {
         return numerator / denominator;
@@ -427,6 +440,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the whole number fraction part
      */
+    @Pure
     @Override
     public long longValue() {
         return (long) numerator / denominator;
@@ -438,6 +452,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the fraction as a <code>float</code>
      */
+    @Pure
     @Override
     public float floatValue() {
         return ((float) numerator) / ((float) denominator);
@@ -449,6 +464,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return the fraction as a <code>double</code>
      */
+    @Pure
     @Override
     public double doubleValue() {
         return ((double) numerator) / ((double) denominator);
@@ -466,6 +482,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return a new reduced fraction instance, or this if no simplification possible
      */
+    @Impure
     public Fraction reduce() {
         if (numerator == 0) {
             return equals(ZERO) ? this : ZERO;
@@ -486,6 +503,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *         inverted.
      * @throws ArithmeticException if the fraction represents zero.
      */
+    @Impure
     public Fraction invert() {
         if (numerator == 0) {
             throw new ArithmeticException("Unable to invert zero.");
@@ -507,6 +525,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return a new fraction instance with the opposite signed numerator
      */
+    @Impure
     public Fraction negate() {
         // the positive range is one smaller than the negative range of an int.
         if (numerator==Integer.MIN_VALUE) {
@@ -524,6 +543,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @return <code>this</code> if it is positive, or a new positive fraction
      *  instance with the opposite signed numerator
      */
+    @Impure
     public Fraction abs() {
         if (numerator >= 0) {
             return this;
@@ -543,6 +563,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the resulting numerator or denominator exceeds
      *  <code>Integer.MAX_VALUE</code>
      */
+    @Impure
     public Fraction pow(int power) {
         if (power == 1) {
             return this;
@@ -573,6 +594,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @param v  a non-zero number
      * @return the greatest common divisor, never zero
      */
+    @Pure
     private static int greatestCommonDivisor(int u, int v) {
         // From Commons Math:
         if ((u == 0) || (v == 0)) {
@@ -636,6 +658,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the result can not be represented as
      *                             an int
      */
+    @Pure
     private static int mulAndCheck(int x, int y) {
         long m = ((long)x)*((long)y);
         if (m < Integer.MIN_VALUE ||
@@ -654,6 +677,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the result can not be represented as
      * an int
      */
+    @Pure
     private static int mulPosAndCheck(int x, int y) {
         /* assert x>=0 && y>=0; */
         long m = ((long)x)*((long)y);
@@ -672,6 +696,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the result can not be represented as
      * an int
      */
+    @Pure
     private static int addAndCheck(int x, int y) {
         long s = (long)x+(long)y;
         if (s < Integer.MIN_VALUE ||
@@ -690,6 +715,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the result can not be represented as
      * an int
      */
+    @Pure
     private static int subAndCheck(int x, int y) {
         long s = (long)x-(long)y;
         if (s < Integer.MIN_VALUE ||
@@ -709,6 +735,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the resulting numerator or denominator exceeds
      *  <code>Integer.MAX_VALUE</code>
      */
+    @Impure
     public Fraction add(Fraction fraction) {
         return addSub(fraction, true /* add */);
     }
@@ -723,6 +750,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the resulting numerator or denominator
      *   cannot be represented in an <code>int</code>.
      */
+    @Impure
     public Fraction subtract(Fraction fraction) {
         return addSub(fraction, false /* subtract */);
     }
@@ -737,6 +765,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the resulting numerator or denominator
      *   cannot be represented in an <code>int</code>.
      */
+    @Impure
     private Fraction addSub(Fraction fraction, boolean isAdd) {
         if (fraction == null) {
             throw new IllegalArgumentException("The fraction must not be null");
@@ -793,6 +822,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the resulting numerator or denominator exceeds
      *  <code>Integer.MAX_VALUE</code>
      */
+    @Impure
     public Fraction multiplyBy(Fraction fraction) {
         if (fraction == null) {
             throw new IllegalArgumentException("The fraction must not be null");
@@ -819,6 +849,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ArithmeticException if the resulting numerator or denominator exceeds
      *  <code>Integer.MAX_VALUE</code>
      */
+    @Impure
     public Fraction divideBy(Fraction fraction) {
         if (fraction == null) {
             throw new IllegalArgumentException("The fraction must not be null");
@@ -840,6 +871,8 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @param obj the reference object with which to compare
      * @return <code>true</code> if this object is equal
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {
@@ -858,6 +891,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return a hash code value for this object
      */
+    @Impure
     @Override
     public int hashCode() {
         if (hashCode == 0) {
@@ -879,6 +913,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      * @throws ClassCastException if the object is not a <code>Fraction</code>
      * @throws NullPointerException if the object is <code>null</code>
      */
+    @Pure
     public int compareTo(Fraction other) {
         if (this==other) {
             return 0;
@@ -906,6 +941,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return a <code>String</code> form of the fraction
      */
+    @Impure
     @Override
     public String toString() {
         if (toString == null) {
@@ -926,6 +962,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
      *
      * @return a <code>String</code> form of the fraction
      */
+    @Impure
     public String toProperString() {
         if (toProperString == null) {
             if (numerator == 0) {

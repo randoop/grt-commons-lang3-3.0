@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
@@ -43,6 +45,7 @@ public abstract class CharSequenceTranslator {
      * @return int count of codepoints consumed
      * @throws IOException if and only if the Writer produces an IOException
      */
+    @Impure
     public abstract int translate(CharSequence input, int index, Writer out) throws IOException;
 
     /**
@@ -50,6 +53,7 @@ public abstract class CharSequenceTranslator {
      * @param input CharSequence to be translated
      * @return String output of translation
      */
+    @Impure
     public final String translate(CharSequence input) {
         if (input == null) {
             return null;
@@ -72,6 +76,7 @@ public abstract class CharSequenceTranslator {
      * @param out Writer to translate the text to
      * @throws IOException if and only if the Writer produces an IOException
      */
+    @Impure
     public final void translate(CharSequence input, Writer out) throws IOException {
         if (out == null) {
             throw new IllegalArgumentException("The Writer must not be null");
@@ -111,6 +116,7 @@ public abstract class CharSequenceTranslator {
      * @param translators CharSequenceTranslator array of translators to merge with this one
      * @return CharSequenceTranslator merging this translator with the others
      */
+    @Impure
     public final CharSequenceTranslator with(CharSequenceTranslator... translators) {
         CharSequenceTranslator[] newArray = new CharSequenceTranslator[translators.length + 1];
         newArray[0] = this;
@@ -125,6 +131,7 @@ public abstract class CharSequenceTranslator {
      * @param codepoint The codepoint to convert.
      * @return An upper case hexadecimal <code>String</code>
      */
+    @SideEffectFree
     public static String hex(int codepoint) {
         return Integer.toHexString(codepoint).toUpperCase(Locale.ENGLISH);
     }

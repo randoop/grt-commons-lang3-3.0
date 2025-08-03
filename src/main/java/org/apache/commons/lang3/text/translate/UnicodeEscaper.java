@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -34,6 +35,7 @@ public class UnicodeEscaper extends CodePointTranslator {
     /**
      * <p>Constructs a <code>UnicodeEscaper</code> for all characters. </p>
      */
+    @Impure
     public UnicodeEscaper(){
         this(0, Integer.MAX_VALUE, true);
     }
@@ -48,6 +50,7 @@ public class UnicodeEscaper extends CodePointTranslator {
      * @param above int value representing the highest codepoint boundary
      * @param between whether to escape between the boundaries or outside them
      */
+    @Impure
     private UnicodeEscaper(int below, int above, boolean between) {
         this.below = below;
         this.above = above;
@@ -60,6 +63,7 @@ public class UnicodeEscaper extends CodePointTranslator {
      * @param codepoint below which to escape
      * @return the newly created {@code UnicodeEscaper} instance
      */
+    @Impure
     public static UnicodeEscaper below(int codepoint) {
         return outsideOf(codepoint, Integer.MAX_VALUE);
     }
@@ -70,6 +74,7 @@ public class UnicodeEscaper extends CodePointTranslator {
      * @param codepoint above which to escape
      * @return the newly created {@code UnicodeEscaper} instance
      */
+    @Impure
     public static UnicodeEscaper above(int codepoint) {
         return outsideOf(0, codepoint);
     }
@@ -81,6 +86,7 @@ public class UnicodeEscaper extends CodePointTranslator {
      * @param codepointHigh above which to escape
      * @return the newly created {@code UnicodeEscaper} instance
      */
+    @Impure
     public static UnicodeEscaper outsideOf(int codepointLow, int codepointHigh) {
         return new UnicodeEscaper(codepointLow, codepointHigh, false);
     }
@@ -92,6 +98,7 @@ public class UnicodeEscaper extends CodePointTranslator {
      * @param codepointHigh below which to escape
      * @return the newly created {@code UnicodeEscaper} instance
      */
+    @Impure
     public static UnicodeEscaper between(int codepointLow, int codepointHigh) {
         return new UnicodeEscaper(codepointLow, codepointHigh, true);
     }
@@ -99,6 +106,7 @@ public class UnicodeEscaper extends CodePointTranslator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public boolean translate(int codepoint, Writer out) throws IOException {
         if(between) {

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -154,6 +157,7 @@ public class StringUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public StringUtils() {
         super();
     }
@@ -179,6 +183,7 @@ public class StringUtils {
      * @return {@code true} if the CharSequence is empty or null
      * @since 3.0 Changed signature from isEmpty(String) to isEmpty(CharSequence)
      */
+    @Pure
     public static boolean isEmpty(CharSequence cs) {
         return cs == null || cs.length() == 0;
     }
@@ -198,6 +203,8 @@ public class StringUtils {
      * @return {@code true} if the CharSequence is not empty and not null
      * @since 3.0 Changed signature from isNotEmpty(String) to isNotEmpty(CharSequence)
      */
+    @Pure
+    @Impure
     public static boolean isNotEmpty(CharSequence cs) {
         return !StringUtils.isEmpty(cs);
     }
@@ -218,6 +225,7 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from isBlank(String) to isBlank(CharSequence)
      */
+    @Pure
     public static boolean isBlank(CharSequence cs) {
         int strLen;
         if (cs == null || (strLen = cs.length()) == 0) {
@@ -248,6 +256,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from isNotBlank(String) to isNotBlank(CharSequence)
      */
+    @Pure
+    @Impure
     public static boolean isNotBlank(CharSequence cs) {
         return !StringUtils.isBlank(cs);
     }
@@ -277,6 +287,7 @@ public class StringUtils {
      * @param str  the String to be trimmed, may be null
      * @return the trimmed string, {@code null} if null String input
      */
+    @SideEffectFree
     public static String trim(String str) {
         return str == null ? null : str.trim();
     }
@@ -303,6 +314,8 @@ public class StringUtils {
      *  {@code null} if only chars &lt;= 32, empty or null String input
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String trimToNull(String str) {
         String ts = trim(str);
         return isEmpty(ts) ? null : ts;
@@ -329,6 +342,7 @@ public class StringUtils {
      * @return the trimmed String, or an empty String if {@code null} input
      * @since 2.0
      */
+    @SideEffectFree
     public static String trimToEmpty(String str) {
         return str == null ? EMPTY : str.trim();
     }
@@ -357,6 +371,8 @@ public class StringUtils {
      * @param str  the String to remove whitespace from, may be null
      * @return the stripped String, {@code null} if null String input
      */
+    @SideEffectFree
+    @Impure
     public static String strip(String str) {
         return strip(str, null);
     }
@@ -384,6 +400,8 @@ public class StringUtils {
      *  {@code null} if whitespace, empty or null String input
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String stripToNull(String str) {
         if (str == null) {
             return null;
@@ -414,6 +432,8 @@ public class StringUtils {
      * @return the trimmed String, or an empty String if {@code null} input
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String stripToEmpty(String str) {
         return str == null ? EMPTY : strip(str, null);
     }
@@ -444,6 +464,8 @@ public class StringUtils {
      * @param stripChars  the characters to remove, null treated as whitespace
      * @return the stripped String, {@code null} if null String input
      */
+    @SideEffectFree
+    @Impure
     public static String strip(String str, String stripChars) {
         if (isEmpty(str)) {
             return str;
@@ -476,6 +498,7 @@ public class StringUtils {
      * @param stripChars  the characters to remove, null treated as whitespace
      * @return the stripped String, {@code null} if null String input
      */
+    @SideEffectFree
     public static String stripStart(String str, String stripChars) {
         int strLen;
         if (str == null || (strLen = str.length()) == 0) {
@@ -521,6 +544,7 @@ public class StringUtils {
      * @param stripChars  the set of characters to remove, null treated as whitespace
      * @return the stripped String, {@code null} if null String input
      */
+    @SideEffectFree
     public static String stripEnd(String str, String stripChars) {
         int end;
         if (str == null || (end = str.length()) == 0) {
@@ -562,6 +586,7 @@ public class StringUtils {
      * @param strs  the array to remove whitespace from, may be null
      * @return the stripped Strings, {@code null} if null array input
      */
+    @Impure
     public static String[] stripAll(String... strs) {
         return stripAll(strs, null);
     }
@@ -591,6 +616,7 @@ public class StringUtils {
      * @param stripChars  the characters to remove, null treated as whitespace
      * @return the stripped Strings, {@code null} if null array input
      */
+    @Impure
     public static String[] stripAll(String[] strs, String stripChars) {
         int strsLen;
         if (strs == null || (strsLen = strs.length) == 0) {
@@ -624,6 +650,7 @@ public class StringUtils {
      * @since 3.0
      */
     // See also Lucene's ASCIIFoldingFilter (Lucene 2.9) that replaces accented characters by their unaccented equivalent (and uncommitted bug fix: https://issues.apache.org/jira/browse/LUCENE-1343?focusedCommentId=12858907&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel#action_12858907).
+    @Impure
     public static String stripAccents(String input) {
         if(input == null) {
             return null;
@@ -661,6 +688,7 @@ public class StringUtils {
      * @throws InvocationTargetException if a reflection call throws an exception
      * @throws IllegalStateException if the {@code Normalizer} class is not available
      */
+    @Impure
     private static String removeAccentsJava6(CharSequence text)
         throws IllegalAccessException, InvocationTargetException {
         /*
@@ -685,6 +713,7 @@ public class StringUtils {
      * @throws InvocationTargetException if a reflection call throws an exception
      * @throws IllegalStateException if the {@code Normalizer} class is not available
      */
+    @Impure
     private static String removeAccentsSUN(CharSequence text)
         throws IllegalAccessException, InvocationTargetException {
         /*
@@ -769,6 +798,7 @@ public class StringUtils {
      *  both {@code null}
      * @since 3.0 Changed signature from equals(String, String) to equals(CharSequence, CharSequence)
      */
+    @Pure
     public static boolean equals(CharSequence cs1, CharSequence cs2) {
         return cs1 == null ? cs2 == null : cs1.equals(cs2);
     }
@@ -794,6 +824,8 @@ public class StringUtils {
      *  both {@code null}
      * @since 3.0 Changed signature from equalsIgnoreCase(String, String) to equalsIgnoreCase(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static boolean equalsIgnoreCase(CharSequence str1, CharSequence str2) {
         if (str1 == null || str2 == null) {
             return str1 == str2;
@@ -824,6 +856,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOf(String, int) to indexOf(CharSequence, int)
      */
+    @Pure
+    @Impure
     public static int indexOf(CharSequence seq, int searchChar) {
         if (isEmpty(seq)) {
             return INDEX_NOT_FOUND;
@@ -857,6 +891,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOf(String, int, int) to indexOf(CharSequence, int, int)
      */
+    @Pure
+    @Impure
     public static int indexOf(CharSequence seq, int searchChar, int startPos) {
         if (isEmpty(seq)) {
             return INDEX_NOT_FOUND;
@@ -888,6 +924,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOf(String, String) to indexOf(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static int indexOf(CharSequence seq, CharSequence searchSeq) {
         if (seq == null || searchSeq == null) {
             return INDEX_NOT_FOUND;
@@ -928,6 +966,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOf(String, String, int) to indexOf(CharSequence, CharSequence, int)
      */
+    @SideEffectFree
+    @Impure
     public static int indexOf(CharSequence seq, CharSequence searchSeq, int startPos) {
         if (seq == null || searchSeq == null) {
             return INDEX_NOT_FOUND;
@@ -969,6 +1009,8 @@ public class StringUtils {
      * @since 2.1
      * @since 3.0 Changed signature from ordinalIndexOf(String, String, int) to ordinalIndexOf(CharSequence, CharSequence, int)
      */
+    @SideEffectFree
+    @Impure
     public static int ordinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal) {
         return ordinalIndexOf(str, searchStr, ordinal, false);
     }
@@ -987,6 +1029,8 @@ public class StringUtils {
      *  {@code -1} ({@code INDEX_NOT_FOUND}) if no match or {@code null} string input
      */
     // Shared code between ordinalIndexOf(String,String,int) and lastOrdinalIndexOf(String,String,int)
+    @SideEffectFree
+    @Impure
     private static int ordinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal, boolean lastIndex) {
         if (str == null || searchStr == null || ordinal <= 0) {
             return INDEX_NOT_FOUND;
@@ -1035,6 +1079,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from indexOfIgnoreCase(String, String) to indexOfIgnoreCase(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static int indexOfIgnoreCase(CharSequence str, CharSequence searchStr) {
         return indexOfIgnoreCase(str, searchStr, 0);
     }
@@ -1071,6 +1117,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from indexOfIgnoreCase(String, String, int) to indexOfIgnoreCase(CharSequence, CharSequence, int)
      */
+    @SideEffectFree
+    @Impure
     public static int indexOfIgnoreCase(CharSequence str, CharSequence searchStr, int startPos) {
         if (str == null || searchStr == null) {
             return INDEX_NOT_FOUND;
@@ -1115,6 +1163,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from lastIndexOf(String, int) to lastIndexOf(CharSequence, int)
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(CharSequence seq, int searchChar) {
         if (isEmpty(seq)) {
             return INDEX_NOT_FOUND;
@@ -1150,6 +1200,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from lastIndexOf(String, int, int) to lastIndexOf(CharSequence, int, int)
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(CharSequence seq, int searchChar, int startPos) {
         if (isEmpty(seq)) {
             return INDEX_NOT_FOUND;
@@ -1180,6 +1232,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from lastIndexOf(String, String) to lastIndexOf(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static int lastIndexOf(CharSequence seq, CharSequence searchSeq) {
         if (seq == null || searchSeq == null) {
             return INDEX_NOT_FOUND;
@@ -1221,6 +1275,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from lastOrdinalIndexOf(String, String, int) to lastOrdinalIndexOf(CharSequence, CharSequence, int)
      */
+    @SideEffectFree
+    @Impure
     public static int lastOrdinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal) {
         return ordinalIndexOf(str, searchStr, ordinal, true);
     }
@@ -1254,6 +1310,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from lastIndexOf(String, String, int) to lastIndexOf(CharSequence, CharSequence, int)
      */
+    @SideEffectFree
+    @Impure
     public static int lastIndexOf(CharSequence seq, CharSequence searchSeq, int startPos) {
         if (seq == null || searchSeq == null) {
             return INDEX_NOT_FOUND;
@@ -1284,6 +1342,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from lastIndexOfIgnoreCase(String, String) to lastIndexOfIgnoreCase(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static int lastIndexOfIgnoreCase(CharSequence str, CharSequence searchStr) {
         if (str == null || searchStr == null) {
             return INDEX_NOT_FOUND;
@@ -1320,6 +1380,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from lastIndexOfIgnoreCase(String, String, int) to lastIndexOfIgnoreCase(CharSequence, CharSequence, int)
      */
+    @SideEffectFree
+    @Impure
     public static int lastIndexOfIgnoreCase(CharSequence str, CharSequence searchStr, int startPos) {
         if (str == null || searchStr == null) {
             return INDEX_NOT_FOUND;
@@ -1364,6 +1426,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from contains(String, int) to contains(CharSequence, int)
      */
+    @Pure
+    @Impure
     public static boolean contains(CharSequence seq, int searchChar) {
         if (isEmpty(seq)) {
             return false;
@@ -1393,6 +1457,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from contains(String, String) to contains(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static boolean contains(CharSequence seq, CharSequence searchSeq) {
         if (seq == null || searchSeq == null) {
             return false;
@@ -1424,6 +1490,8 @@ public class StringUtils {
      * case or false if not or {@code null} string input
      * @since 3.0 Changed signature from containsIgnoreCase(String, String) to containsIgnoreCase(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static boolean containsIgnoreCase(CharSequence str, CharSequence searchStr) {
         if (str == null || searchStr == null) {
             return false;
@@ -1447,6 +1515,8 @@ public class StringUtils {
      * @since 3.0
      */
     // From org.springframework.util.StringUtils, under Apache License 2.0
+    @Pure
+    @Impure
     public static boolean containsWhitespace(CharSequence seq) {
         if (isEmpty(seq)) {
             return false;
@@ -1485,6 +1555,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOfAny(String, char[]) to indexOfAny(CharSequence, char...)
      */
+    @Pure
+    @Impure
     public static int indexOfAny(CharSequence cs, char... searchChars) {
         if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {
             return INDEX_NOT_FOUND;
@@ -1534,6 +1606,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOfAny(String, String) to indexOfAny(CharSequence, String)
      */
+    @SideEffectFree
+    @Impure
     public static int indexOfAny(CharSequence cs, String searchChars) {
         if (isEmpty(cs) || isEmpty(searchChars)) {
             return INDEX_NOT_FOUND;
@@ -1567,6 +1641,8 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from containsAny(String, char[]) to containsAny(CharSequence, char...)
      */
+    @Pure
+    @Impure
     public static boolean containsAny(CharSequence cs, char... searchChars) {
         if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {
             return false;
@@ -1625,6 +1701,7 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from containsAny(String, String) to containsAny(CharSequence, CharSequence)
      */
+    @Impure
     public static boolean containsAny(CharSequence cs, CharSequence searchChars) {
         if (searchChars == null) {
             return false;
@@ -1658,6 +1735,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOfAnyBut(String, char[]) to indexOfAnyBut(CharSequence, char...)
      */
+    @Pure
+    @Impure
     public static int indexOfAnyBut(CharSequence cs, char... searchChars) {
         if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {
             return INDEX_NOT_FOUND;
@@ -1708,6 +1787,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from indexOfAnyBut(String, String) to indexOfAnyBut(CharSequence, CharSequence)
      */
+    @Pure
+    @Impure
     public static int indexOfAnyBut(CharSequence seq, CharSequence searchChars) {
         if (isEmpty(seq) || isEmpty(searchChars)) {
             return INDEX_NOT_FOUND;
@@ -1754,6 +1835,8 @@ public class StringUtils {
      * @return true if it only contains valid chars and is non-null
      * @since 3.0 Changed signature from containsOnly(String, char[]) to containsOnly(CharSequence, char...)
      */
+    @Pure
+    @Impure
     public static boolean containsOnly(CharSequence cs, char... valid) {
         // All these pre-checks are to maintain API with an older version
         if (valid == null || cs == null) {
@@ -1791,6 +1874,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from containsOnly(String, String) to containsOnly(CharSequence, String)
      */
+    @SideEffectFree
+    @Impure
     public static boolean containsOnly(CharSequence cs, String validChars) {
         if (cs == null || validChars == null) {
             return false;
@@ -1823,6 +1908,7 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from containsNone(String, char[]) to containsNone(CharSequence, char...)
      */
+    @Pure
     public static boolean containsNone(CharSequence cs, char... searchChars) {
         if (cs == null || searchChars == null) {
             return true;
@@ -1876,6 +1962,8 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from containsNone(String, String) to containsNone(CharSequence, String)
      */
+    @SideEffectFree
+    @Impure
     public static boolean containsNone(CharSequence cs, String invalidChars) {
         if (cs == null || invalidChars == null) {
             return true;
@@ -1912,6 +2000,8 @@ public class StringUtils {
      * @return the first index of any of the searchStrs in str, -1 if no match
      * @since 3.0 Changed signature from indexOfAny(String, String[]) to indexOfAny(CharSequence, CharSequence...)
      */
+    @SideEffectFree
+    @Impure
     public static int indexOfAny(CharSequence str, CharSequence... searchStrs) {
         if (str == null || searchStrs == null) {
             return INDEX_NOT_FOUND;
@@ -1966,6 +2056,8 @@ public class StringUtils {
      * @return the last index of any of the CharSequences, -1 if no match
      * @since 3.0 Changed signature from lastIndexOfAny(String, String[]) to lastIndexOfAny(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static int lastIndexOfAny(CharSequence str, CharSequence... searchStrs) {
         if (str == null || searchStrs == null) {
             return INDEX_NOT_FOUND;
@@ -2012,6 +2104,7 @@ public class StringUtils {
      *  count back from the end of the String by this many characters
      * @return substring from start position, {@code null} if null String input
      */
+    @SideEffectFree
     public static String substring(String str, int start) {
         if (str == null) {
             return null;
@@ -2067,6 +2160,7 @@ public class StringUtils {
      * @return substring from start position to end position,
      *  {@code null} if null String input
      */
+    @SideEffectFree
     public static String substring(String str, int start, int end) {
         if (str == null) {
             return null;
@@ -2122,6 +2216,7 @@ public class StringUtils {
      * @param len  the length of the required String
      * @return the leftmost characters, {@code null} if null String input
      */
+    @SideEffectFree
     public static String left(String str, int len) {
         if (str == null) {
             return null;
@@ -2155,6 +2250,7 @@ public class StringUtils {
      * @param len  the length of the required String
      * @return the rightmost characters, {@code null} if null String input
      */
+    @SideEffectFree
     public static String right(String str, int len) {
         if (str == null) {
             return null;
@@ -2193,6 +2289,7 @@ public class StringUtils {
      * @param len  the length of the required String
      * @return the middle characters, {@code null} if null String input
      */
+    @SideEffectFree
     public static String mid(String str, int pos, int len) {
         if (str == null) {
             return null;
@@ -2238,6 +2335,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String substringBefore(String str, String separator) {
         if (isEmpty(str) || separator == null) {
             return str;
@@ -2280,6 +2379,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String substringAfter(String str, String separator) {
         if (isEmpty(str)) {
             return str;
@@ -2321,6 +2422,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String substringBeforeLast(String str, String separator) {
         if (isEmpty(str) || isEmpty(separator)) {
             return str;
@@ -2361,6 +2464,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String substringAfterLast(String str, String separator) {
         if (isEmpty(str)) {
             return str;
@@ -2398,6 +2503,8 @@ public class StringUtils {
      * @return the substring, {@code null} if no match
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String substringBetween(String str, String tag) {
         return substringBetween(str, tag, tag);
     }
@@ -2429,6 +2536,7 @@ public class StringUtils {
      * @return the substring, {@code null} if no match
      * @since 2.0
      */
+    @SideEffectFree
     public static String substringBetween(String str, String open, String close) {
         if (str == null || open == null || close == null) {
             return null;
@@ -2465,6 +2573,7 @@ public class StringUtils {
      * @return a String Array of substrings, or {@code null} if no match
      * @since 2.3
      */
+    @Impure
     public static String[] substringsBetween(String str, String open, String close) {
         if (str == null || isEmpty(open) || isEmpty(close)) {
             return null;
@@ -2523,6 +2632,7 @@ public class StringUtils {
      * @param str  the String to parse, may be null
      * @return an array of parsed Strings, {@code null} if null String input
      */
+    @Impure
     public static String[] split(String str) {
         return split(str, null, -1);
     }
@@ -2551,6 +2661,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.0
      */
+    @Impure
     public static String[] split(String str, char separatorChar) {
         return splitWorker(str, separatorChar, false);
     }
@@ -2580,6 +2691,7 @@ public class StringUtils {
      *  {@code null} splits on whitespace
      * @return an array of parsed Strings, {@code null} if null String input
      */
+    @Impure
     public static String[] split(String str, String separatorChars) {
         return splitWorker(str, separatorChars, -1, false);
     }
@@ -2614,6 +2726,7 @@ public class StringUtils {
      *  array. A zero or negative value implies no limit
      * @return an array of parsed Strings, {@code null} if null String input
      */
+    @Impure
     public static String[] split(String str, String separatorChars, int max) {
         return splitWorker(str, separatorChars, max, false);
     }
@@ -2641,6 +2754,7 @@ public class StringUtils {
      *  {@code null} splits on whitespace
      * @return an array of parsed Strings, {@code null} if null String was input
      */
+    @Impure
     public static String[] splitByWholeSeparator(String str, String separator) {
         return splitByWholeSeparatorWorker( str, separator, -1, false ) ;
     }
@@ -2672,6 +2786,7 @@ public class StringUtils {
      *  array. A zero or negative value implies no limit.
      * @return an array of parsed Strings, {@code null} if null String was input
      */
+    @Impure
     public static String[] splitByWholeSeparator( String str, String separator, int max ) {
         return splitByWholeSeparatorWorker(str, separator, max, false);
     }
@@ -2701,6 +2816,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String was input
      * @since 2.4
      */
+    @Impure
     public static String[] splitByWholeSeparatorPreserveAllTokens(String str, String separator) {
         return splitByWholeSeparatorWorker(str, separator, -1, true);
     }
@@ -2734,6 +2850,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String was input
      * @since 2.4
      */
+    @Impure
     public static String[] splitByWholeSeparatorPreserveAllTokens(String str, String separator, int max) {
         return splitByWholeSeparatorWorker(str, separator, max, true);
     }
@@ -2752,6 +2869,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.4
      */
+    @Impure
     private static String[] splitByWholeSeparatorWorker(
             String str, String separator, int max, boolean preserveAllTokens) {
         if (str == null) {
@@ -2843,6 +2961,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.1
      */
+    @Impure
     public static String[] splitPreserveAllTokens(String str) {
         return splitWorker(str, null, -1, true);
     }
@@ -2879,6 +2998,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.1
      */
+    @Impure
     public static String[] splitPreserveAllTokens(String str, char separatorChar) {
         return splitWorker(str, separatorChar, true);
     }
@@ -2895,6 +3015,7 @@ public class StringUtils {
      * separators are treated as one separator.
      * @return an array of parsed Strings, {@code null} if null String input
      */
+    @Impure
     private static String[] splitWorker(String str, char separatorChar, boolean preserveAllTokens) {
         // Performance tuned for 2.0 (JDK1.4)
 
@@ -2962,6 +3083,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.1
      */
+    @Impure
     public static String[] splitPreserveAllTokens(String str, String separatorChars) {
         return splitWorker(str, separatorChars, -1, true);
     }
@@ -3002,6 +3124,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.1
      */
+    @Impure
     public static String[] splitPreserveAllTokens(String str, String separatorChars, int max) {
         return splitWorker(str, separatorChars, max, true);
     }
@@ -3020,6 +3143,7 @@ public class StringUtils {
      * separators are treated as one separator.
      * @return an array of parsed Strings, {@code null} if null String input
      */
+    @Impure
     private static String[] splitWorker(String str, String separatorChars, int max, boolean preserveAllTokens) {
         // Performance tuned for 2.0 (JDK1.4)
         // Direct code is quicker than StringTokenizer.
@@ -3124,6 +3248,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.4
      */
+    @Impure
     public static String[] splitByCharacterType(String str) {
         return splitByCharacterType(str, false);
     }
@@ -3152,6 +3277,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.4
      */
+    @Impure
     public static String[] splitByCharacterTypeCamelCase(String str) {
         return splitByCharacterType(str, true);
     }
@@ -3170,6 +3296,7 @@ public class StringUtils {
      * @return an array of parsed Strings, {@code null} if null String input
      * @since 2.4
      */
+    @Impure
     private static String[] splitByCharacterType(String str, boolean camelCase) {
         if (str == null) {
             return null;
@@ -3226,6 +3353,7 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature to use varargs
      */
+    @Impure
     public static <T> String join(T... elements) {
         return join(elements, null);
     }
@@ -3252,6 +3380,7 @@ public class StringUtils {
      * @return the joined String, {@code null} if null array input
      * @since 2.0
      */
+    @Impure
     public static String join(Object[] array, char separator) {
         if (array == null) {
             return null;
@@ -3286,6 +3415,7 @@ public class StringUtils {
      * @return the joined String, {@code null} if null array input
      * @since 2.0
      */
+    @Impure
     public static String join(Object[] array, char separator, int startIndex, int endIndex) {
         if (array == null) {
             return null;
@@ -3331,6 +3461,7 @@ public class StringUtils {
      * @param separator  the separator character to use, null treated as ""
      * @return the joined String, {@code null} if null array input
      */
+    @Impure
     public static String join(Object[] array, String separator) {
         if (array == null) {
             return null;
@@ -3365,6 +3496,7 @@ public class StringUtils {
      * an error to pass in an end index past the end of the array
      * @return the joined String, {@code null} if null array input
      */
+    @Impure
     public static String join(Object[] array, String separator, int startIndex, int endIndex) {
         if (array == null) {
             return null;
@@ -3407,6 +3539,7 @@ public class StringUtils {
      * @return the joined String, {@code null} if null iterator input
      * @since 2.0
      */
+    @Impure
     public static String join(Iterator<?> iterator, char separator) {
 
         // handle null, zero and one elements before building a buffer
@@ -3451,6 +3584,7 @@ public class StringUtils {
      * @param separator  the separator character to use, null treated as ""
      * @return the joined String, {@code null} if null iterator input
      */
+    @Impure
     public static String join(Iterator<?> iterator, String separator) {
 
         // handle null, zero and one elements before building a buffer
@@ -3497,6 +3631,7 @@ public class StringUtils {
      * @return the joined String, {@code null} if null iterator input
      * @since 2.3
      */
+    @Impure
     public static String join(Iterable<?> iterable, char separator) {
         if (iterable == null) {
             return null;
@@ -3518,6 +3653,7 @@ public class StringUtils {
      * @return the joined String, {@code null} if null iterator input
      * @since 2.3
      */
+    @Impure
     public static String join(Iterable<?> iterable, String separator) {
         if (iterable == null) {
             return null;
@@ -3541,6 +3677,7 @@ public class StringUtils {
      * @param str  the String to delete whitespace from, may be null
      * @return the String without whitespaces, {@code null} if null String input
      */
+    @Impure
     public static String deleteWhitespace(String str) {
         if (isEmpty(str)) {
             return str;
@@ -3585,6 +3722,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static String removeStart(String str, String remove) {
         if (isEmpty(str) || isEmpty(remove)) {
             return str;
@@ -3620,6 +3759,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.4
      */
+    @SideEffectFree
+    @Impure
     public static String removeStartIgnoreCase(String str, String remove) {
         if (isEmpty(str) || isEmpty(remove)) {
             return str;
@@ -3654,6 +3795,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static String removeEnd(String str, String remove) {
         if (isEmpty(str) || isEmpty(remove)) {
             return str;
@@ -3690,6 +3833,8 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.4
      */
+    @SideEffectFree
+    @Impure
     public static String removeEndIgnoreCase(String str, String remove) {
         if (isEmpty(str) || isEmpty(remove)) {
             return str;
@@ -3723,6 +3868,7 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.1
      */
+    @Impure
     public static String remove(String str, String remove) {
         if (isEmpty(str) || isEmpty(remove)) {
             return str;
@@ -3749,6 +3895,7 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.1
      */
+    @Impure
     public static String remove(String str, char remove) {
         if (isEmpty(str) || str.indexOf(remove) == INDEX_NOT_FOUND) {
             return str;
@@ -3788,6 +3935,7 @@ public class StringUtils {
      * @return the text with any replacements processed,
      *  {@code null} if null String input
      */
+    @Impure
     public static String replaceOnce(String text, String searchString, String replacement) {
         return replace(text, searchString, replacement, 1);
     }
@@ -3815,6 +3963,7 @@ public class StringUtils {
      * @return the text with any replacements processed,
      *  {@code null} if null String input
      */
+    @Impure
     public static String replace(String text, String searchString, String replacement) {
         return replace(text, searchString, replacement, -1);
     }
@@ -3847,6 +3996,7 @@ public class StringUtils {
      * @return the text with any replacements processed,
      *  {@code null} if null String input
      */
+    @Impure
     public static String replace(String text, String searchString, String replacement, int max) {
         if (isEmpty(text) || isEmpty(searchString) || replacement == null || max == 0) {
             return text;
@@ -3912,6 +4062,7 @@ public class StringUtils {
      *             and/or size 0)
      * @since 2.4
      */
+    @Impure
     public static String replaceEach(String text, String[] searchList, String[] replacementList) {
         return replaceEach(text, searchList, replacementList, false, 0);
     }
@@ -3961,6 +4112,7 @@ public class StringUtils {
      *             and/or size 0)
      * @since 2.4
      */
+    @Impure
     public static String replaceEachRepeatedly(String text, String[] searchList, String[] replacementList) {
         // timeToLive should be 0 if not used or nothing to replace, else it's
         // the length of the replace array
@@ -4016,6 +4168,7 @@ public class StringUtils {
      *             and/or size 0)
      * @since 2.4
      */
+    @Impure
     private static String replaceEach(
             String text, String[] searchList, String[] replacementList, boolean repeat, int timeToLive) {
 
@@ -4165,6 +4318,7 @@ public class StringUtils {
      * @return modified String, {@code null} if null string input
      * @since 2.0
      */
+    @SideEffectFree
     public static String replaceChars(String str, char searchChar, char replaceChar) {
         if (str == null) {
             return null;
@@ -4208,6 +4362,7 @@ public class StringUtils {
      * @return modified String, {@code null} if null string input
      * @since 2.0
      */
+    @Impure
     public static String replaceChars(String str, String searchChars, String replaceChars) {
         if (isEmpty(str) || isEmpty(searchChars)) {
             return str;
@@ -4268,6 +4423,7 @@ public class StringUtils {
      * @return overlayed String, {@code null} if null String input
      * @since 2.0
      */
+    @Impure
     public static String overlay(String str, String overlay, int start, int end) {
         if (str == null) {
             return null;
@@ -4327,6 +4483,8 @@ public class StringUtils {
      * @param str  the String to chomp a newline from, may be null
      * @return String without newline, {@code null} if null String input
      */
+    @SideEffectFree
+    @Impure
     public static String chomp(String str) {
         if (isEmpty(str)) {
             return str;
@@ -4379,6 +4537,8 @@ public class StringUtils {
      * @param separator  separator String, may be null
      * @return String without trailing separator, {@code null} if null String input
      */
+    @SideEffectFree
+    @Impure
     public static String chomp(String str, String separator) {
         if (isEmpty(str) || separator == null) {
             return str;
@@ -4414,6 +4574,7 @@ public class StringUtils {
      * @param str  the String to chop last character from, may be null
      * @return String without last character, {@code null} if null String input
      */
+    @SideEffectFree
     public static String chop(String str) {
         if (str == null) {
             return null;
@@ -4456,6 +4617,7 @@ public class StringUtils {
      * @return a new String consisting of the original String repeated,
      *  {@code null} if null String input
      */
+    @Impure
     public static String repeat(String str, int repeat) {
         // Performance tuned for 2.0 (JDK1.4)
 
@@ -4515,6 +4677,7 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.5
      */
+    @Impure
     public static String repeat(String str, String separator, int repeat) {
         if(str == null || separator == null) {
             return repeat(str, repeat);
@@ -4547,6 +4710,7 @@ public class StringUtils {
      * @return String with repeated character
      * @see #repeat(String, int)
      */
+    @Impure
     public static String repeat(char ch, int repeat) {
         char[] buf = new char[repeat];
         for (int i = repeat - 1; i >= 0; i--) {
@@ -4574,6 +4738,7 @@ public class StringUtils {
      * @return right padded String or original String if no padding is necessary,
      *  {@code null} if null String input
      */
+    @Impure
     public static String rightPad(String str, int size) {
         return rightPad(str, size, ' ');
     }
@@ -4599,6 +4764,7 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.0
      */
+    @Impure
     public static String rightPad(String str, int size, char padChar) {
         if (str == null) {
             return null;
@@ -4636,6 +4802,7 @@ public class StringUtils {
      * @return right padded String or original String if no padding is necessary,
      *  {@code null} if null String input
      */
+    @Impure
     public static String rightPad(String str, int size, String padStr) {
         if (str == null) {
             return null;
@@ -4686,6 +4853,7 @@ public class StringUtils {
      * @return left padded String or original String if no padding is necessary,
      *  {@code null} if null String input
      */
+    @Impure
     public static String leftPad(String str, int size) {
         return leftPad(str, size, ' ');
     }
@@ -4711,6 +4879,7 @@ public class StringUtils {
      *  {@code null} if null String input
      * @since 2.0
      */
+    @Impure
     public static String leftPad(String str, int size, char padChar) {
         if (str == null) {
             return null;
@@ -4748,6 +4917,7 @@ public class StringUtils {
      * @return left padded String or original String if no padding is necessary,
      *  {@code null} if null String input
      */
+    @Impure
     public static String leftPad(String str, int size, String padStr) {
         if (str == null) {
             return null;
@@ -4790,6 +4960,7 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from length(String) to length(CharSequence)
      */
+    @Pure
     public static int length(CharSequence cs) {
         return cs == null ? 0 : cs.length();
     }
@@ -4819,6 +4990,7 @@ public class StringUtils {
      * @param size  the int size of new String, negative treated as zero
      * @return centered String, {@code null} if null String input
      */
+    @Impure
     public static String center(String str, int size) {
         return center(str, size, ' ');
     }
@@ -4847,6 +5019,7 @@ public class StringUtils {
      * @return centered String, {@code null} if null String input
      * @since 2.0
      */
+    @Impure
     public static String center(String str, int size, char padChar) {
         if (str == null || size <= 0) {
             return str;
@@ -4887,6 +5060,7 @@ public class StringUtils {
      * @return centered String, {@code null} if null String input
      * @throws IllegalArgumentException if padStr is {@code null} or empty
      */
+    @Impure
     public static String center(String str, int size, String padStr) {
         if (str == null || size <= 0) {
             return str;
@@ -4925,6 +5099,7 @@ public class StringUtils {
      * @param str  the String to upper case, may be null
      * @return the upper cased String, {@code null} if null String input
      */
+    @SideEffectFree
     public static String upperCase(String str) {
         if (str == null) {
             return null;
@@ -4948,6 +5123,7 @@ public class StringUtils {
      * @return the upper cased String, {@code null} if null String input
      * @since 2.5
      */
+    @SideEffectFree
     public static String upperCase(String str, Locale locale) {
         if (str == null) {
             return null;
@@ -4974,6 +5150,7 @@ public class StringUtils {
      * @param str  the String to lower case, may be null
      * @return the lower cased String, {@code null} if null String input
      */
+    @SideEffectFree
     public static String lowerCase(String str) {
         if (str == null) {
             return null;
@@ -4997,6 +5174,7 @@ public class StringUtils {
      * @return the lower cased String, {@code null} if null String input
      * @since 2.5
      */
+    @SideEffectFree
     public static String lowerCase(String str, Locale locale) {
         if (str == null) {
             return null;
@@ -5024,6 +5202,7 @@ public class StringUtils {
      * @see #uncapitalize(String)
      * @since 2.0
      */
+    @Impure
     public static String capitalize(String str) {
         int strLen;
         if (str == null || (strLen = str.length()) == 0) {
@@ -5055,6 +5234,7 @@ public class StringUtils {
      * @see #capitalize(String)
      * @since 2.0
      */
+    @Impure
     public static String uncapitalize(String str) {
         int strLen;
         if (str == null || (strLen = str.length()) == 0) {
@@ -5093,6 +5273,7 @@ public class StringUtils {
      * @param str  the String to swap case, may be null
      * @return the changed String, {@code null} if null String input
      */
+    @Impure
     public static String swapCase(String str) {
         if (StringUtils.isEmpty(str)) {
             return str;
@@ -5135,6 +5316,8 @@ public class StringUtils {
      * @return the number of occurrences, 0 if either CharSequence is {@code null}
      * @since 3.0 Changed signature from countMatches(String, String) to countMatches(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static int countMatches(CharSequence str, CharSequence sub) {
         if (isEmpty(str) || isEmpty(sub)) {
             return 0;
@@ -5170,6 +5353,7 @@ public class StringUtils {
      * @since 3.0 Changed signature from isAlpha(String) to isAlpha(CharSequence)
      * @since 3.0 Changed "" to return false and not true
      */
+    @Pure
     public static boolean isAlpha(CharSequence cs) {
         if (cs == null || cs.length() == 0) {
             return false;
@@ -5205,6 +5389,7 @@ public class StringUtils {
      *  and is non-null
      * @since 3.0 Changed signature from isAlphaSpace(String) to isAlphaSpace(CharSequence)
      */
+    @Pure
     public static boolean isAlphaSpace(CharSequence cs) {
         if (cs == null) {
             return false;
@@ -5240,6 +5425,7 @@ public class StringUtils {
      * @since 3.0 Changed signature from isAlphanumeric(String) to isAlphanumeric(CharSequence)
      * @since 3.0 Changed "" to return false and not true
      */
+    @Pure
     public static boolean isAlphanumeric(CharSequence cs) {
         if (cs == null || cs.length() == 0) {
             return false;
@@ -5275,6 +5461,7 @@ public class StringUtils {
      *  and is non-null
      * @since 3.0 Changed signature from isAlphanumericSpace(String) to isAlphanumericSpace(CharSequence)
      */
+    @Pure
     public static boolean isAlphanumericSpace(CharSequence cs) {
         if (cs == null) {
             return false;
@@ -5314,6 +5501,8 @@ public class StringUtils {
      * @since 2.1
      * @since 3.0 Changed signature from isAsciiPrintable(String) to isAsciiPrintable(CharSequence)
      */
+    @Pure
+    @Impure
     public static boolean isAsciiPrintable(CharSequence cs) {
         if (cs == null) {
             return false;
@@ -5350,6 +5539,7 @@ public class StringUtils {
      * @since 3.0 Changed signature from isNumeric(String) to isNumeric(CharSequence)
      * @since 3.0 Changed "" to return false and not true
      */
+    @Pure
     public static boolean isNumeric(CharSequence cs) {
         if (cs == null || cs.length() == 0) {
             return false;
@@ -5387,6 +5577,7 @@ public class StringUtils {
      *  and is non-null
      * @since 3.0 Changed signature from isNumericSpace(String) to isNumericSpace(CharSequence)
      */
+    @Pure
     public static boolean isNumericSpace(CharSequence cs) {
         if (cs == null) {
             return false;
@@ -5420,6 +5611,7 @@ public class StringUtils {
      * @since 2.0
      * @since 3.0 Changed signature from isWhitespace(String) to isWhitespace(CharSequence)
      */
+    @Pure
     public static boolean isWhitespace(CharSequence cs) {
         if (cs == null) {
             return false;
@@ -5452,6 +5644,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from isAllLowerCase(String) to isAllLowerCase(CharSequence)
      */
+    @Pure
+    @Impure
     public static boolean isAllLowerCase(CharSequence cs) {
         if (cs == null || isEmpty(cs)) {
             return false;
@@ -5484,6 +5678,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from isAllUpperCase(String) to isAllUpperCase(CharSequence)
      */
+    @Pure
+    @Impure
     public static boolean isAllUpperCase(CharSequence cs) {
         if (cs == null || isEmpty(cs)) {
             return false;
@@ -5515,6 +5711,7 @@ public class StringUtils {
      * @return the passed in String, or the empty String if it
      *  was {@code null}
      */
+    @Pure
     public static String defaultString(String str) {
         return str == null ? EMPTY : str;
     }
@@ -5536,6 +5733,7 @@ public class StringUtils {
      *  if the input is {@code null}, may be null
      * @return the passed in String, or the default if it was {@code null}
      */
+    @Pure
     public static String defaultString(String str, String defaultStr) {
         return str == null ? defaultStr : str;
     }
@@ -5558,6 +5756,8 @@ public class StringUtils {
      * @return the passed in CharSequence, or the default
      * @see StringUtils#defaultString(String, String)
      */
+    @Pure
+    @Impure
     public static <T extends CharSequence> T defaultIfBlank(T str, T defaultStr) {
         return StringUtils.isBlank(str) ? defaultStr : str;
     }
@@ -5579,6 +5779,8 @@ public class StringUtils {
      * @return the passed in CharSequence, or the default
      * @see StringUtils#defaultString(String, String)
      */
+    @Pure
+    @Impure
     public static <T extends CharSequence> T defaultIfEmpty(T str, T defaultStr) {
         return StringUtils.isEmpty(str) ? defaultStr : str;
     }
@@ -5599,6 +5801,7 @@ public class StringUtils {
      * @param str  the String to reverse, may be null
      * @return the reversed String, {@code null} if null String input
      */
+    @Impure
     public static String reverse(String str) {
         if (str == null) {
             return null;
@@ -5625,6 +5828,7 @@ public class StringUtils {
      * @return the reversed String, {@code null} if null String input
      * @since 2.0
      */
+    @Impure
     public static String reverseDelimited(String str, char separatorChar) {
         if (str == null) {
             return null;
@@ -5670,6 +5874,7 @@ public class StringUtils {
      * @throws IllegalArgumentException if the width is too small
      * @since 2.0
      */
+    @Impure
     public static String abbreviate(String str, int maxWidth) {
         return abbreviate(str, 0, maxWidth);
     }
@@ -5709,6 +5914,7 @@ public class StringUtils {
      * @throws IllegalArgumentException if the width is too small
      * @since 2.0
      */
+    @Impure
     public static String abbreviate(String str, int offset, int maxWidth) {
         if (str == null) {
             return null;
@@ -5767,6 +5973,7 @@ public class StringUtils {
      * @return the abbreviated String if the above criteria is met, or the original String supplied for abbreviation.
      * @since 2.5
      */
+    @Impure
     public static String abbreviateMiddle(String str, String middle, int length) {
         if (isEmpty(str) || isEmpty(middle)) {
             return str;
@@ -5815,6 +6022,8 @@ public class StringUtils {
      * empty String if they are equal
      * @since 2.0
      */
+    @SideEffectFree
+    @Impure
     public static String difference(String str1, String str2) {
         if (str1 == null) {
             return str2;
@@ -5854,6 +6063,7 @@ public class StringUtils {
      * @since 3.0 Changed signature from indexOfDifference(String, String) to
      * indexOfDifference(CharSequence, CharSequence)
      */
+    @Pure
     public static int indexOfDifference(CharSequence cs1, CharSequence cs2) {
         if (cs1 == cs2) {
             return INDEX_NOT_FOUND;
@@ -5905,6 +6115,7 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from indexOfDifference(String...) to indexOfDifference(CharSequence...)
      */
+    @Pure
     public static int indexOfDifference(CharSequence... css) {
         if (css == null || css.length <= 1) {
             return INDEX_NOT_FOUND;
@@ -5996,6 +6207,8 @@ public class StringUtils {
      * or if there is no common prefix.
      * @since 2.4
      */
+    @SideEffectFree
+    @Impure
     public static String getCommonPrefix(String... strs) {
         if (strs == null || strs.length == 0) {
             return EMPTY;
@@ -6054,6 +6267,7 @@ public class StringUtils {
      * @since 3.0 Changed signature from getLevenshteinDistance(String, String) to
      * getLevenshteinDistance(CharSequence, CharSequence)
      */
+    @Impure
     public static int getLevenshteinDistance(CharSequence s, CharSequence t) {
         if (s == null || t == null) {
             throw new IllegalArgumentException("Strings must not be null");
@@ -6163,6 +6377,7 @@ public class StringUtils {
      * @return result distance, or {@code -1} if the distance would be greater than the threshold
      * @throws IllegalArgumentException if either String input {@code null} or negative threshold
      */
+    @Impure
     public static int getLevenshteinDistance(CharSequence s, CharSequence t, int threshold) {
         if (s == null || t == null) {
             throw new IllegalArgumentException("Strings must not be null");
@@ -6318,6 +6533,8 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from startsWith(String, String) to startsWith(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static boolean startsWith(CharSequence str, CharSequence prefix) {
         return startsWith(str, prefix, false);
     }
@@ -6344,6 +6561,8 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from startsWithIgnoreCase(String, String) to startsWithIgnoreCase(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static boolean startsWithIgnoreCase(CharSequence str, CharSequence prefix) {
         return startsWith(str, prefix, true);
     }
@@ -6359,6 +6578,8 @@ public class StringUtils {
      * @return {@code true} if the CharSequence starts with the prefix or
      *  both {@code null}
      */
+    @SideEffectFree
+    @Impure
     private static boolean startsWith(CharSequence str, CharSequence prefix, boolean ignoreCase) {
         if (str == null || prefix == null) {
             return (str == null && prefix == null);
@@ -6388,6 +6609,8 @@ public class StringUtils {
      * @since 2.5
      * @since 3.0 Changed signature from startsWithAny(String, String[]) to startsWithAny(CharSequence, CharSequence...)
      */
+    @SideEffectFree
+    @Impure
     public static boolean startsWithAny(CharSequence string, CharSequence... searchStrings) {
         if (isEmpty(string) || ArrayUtils.isEmpty(searchStrings)) {
             return false;
@@ -6426,6 +6649,8 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from endsWith(String, String) to endsWith(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static boolean endsWith(CharSequence str, CharSequence suffix) {
         return endsWith(str, suffix, false);
     }
@@ -6453,6 +6678,8 @@ public class StringUtils {
      * @since 2.4
      * @since 3.0 Changed signature from endsWithIgnoreCase(String, String) to endsWithIgnoreCase(CharSequence, CharSequence)
      */
+    @SideEffectFree
+    @Impure
     public static boolean endsWithIgnoreCase(CharSequence str, CharSequence suffix) {
         return endsWith(str, suffix, true);
     }
@@ -6468,6 +6695,8 @@ public class StringUtils {
      * @return {@code true} if the CharSequence starts with the prefix or
      *  both {@code null}
      */
+    @SideEffectFree
+    @Impure
     private static boolean endsWith(CharSequence str, CharSequence suffix, boolean ignoreCase) {
         if (str == null || suffix == null) {
             return str == null && suffix == null;
@@ -6520,6 +6749,8 @@ public class StringUtils {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static String normalizeSpace(String str) {
         if (str == null) {
             return null;
@@ -6545,6 +6776,8 @@ public class StringUtils {
      *  both {@code null}
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static boolean endsWithAny(CharSequence string, CharSequence... searchStrings) {
         if (isEmpty(string) || ArrayUtils.isEmpty(searchStrings)) {
             return false;

@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * <p>An enum representing all the versions of the Java specification.
@@ -53,6 +55,7 @@ public enum JavaVersion {
      * @param value  the float value
      * @param name  the standard name, not null
      */
+    @Impure
     JavaVersion(final float value, final String name) {
         this.value = value;
         this.name = name;
@@ -68,6 +71,7 @@ public enum JavaVersion {
      * @param requiredVersion  the version to check against, not null
      * @return true if this version is equal to or greater than the specified version
      */
+    @Pure
     public boolean atLeast(JavaVersion requiredVersion) {
         return this.value >= requiredVersion.value;
     }
@@ -82,6 +86,8 @@ public enum JavaVersion {
      * version is unknown
      */
     // helper for static importing
+    @Pure
+    @Impure
     static JavaVersion getJavaVersion(final String nom) {
         return get(nom);
     }
@@ -95,6 +101,7 @@ public enum JavaVersion {
      * @return the corresponding enumeration constant or <b>null</b> if the
      * version is unknown
      */
+    @Pure
     static JavaVersion get(final String nom) {
         if ("0.9".equals(nom)) {
             return JAVA_0_9;
@@ -127,6 +134,7 @@ public enum JavaVersion {
      *
      * @return the name, not null
      */
+    @Pure
     @Override
     public String toString() {
         return name;

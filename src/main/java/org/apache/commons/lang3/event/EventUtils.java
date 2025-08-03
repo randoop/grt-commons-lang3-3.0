@@ -17,6 +17,7 @@
 
 package org.apache.commons.lang3.event;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -45,6 +46,7 @@ public class EventUtils {
      *
      * @throws IllegalArgumentException if the object doesn't support the listener type
      */
+    @Impure
     public static <L> void addEventListener(Object eventSource, Class<L> listenerType, L listener) {
         try {
             MethodUtils.invokeMethod(eventSource, "add" + listenerType.getSimpleName(), listener);
@@ -72,6 +74,7 @@ public class EventUtils {
      * @param eventTypes   the event types (method names) from the listener interface (if none specified, all will be
      *                     supported)
      */
+    @Impure
     public static <L> void bindEventsToMethod(Object target, String methodName, Object eventSource,
             Class<L> listenerType, String... eventTypes) {
         final L listener = listenerType.cast(Proxy.newProxyInstance(target.getClass().getClassLoader(),
@@ -91,6 +94,7 @@ public class EventUtils {
          * @param methodName the name of the method to be invoked
          * @param eventTypes the names of the supported event types
          */
+        @Impure
         EventBindingInvocationHandler(final Object target, final String methodName, String[] eventTypes) {
             this.target = target;
             this.methodName = methodName;
@@ -106,6 +110,7 @@ public class EventUtils {
          * @return the result of the method call
          * @throws Throwable if an error occurs
          */
+        @Impure
         public Object invoke(final Object proxy, final Method method, final Object[] parameters) throws Throwable {
             if (eventTypes.isEmpty() || eventTypes.contains(method.getName())) {
                 if (hasMatchingParametersMethod(method)) {
@@ -123,6 +128,7 @@ public class EventUtils {
          * @param method the listener method invoked
          * @return a flag whether the parameters could be matched
          */
+        @Impure
         private boolean hasMatchingParametersMethod(final Method method) {
             return MethodUtils.getAccessibleMethod(target.getClass(), methodName, method.getParameterTypes()) != null;
         }

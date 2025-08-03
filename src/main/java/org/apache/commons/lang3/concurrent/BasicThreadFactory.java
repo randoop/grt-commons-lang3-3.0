@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicLong;
@@ -112,6 +114,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @param builder the {@code Builder} object
      */
+    @Impure
     private BasicThreadFactory(Builder builder) {
         if (builder.wrappedFactory == null) {
             wrappedFactory = Executors.defaultThreadFactory();
@@ -135,6 +138,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @return the wrapped {@code ThreadFactory}
      */
+    @Pure
     public final ThreadFactory getWrappedFactory() {
         return wrappedFactory;
     }
@@ -145,6 +149,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @return the naming pattern
      */
+    @Pure
     public final String getNamingPattern() {
         return namingPattern;
     }
@@ -157,6 +162,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @return the daemon flag
      */
+    @Pure
     public final Boolean getDaemonFlag() {
         return daemonFlag;
     }
@@ -167,6 +173,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @return the priority for newly created threads
      */
+    @Pure
     public final Integer getPriority() {
         return priority;
     }
@@ -177,6 +184,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @return the {@code UncaughtExceptionHandler}
      */
+    @Pure
     public final Thread.UncaughtExceptionHandler getUncaughtExceptionHandler() {
         return uncaughtExceptionHandler;
     }
@@ -188,6 +196,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @return the number of threads created by this factory
      */
+    @Impure
     public long getThreadCount() {
         return threadCounter.get();
     }
@@ -200,6 +209,7 @@ public class BasicThreadFactory implements ThreadFactory {
      * @param r the {@code Runnable} to be executed by the new thread
      * @return the newly created thread
      */
+    @Impure
     public Thread newThread(Runnable r) {
         Thread t = getWrappedFactory().newThread(r);
         initializeThread(t);
@@ -215,6 +225,7 @@ public class BasicThreadFactory implements ThreadFactory {
      *
      * @param t the thread to be initialized
      */
+    @Impure
     private void initializeThread(Thread t) {
 
         if (getNamingPattern() != null) {
@@ -278,6 +289,7 @@ public class BasicThreadFactory implements ThreadFactory {
          * @throws NullPointerException if the passed in {@code ThreadFactory}
          * is <b>null</b>
          */
+        @Impure
         public Builder wrappedFactory(ThreadFactory factory) {
             if (factory == null) {
                 throw new NullPointerException(
@@ -296,6 +308,7 @@ public class BasicThreadFactory implements ThreadFactory {
          * @return a reference to this {@code Builder}
          * @throws NullPointerException if the naming pattern is <b>null</b>
          */
+        @Impure
         public Builder namingPattern(String pattern) {
             if (pattern == null) {
                 throw new NullPointerException(
@@ -314,6 +327,7 @@ public class BasicThreadFactory implements ThreadFactory {
          * @param f the value of the daemon flag
          * @return a reference to this {@code Builder}
          */
+        @Impure
         public Builder daemon(boolean f) {
             daemonFlag = Boolean.valueOf(f);
             return this;
@@ -326,6 +340,7 @@ public class BasicThreadFactory implements ThreadFactory {
          * @param prio the priority
          * @return a reference to this {@code Builder}
          */
+        @Impure
         public Builder priority(int prio) {
             priority = Integer.valueOf(prio);
             return this;
@@ -340,6 +355,7 @@ public class BasicThreadFactory implements ThreadFactory {
          * @return a reference to this {@code Builder}
          * @throws NullPointerException if the exception handler is <b>null</b>
          */
+        @Impure
         public Builder uncaughtExceptionHandler(
                 Thread.UncaughtExceptionHandler handler) {
             if (handler == null) {
@@ -357,6 +373,7 @@ public class BasicThreadFactory implements ThreadFactory {
          * necessary to call {@code reset()} explicitly because this is done
          * automatically.
          */
+        @Impure
         public void reset() {
             wrappedFactory = null;
             exceptionHandler = null;
@@ -372,6 +389,7 @@ public class BasicThreadFactory implements ThreadFactory {
          *
          * @return the new {@code BasicThreadFactory}
          */
+        @Impure
         public BasicThreadFactory build() {
             BasicThreadFactory factory = new BasicThreadFactory(this);
             reset();

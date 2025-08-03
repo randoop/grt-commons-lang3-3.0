@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
@@ -62,6 +65,7 @@ public class ObjectUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public ObjectUtils() {
         super();
     }
@@ -84,6 +88,7 @@ public class ObjectUtils {
      * @param defaultValue  the default value to return, may be {@code null}
      * @return {@code object} if it is not {@code null}, defaultValue otherwise
      */
+    @Pure
     public static <T> T defaultIfNull(T object, T defaultValue) {
         return object != null ? object : defaultValue;
     }
@@ -110,6 +115,7 @@ public class ObjectUtils {
      *  or {@code null} if there are no non-null values
      * @since 3.0
      */
+    @Pure
     public static <T> T firstNonNull(T... values) {
         if (values != null) {
             for (T val : values) {
@@ -142,6 +148,7 @@ public class ObjectUtils {
      * @param object2  the second object, may be {@code null}
      * @return {@code true} if the values of both objects are the same
      */
+    @Pure
     public static boolean equals(Object object1, Object object2) {
         if (object1 == object2) {
             return true;
@@ -171,6 +178,8 @@ public class ObjectUtils {
      * @param object2  the second object, may be {@code null}
      * @return {@code false} if the values of both objects are the same
      */
+    @Pure
+    @Impure
     public static boolean notEqual(Object object1, Object object2) {
         return ObjectUtils.equals(object1, object2) == false;
     }
@@ -188,6 +197,7 @@ public class ObjectUtils {
      * @return the hash code of the object, or zero if null
      * @since 2.1
      */
+    @Pure
     public static int hashCode(Object obj) {
         // hashCode(Object) retained for performance, as hash code is often critical
         return (obj == null) ? 0 : obj.hashCode();
@@ -213,6 +223,8 @@ public class ObjectUtils {
      * @return the hash code of the objects, or zero if null
      * @since 3.0
      */
+    @Pure
+    @Impure
     public static int hashCodeMulti(Object... objects) {
         int hash = 1;
         if (objects != null) {
@@ -241,6 +253,7 @@ public class ObjectUtils {
      * @return the default toString text, or {@code null} if
      *  {@code null} passed in
      */
+    @Impure
     public static String identityToString(Object object) {
         if (object == null) {
             return null;
@@ -265,6 +278,7 @@ public class ObjectUtils {
      * @param object  the object to create a toString for
      * @since 2.4
      */
+    @Impure
     public static void identityToString(StringBuffer buffer, Object object) {
         if (object == null) {
             throw new NullPointerException("Cannot get the toString of a null identity");
@@ -293,6 +307,7 @@ public class ObjectUtils {
      * @return the passed in Object's toString, or nullStr if {@code null} input
      * @since 2.0
      */
+    @SideEffectFree
     public static String toString(Object obj) {
         return obj == null ? "" : obj.toString();
     }
@@ -316,6 +331,7 @@ public class ObjectUtils {
      * @return the passed in Object's toString, or nullStr if {@code null} input
      * @since 2.0
      */
+    @SideEffectFree
     public static String toString(Object obj, String nullStr) {
         return obj == null ? nullStr : obj.toString();
     }
@@ -335,6 +351,8 @@ public class ObjectUtils {
      *   <li>If all the comparables are null, null is returned.
      *  </ul>
      */
+    @Pure
+    @Impure
     public static <T extends Comparable<? super T>> T min(T... values) {
         T result = null;
         if (values != null) {
@@ -360,6 +378,8 @@ public class ObjectUtils {
      *   <li>If all the comparables are null, null is returned.
      *  </ul>
      */
+    @Pure
+    @Impure
     public static <T extends Comparable<? super T>> T max(T... values) {
         T result = null;
         if (values != null) {
@@ -382,6 +402,8 @@ public class ObjectUtils {
      * @return a negative value if c1 < c2, zero if c1 = c2
      *  and a positive value if c1 > c2
      */
+    @Pure
+    @Impure
     public static <T extends Comparable<? super T>> int compare(T c1, T c2) {
         return compare(c1, c2, false);
     }
@@ -399,6 +421,7 @@ public class ObjectUtils {
      *  and a positive value if c1 > c2
      * @see java.util.Comparator#compare(Object, Object)
      */
+    @Pure
     public static <T extends Comparable<? super T>> int compare(T c1, T c2, boolean nullGreater) {
         if (c1 == c2) {
             return 0;
@@ -419,6 +442,7 @@ public class ObjectUtils {
      * @throws CloneFailedException if the object is cloneable and the clone operation fails
      * @since 3.0
      */
+    @Impure
     public static <T> T clone(final T obj) {
         if (obj instanceof Cloneable) {
             final Object result;
@@ -473,6 +497,7 @@ public class ObjectUtils {
      * @throws CloneFailedException if the object is cloneable and the clone operation fails
      * @since 3.0
      */
+    @Impure
     public static <T> T cloneIfPossible(final T obj) {
         final T clone = clone(obj);
         return clone == null ? obj : clone;
@@ -504,6 +529,7 @@ public class ObjectUtils {
         /**
          * Restricted constructor - singleton.
          */
+        @SideEffectFree
         Null() {
             super();
         }
@@ -513,6 +539,7 @@ public class ObjectUtils {
          *
          * @return the singleton value
          */
+        @Pure
         private Object readResolve() {
             return ObjectUtils.NULL;
         }

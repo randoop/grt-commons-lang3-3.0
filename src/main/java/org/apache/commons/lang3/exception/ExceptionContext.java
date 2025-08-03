@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.List;
 import java.util.Set;
 
@@ -46,6 +47,7 @@ public interface ExceptionContext {
      * @param value  the value of item to add, may be {@code null}
      * @return {@code this}, for method chaining, not {@code null}
      */
+    @Impure
     public ExceptionContext addContextValue(String label, Object value);
 
     /**
@@ -59,6 +61,7 @@ public interface ExceptionContext {
      * @param value  the value of item to add, may be {@code null}
      * @return {@code this}, for method chaining, not {@code null}
      */
+    @Impure
     public ExceptionContext setContextValue(String label, Object value);
 
     /**
@@ -67,6 +70,7 @@ public interface ExceptionContext {
      * @param label  the label to get the contextual values for, may be {@code null}
      * @return the contextual values associated with the label, never {@code null}
      */
+    @Impure
     public List<Object> getContextValues(String label);
 
     /**
@@ -75,6 +79,7 @@ public interface ExceptionContext {
      * @param label  the label to get the contextual value for, may be {@code null}
      * @return the first contextual value associated with the label, may be {@code null}
      */
+    @Impure
     public Object getFirstContextValue(String label);
 
     /**
@@ -82,6 +87,7 @@ public interface ExceptionContext {
      * 
      * @return the set of labels, not {@code null}
      */
+    @Impure
     public Set<String> getContextLabels();
 
     /**
@@ -89,6 +95,7 @@ public interface ExceptionContext {
      * 
      * @return the list of pairs, not {@code null}
      */
+    @Impure
     public List<Pair<String, Object>> getContextEntries();
 
     /**
@@ -98,6 +105,7 @@ public interface ExceptionContext {
      * @param baseMessage  the base exception message <b>without</b> context information appended
      * @return the exception message <b>with</b> context information appended, not {@code null}
      */
+    @Impure
     public String getFormattedExceptionMessage(String baseMessage);
 
 }

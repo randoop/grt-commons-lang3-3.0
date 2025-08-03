@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * <p>Operations on {@link java.lang.CharSequence} that are
@@ -33,6 +36,7 @@ public class CharSequenceUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public CharSequenceUtils() {
         super();
     }
@@ -52,6 +56,7 @@ public class CharSequenceUtils {
      * @throws IndexOutOfBoundsException if {@code start} is negative or if 
      *  {@code start} is greater than {@code length()}
      */
+    @SideEffectFree
     public static CharSequence subSequence(CharSequence cs, int start) {
         return cs == null ? null : cs.subSequence(start, cs.length());
     }
@@ -66,6 +71,7 @@ public class CharSequenceUtils {
      * @param start  the start index, negative starts at the string start
      * @return the index where the search char was found, -1 if not found
      */
+    @Pure
     static int indexOf(CharSequence cs, int searchChar, int start) {
         if (cs instanceof String) {
             return ((String) cs).indexOf(searchChar, start);
@@ -91,6 +97,7 @@ public class CharSequenceUtils {
      * @param start the start index
      * @return the index where the search sequence was found
      */
+    @SideEffectFree
     static int indexOf(CharSequence cs, CharSequence searchChar, int start) {
         return cs.toString().indexOf(searchChar.toString(), start);
 //        if (cs instanceof String && searchChar instanceof String) {
@@ -113,6 +120,7 @@ public class CharSequenceUtils {
      * @param start  the start index, negative returns -1, beyond length starts at end
      * @return the index where the search char was found, -1 if not found
      */
+    @Pure
     static int lastIndexOf(CharSequence cs, int searchChar, int start) {
         if (cs instanceof String) {
             return ((String) cs).lastIndexOf(searchChar, start);
@@ -141,6 +149,7 @@ public class CharSequenceUtils {
      * @param start the start index
      * @return the index where the search sequence was found
      */
+    @SideEffectFree
     static int lastIndexOf(CharSequence cs, CharSequence searchChar, int start) {
         return cs.toString().lastIndexOf(searchChar.toString(), start);
 //        if (cs instanceof String && searchChar instanceof String) {
@@ -160,6 +169,7 @@ public class CharSequenceUtils {
      * @param cs the {@code CharSequence} to be processed
      * @return the resulting char array
      */
+    @Impure
     static char[] toCharArray(CharSequence cs) {
         if (cs instanceof String) {
             return ((String) cs).toCharArray();
@@ -184,6 +194,7 @@ public class CharSequenceUtils {
      * @param length character length of the region
      * @return whether the region matched
      */
+    @SideEffectFree
     static boolean regionMatches(CharSequence cs, boolean ignoreCase, int thisStart,
             CharSequence substring, int start, int length)    {
         if (cs instanceof String && substring instanceof String) {

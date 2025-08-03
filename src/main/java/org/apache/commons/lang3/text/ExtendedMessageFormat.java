@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.text.Format;
 import java.text.MessageFormat;
 import java.text.ParsePosition;
@@ -87,6 +90,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param pattern  the pattern to use, not null
      * @throws IllegalArgumentException in case of a bad pattern.
      */
+    @Impure
     public ExtendedMessageFormat(String pattern) {
         this(pattern, Locale.getDefault());
     }
@@ -98,6 +102,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param locale  the locale to use, not null
      * @throws IllegalArgumentException in case of a bad pattern.
      */
+    @Impure
     public ExtendedMessageFormat(String pattern, Locale locale) {
         this(pattern, locale, null);
     }
@@ -109,6 +114,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param registry  the registry of format factories, may be null
      * @throws IllegalArgumentException in case of a bad pattern.
      */
+    @Impure
     public ExtendedMessageFormat(String pattern, Map<String, ? extends FormatFactory> registry) {
         this(pattern, Locale.getDefault(), registry);
     }
@@ -121,6 +127,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param registry  the registry of format factories, may be null
      * @throws IllegalArgumentException in case of a bad pattern.
      */
+    @Impure
     public ExtendedMessageFormat(String pattern, Locale locale, Map<String, ? extends FormatFactory> registry) {
         super(DUMMY_PATTERN);
         setLocale(locale);
@@ -131,6 +138,7 @@ public class ExtendedMessageFormat extends MessageFormat {
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public String toPattern() {
         return toPattern;
@@ -141,6 +149,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      *
      * @param pattern String
      */
+    @Impure
     @Override
     public final void applyPattern(String pattern) {
         if (registry == null) {
@@ -215,6 +224,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param newFormat the new format
      * @throws UnsupportedOperationException
      */
+    @SideEffectFree
     @Override
     public void setFormat(int formatElementIndex, Format newFormat) {
         throw new UnsupportedOperationException();
@@ -227,6 +237,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param newFormat the new format
      * @throws UnsupportedOperationException
      */
+    @SideEffectFree
     @Override
     public void setFormatByArgumentIndex(int argumentIndex, Format newFormat) {
         throw new UnsupportedOperationException();
@@ -238,6 +249,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param newFormats new formats
      * @throws UnsupportedOperationException
      */
+    @SideEffectFree
     @Override
     public void setFormats(Format[] newFormats) {
         throw new UnsupportedOperationException();
@@ -249,6 +261,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param newFormats new formats
      * @throws UnsupportedOperationException
      */
+    @SideEffectFree
     @Override
     public void setFormatsByArgumentIndex(Format[] newFormats) {
         throw new UnsupportedOperationException();
@@ -260,6 +273,8 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param obj the object to compare to
      * @return true if this object equals the other, otherwise false
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {
@@ -289,6 +304,8 @@ public class ExtendedMessageFormat extends MessageFormat {
      *
      * @return the hashcode
      */
+    @Pure
+    @Impure
     @Override
     public int hashCode() {
         int result = super.hashCode();
@@ -303,6 +320,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param desc String
      * @return Format
      */
+    @Impure
     private Format getFormat(String desc) {
         if (registry != null) {
             String name = desc;
@@ -327,6 +345,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param pos current parse position
      * @return argument index
      */
+    @Impure
     private int readArgumentIndex(String pattern, ParsePosition pos) {
         int start = pos.getIndex();
         seekNonWs(pattern, pos);
@@ -369,6 +388,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param pos current parse position
      * @return Format description String
      */
+    @Impure
     private String parseFormatDescription(String pattern, ParsePosition pos) {
         int start = pos.getIndex();
         seekNonWs(pattern, pos);
@@ -401,6 +421,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param customPatterns The custom patterns to re-insert, if any
      * @return full pattern
      */
+    @Impure
     private String insertFormats(String pattern, ArrayList<String> customPatterns) {
         if (!containsElements(customPatterns)) {
             return pattern;
@@ -444,6 +465,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param pattern String to read
      * @param pos current position
      */
+    @Impure
     private void seekNonWs(String pattern, ParsePosition pos) {
         int len = 0;
         char[] buffer = pattern.toCharArray();
@@ -459,6 +481,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param pos ParsePosition
      * @return <code>pos</code>
      */
+    @Impure
     private ParsePosition next(ParsePosition pos) {
         pos.setIndex(pos.getIndex() + 1);
         return pos;
@@ -474,6 +497,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param escapingOn whether to process escaped quotes
      * @return <code>appendTo</code>
      */
+    @Impure
     private StringBuilder appendQuotedString(String pattern, ParsePosition pos,
             StringBuilder appendTo, boolean escapingOn) {
         int start = pos.getIndex();
@@ -511,6 +535,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param pos current parse position
      * @param escapingOn whether to process escaped quotes
      */
+    @Impure
     private void getQuotedString(String pattern, ParsePosition pos,
             boolean escapingOn) {
         appendQuotedString(pattern, pos, null, escapingOn);
@@ -521,6 +546,7 @@ public class ExtendedMessageFormat extends MessageFormat {
      * @param coll to check
      * @return <code>true</code> if some Object was found, <code>false</code> otherwise.
      */
+    @Pure
     private boolean containsElements(Collection<?> coll) {
         if (coll == null || coll.size() == 0) {
             return false;

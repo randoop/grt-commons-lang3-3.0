@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.math;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -73,6 +76,7 @@ public class NumberUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public NumberUtils() {
         super();
     }
@@ -95,6 +99,8 @@ public class NumberUtils {
      *  conversion fails
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static int toInt(String str) {
         return toInt(str, 0);
     }
@@ -116,6 +122,7 @@ public class NumberUtils {
      * @return the int represented by the string, or the default if conversion fails
      * @since 2.1
      */
+    @SideEffectFree
     public static int toInt(String str, int defaultValue) {
         if(str == null) {
             return defaultValue;
@@ -144,6 +151,8 @@ public class NumberUtils {
      *  conversion fails
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static long toLong(String str) {
         return toLong(str, 0L);
     }
@@ -165,6 +174,7 @@ public class NumberUtils {
      * @return the long represented by the string, or the default if conversion fails
      * @since 2.1
      */
+    @SideEffectFree
     public static long toLong(String str, long defaultValue) {
         if (str == null) {
             return defaultValue;
@@ -194,6 +204,8 @@ public class NumberUtils {
      *  if conversion fails
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static float toFloat(String str) {
         return toFloat(str, 0.0f);
     }
@@ -217,6 +229,7 @@ public class NumberUtils {
      *  if conversion fails
      * @since 2.1
      */
+    @SideEffectFree
     public static float toFloat(String str, float defaultValue) {
       if (str == null) {
           return defaultValue;
@@ -246,6 +259,8 @@ public class NumberUtils {
      *  if conversion fails
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static double toDouble(String str) {
         return toDouble(str, 0.0d);
     }
@@ -269,6 +284,7 @@ public class NumberUtils {
      *  if conversion fails
      * @since 2.1
      */
+    @SideEffectFree
     public static double toDouble(String str, double defaultValue) {
       if (str == null) {
           return defaultValue;
@@ -298,6 +314,8 @@ public class NumberUtils {
      *  conversion fails
      * @since 2.5
      */
+    @SideEffectFree
+    @Impure
     public static byte toByte(String str) {
         return toByte(str, (byte) 0);
     }
@@ -319,6 +337,7 @@ public class NumberUtils {
      * @return the byte represented by the string, or the default if conversion fails
      * @since 2.5
      */
+    @SideEffectFree
     public static byte toByte(String str, byte defaultValue) {
         if(str == null) {
             return defaultValue;
@@ -347,6 +366,8 @@ public class NumberUtils {
      *  conversion fails
      * @since 2.5
      */
+    @SideEffectFree
+    @Impure
     public static short toShort(String str) {
         return toShort(str, (short) 0);
     }
@@ -368,6 +389,7 @@ public class NumberUtils {
      * @return the short represented by the string, or the default if conversion fails
      * @since 2.5
      */
+    @SideEffectFree
     public static short toShort(String str, short defaultValue) {
         if(str == null) {
             return defaultValue;
@@ -441,6 +463,7 @@ public class NumberUtils {
      * @return Number created from the string
      * @throws NumberFormatException if the value cannot be converted
      */
+    @Impure
     public static Number createNumber(String str) throws NumberFormatException {
         if (str == null) {
             return null;
@@ -601,6 +624,7 @@ public class NumberUtils {
      * @param str  the String to check
      * @return if it is all zeros or <code>null</code>
      */
+    @Pure
     private static boolean isAllZeros(String str) {
         if (str == null) {
             return true;
@@ -623,6 +647,7 @@ public class NumberUtils {
      * @return converted <code>Float</code>
      * @throws NumberFormatException if the value cannot be converted
      */
+    @SideEffectFree
     public static Float createFloat(String str) {
         if (str == null) {
             return null;
@@ -639,6 +664,7 @@ public class NumberUtils {
      * @return converted <code>Double</code>
      * @throws NumberFormatException if the value cannot be converted
      */
+    @SideEffectFree
     public static Double createDouble(String str) {
         if (str == null) {
             return null;
@@ -656,6 +682,7 @@ public class NumberUtils {
      * @return converted <code>Integer</code>
      * @throws NumberFormatException if the value cannot be converted
      */
+    @SideEffectFree
     public static Integer createInteger(String str) {
         if (str == null) {
             return null;
@@ -673,6 +700,7 @@ public class NumberUtils {
      * @return converted <code>Long</code>
      * @throws NumberFormatException if the value cannot be converted
      */
+    @SideEffectFree
     public static Long createLong(String str) {
         if (str == null) {
             return null;
@@ -689,6 +717,7 @@ public class NumberUtils {
      * @return converted <code>BigInteger</code>
      * @throws NumberFormatException if the value cannot be converted
      */
+    @Impure
     public static BigInteger createBigInteger(String str) {
         if (str == null) {
             return null;
@@ -705,6 +734,7 @@ public class NumberUtils {
      * @return converted <code>BigDecimal</code>
      * @throws NumberFormatException if the value cannot be converted
      */
+    @Impure
     public static BigDecimal createBigDecimal(String str) {
         if (str == null) {
             return null;
@@ -726,6 +756,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static long min(long[] array) {
         // Validates input
         if (array == null) {
@@ -753,6 +784,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static int min(int[] array) {
         // Validates input
         if (array == null) {
@@ -780,6 +812,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static short min(short[] array) {
         // Validates input
         if (array == null) {
@@ -807,6 +840,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static byte min(byte[] array) {
         // Validates input
         if (array == null) {
@@ -835,6 +869,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is empty
      * @see IEEE754rUtils#min(double[]) IEEE754rUtils for a version of this method that handles NaN differently
      */
+    @Pure
     public static double min(double[] array) {
         // Validates input
         if (array == null) {
@@ -866,6 +901,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is empty
      * @see IEEE754rUtils#min(float[]) IEEE754rUtils for a version of this method that handles NaN differently
      */
+    @Pure
     public static float min(float[] array) {
         // Validates input
         if (array == null) {
@@ -898,6 +934,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static long max(long[] array) {
         // Validates input
         if (array == null) {
@@ -925,6 +962,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static int max(int[] array) {
         // Validates input
         if (array == null) {
@@ -952,6 +990,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static short max(short[] array) {
         // Validates input
         if (array == null) {
@@ -979,6 +1018,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
     public static byte max(byte[] array) {
         // Validates input
         if (array == null) {
@@ -1007,6 +1047,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is empty
      * @see IEEE754rUtils#max(double[]) IEEE754rUtils for a version of this method that handles NaN differently
      */
+    @Pure
     public static double max(double[] array) {
         // Validates input
         if (array== null) {
@@ -1038,6 +1079,7 @@ public class NumberUtils {
      * @throws IllegalArgumentException if <code>array</code> is empty
      * @see IEEE754rUtils#max(float[]) IEEE754rUtils for a version of this method that handles NaN differently
      */
+    @Pure
     public static float max(float[] array) {
         // Validates input
         if (array == null) {
@@ -1070,6 +1112,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the smallest of the values
      */
+    @Pure
     public static long min(long a, long b, long c) {
         if (b < a) {
             a = b;
@@ -1088,6 +1131,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the smallest of the values
      */
+    @Pure
     public static int min(int a, int b, int c) {
         if (b < a) {
             a = b;
@@ -1106,6 +1150,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the smallest of the values
      */
+    @Pure
     public static short min(short a, short b, short c) {
         if (b < a) {
             a = b;
@@ -1124,6 +1169,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the smallest of the values
      */
+    @Pure
     public static byte min(byte a, byte b, byte c) {
         if (b < a) {
             a = b;
@@ -1146,6 +1192,7 @@ public class NumberUtils {
      * @return  the smallest of the values
      * @see IEEE754rUtils#min(double, double, double) for a version of this method that handles NaN differently
      */
+    @Pure
     public static double min(double a, double b, double c) {
         return Math.min(Math.min(a, b), c);
     }
@@ -1162,6 +1209,7 @@ public class NumberUtils {
      * @return  the smallest of the values
      * @see IEEE754rUtils#min(float, float, float) for a version of this method that handles NaN differently
      */
+    @Pure
     public static float min(float a, float b, float c) {
         return Math.min(Math.min(a, b), c);
     }
@@ -1176,6 +1224,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the largest of the values
      */
+    @Pure
     public static long max(long a, long b, long c) {
         if (b > a) {
             a = b;
@@ -1194,6 +1243,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the largest of the values
      */
+    @Pure
     public static int max(int a, int b, int c) {
         if (b > a) {
             a = b;
@@ -1212,6 +1262,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the largest of the values
      */
+    @Pure
     public static short max(short a, short b, short c) {
         if (b > a) {
             a = b;
@@ -1230,6 +1281,7 @@ public class NumberUtils {
      * @param c  value 3
      * @return  the largest of the values
      */
+    @Pure
     public static byte max(byte a, byte b, byte c) {
         if (b > a) {
             a = b;
@@ -1252,6 +1304,7 @@ public class NumberUtils {
      * @return  the largest of the values
      * @see IEEE754rUtils#max(double, double, double) for a version of this method that handles NaN differently
      */
+    @Pure
     public static double max(double a, double b, double c) {
         return Math.max(Math.max(a, b), c);
     }
@@ -1268,6 +1321,7 @@ public class NumberUtils {
      * @return  the largest of the values
      * @see IEEE754rUtils#max(float, float, float) for a version of this method that handles NaN differently
      */
+    @Pure
     public static float max(float a, float b, float c) {
         return Math.max(Math.max(a, b), c);
     }
@@ -1283,6 +1337,8 @@ public class NumberUtils {
      * @param str  the <code>String</code> to check
      * @return <code>true</code> if str contains only unicode numeric
      */
+    @Pure
+    @Impure
     public static boolean isDigits(String str) {
         if (StringUtils.isEmpty(str)) {
             return false;
@@ -1308,6 +1364,8 @@ public class NumberUtils {
      * @param str  the <code>String</code> to check
      * @return <code>true</code> if the string is a correctly formatted number
      */
+    @SideEffectFree
+    @Impure
     public static boolean isNumber(String str) {
         if (StringUtils.isEmpty(str)) {
             return false;

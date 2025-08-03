@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -69,6 +71,7 @@ public abstract class AtomicSafeInitializer<T> implements
      * @throws ConcurrentException if the initialization of the object causes an
      * exception
      */
+    @Impure
     public final T get() throws ConcurrentException {
         T result;
 
@@ -92,5 +95,6 @@ public abstract class AtomicSafeInitializer<T> implements
      * @return the managed data object
      * @throws ConcurrentException if an error occurs during object creation
      */
+    @Pure
     protected abstract T initialize() throws ConcurrentException;
 }

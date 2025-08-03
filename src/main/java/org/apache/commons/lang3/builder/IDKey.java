@@ -17,6 +17,8 @@
  */
 
 package org.apache.commons.lang3.builder;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 // adapted from org.apache.axis.utils.IDKey
 
@@ -36,6 +38,7 @@ final class IDKey {
          * Constructor for IDKey
          * @param _value The value
          */ 
+        @SideEffectFree
         public IDKey(Object _value) {
             // This is the Object hashcode 
             id = System.identityHashCode(_value);  
@@ -49,6 +52,7 @@ final class IDKey {
          * returns hashcode - i.e. the system identity hashcode.
          * @return the hashcode
          */ 
+        @Pure
         @Override
         public int hashCode() {
            return id;
@@ -59,6 +63,7 @@ final class IDKey {
          * @param other The other object to compare to
          * @return if the instances are for the same object
          */ 
+        @Pure
         @Override
         public boolean equals(Object other) {
             if (!(other instanceof IDKey)) {

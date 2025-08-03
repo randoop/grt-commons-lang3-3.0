@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.exception;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * Exception thrown when a clone cannot be created. In contrast to
@@ -35,6 +36,7 @@ public class CloneFailedException extends RuntimeException {
      * @param message description of the exception
      * @since upcoming
      */
+    @SideEffectFree
     public CloneFailedException(final String message) {
         super(message);
     }
@@ -45,6 +47,7 @@ public class CloneFailedException extends RuntimeException {
      * @param cause cause of the exception
      * @since upcoming
      */
+    @SideEffectFree
     public CloneFailedException(final Throwable cause) {
         super(cause);
     }
@@ -56,6 +59,7 @@ public class CloneFailedException extends RuntimeException {
      * @param cause cause of the exception
      * @since upcoming
      */
+    @SideEffectFree
     public CloneFailedException(final String message, final Throwable cause) {
         super(message, cause);
     }

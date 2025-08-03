@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.reflect;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.ParameterizedType;
@@ -47,6 +50,7 @@ public class TypeUtils {
      * constructor is public to permit tools that require a JavaBean instance to
      * operate. </p>
      */
+    @SideEffectFree
     public TypeUtils() {
         super();
     }
@@ -61,6 +65,7 @@ public class TypeUtils {
      * @param toType the target type
      * @return <code>true</code> if <code>type</code> is assignable to <code>toType</code>.
      */
+    @Impure
     public static boolean isAssignable(Type type, Type toType) {
         return isAssignable(type, toType, null);
     }
@@ -74,6 +79,7 @@ public class TypeUtils {
      * @param typeVarAssigns optional map of type variable assignments
      * @return <code>true</code> if <code>type</code> is assignable to <code>toType</code>.
      */
+    @Impure
     private static boolean isAssignable(Type type, Type toType,
             Map<TypeVariable<?>, Type> typeVarAssigns) {
         if (toType == null || toType instanceof Class<?>) {
@@ -109,6 +115,7 @@ public class TypeUtils {
      * @param toClass the target class
      * @return true if <code>type</code> is assignable to <code>toClass</code>.
      */
+    @Impure
     private static boolean isAssignable(Type type, Class<?> toClass) {
         if (type == null) {
             // consistency with ClassUtils.isAssignable() behavior
@@ -176,6 +183,7 @@ public class TypeUtils {
      * @param typeVarAssigns a map with type variables
      * @return true if <code>type</code> is assignable to <code>toType</code>.
      */
+    @Impure
     private static boolean isAssignable(Type type, ParameterizedType toParameterizedType,
             Map<TypeVariable<?>, Type> typeVarAssigns) {
         if (type == null) {
@@ -244,6 +252,7 @@ public class TypeUtils {
      * @return true if <code>type</code> is assignable to
      * <code>toGenericArrayType</code>.
      */
+    @Impure
     private static boolean isAssignable(Type type, GenericArrayType toGenericArrayType,
             Map<TypeVariable<?>, Type> typeVarAssigns) {
         if (type == null) {
@@ -320,6 +329,7 @@ public class TypeUtils {
      * @return true if <code>type</code> is assignable to
      * <code>toWildcardType</code>.
      */
+    @Impure
     private static boolean isAssignable(Type type, WildcardType toWildcardType,
             Map<TypeVariable<?>, Type> typeVarAssigns) {
         if (type == null) {
@@ -409,6 +419,7 @@ public class TypeUtils {
      * @return true if <code>type</code> is assignable to
      * <code>toTypeVariable</code>.
      */
+    @Impure
     private static boolean isAssignable(Type type, TypeVariable<?> toTypeVariable,
             Map<TypeVariable<?>, Type> typeVarAssigns) {
         if (type == null) {
@@ -455,6 +466,7 @@ public class TypeUtils {
      * @return the replaced type
      * @throws IllegalArgumentException if the type cannot be substituted
      */
+    @Pure
     private static Type substituteTypeVariables(Type type, Map<TypeVariable<?>, Type> typeVarAssigns) {
         if (type instanceof TypeVariable<?> && typeVarAssigns != null) {
             Type replacementType = typeVarAssigns.get(type);
@@ -481,6 +493,7 @@ public class TypeUtils {
      * harvest the parameters.
      * @return a map of the type arguments to their respective type variables.
      */
+    @Impure
     public static Map<TypeVariable<?>, Type> getTypeArguments(ParameterizedType type) {
         return getTypeArguments(type, getRawType(type), null);
     }
@@ -517,6 +530,7 @@ public class TypeUtils {
      * in the inheritance hierarchy from <code>type</code> to
      * <code>toClass</code> inclusive.
      */
+    @Impure
     public static Map<TypeVariable<?>, Type> getTypeArguments(Type type, Class<?> toClass) {
         return getTypeArguments(type, toClass, null);
     }
@@ -529,6 +543,7 @@ public class TypeUtils {
      * @param subtypeVarAssigns a map with type variables
      * @return the map with type arguments
      */
+    @Impure
     private static Map<TypeVariable<?>, Type> getTypeArguments(Type type, Class<?> toClass,
             Map<TypeVariable<?>, Type> subtypeVarAssigns) {
         if (type instanceof Class<?>) {
@@ -581,6 +596,7 @@ public class TypeUtils {
      * @param subtypeVarAssigns a map with type variables
      * @return the map with type arguments
      */
+    @Impure
     private static Map<TypeVariable<?>, Type> getTypeArguments(
             ParameterizedType parameterizedType, Class<?> toClass,
             Map<TypeVariable<?>, Type> subtypeVarAssigns) {
@@ -634,6 +650,7 @@ public class TypeUtils {
      * @param subtypeVarAssigns a map with type variables
      * @return the map with type arguments
      */
+    @Impure
     private static Map<TypeVariable<?>, Type> getTypeArguments(Class<?> cls, Class<?> toClass,
             Map<TypeVariable<?>, Type> subtypeVarAssigns) {
         // make sure they're assignable
@@ -694,6 +711,7 @@ public class TypeUtils {
      * type variables in each type in the inheritance hierarchy from
      * <code>type</code> to <code>toClass</code> inclusive.
      */
+    @Impure
     public static Map<TypeVariable<?>, Type> determineTypeArguments(Class<?> cls,
             ParameterizedType superType) {
         Class<?> superClass = getRawType(superType);
@@ -734,6 +752,7 @@ public class TypeUtils {
      * @param parameterizedType the parameterized type
      * @param typeVarAssigns the map to be filled
      */
+    @Impure
     private static <T> void mapTypeVariablesToArguments(Class<T> cls,
             ParameterizedType parameterizedType, Map<TypeVariable<?>, Type> typeVarAssigns) {
         // capture the type variables from the owner type that have assignments
@@ -781,6 +800,7 @@ public class TypeUtils {
      * @param superClass the super class
      * @return the closes parent type
      */
+    @Impure
     private static Type getClosestParentType(Class<?> cls, Class<?> superClass) {
         // only look at the interfaces if the super class is also an interface
         if (superClass.isInterface()) {
@@ -829,6 +849,7 @@ public class TypeUtils {
      * @param type the target type
      * @return true of <code>value</code> is an instance of <code>type</code>.
      */
+    @Impure
     public static boolean isInstance(Object value, Type type) {
         if (type == null) {
             return false;
@@ -859,6 +880,7 @@ public class TypeUtils {
      * @return an array containing the values from <code>bounds</code> minus the
      * redundant types.
      */
+    @Impure
     public static Type[] normalizeUpperBounds(Type[] bounds) {
         // don't bother if there's only one (or none) type
         if (bounds.length < 2) {
@@ -894,6 +916,7 @@ public class TypeUtils {
      * @param typeVariable the subject type variable
      * @return a non-empty array containing the bounds of the type variable.
      */
+    @Impure
     public static Type[] getImplicitBounds(TypeVariable<?> typeVariable) {
         Type[] bounds = typeVariable.getBounds();
 
@@ -910,6 +933,7 @@ public class TypeUtils {
      * @return a non-empty array containing the upper bounds of the wildcard
      * type.
      */
+    @Impure
     public static Type[] getImplicitUpperBounds(WildcardType wildcardType) {
         Type[] bounds = wildcardType.getUpperBounds();
 
@@ -925,6 +949,7 @@ public class TypeUtils {
      * @return a non-empty array containing the lower bounds of the wildcard
      * type.
      */
+    @Impure
     public static Type[] getImplicitLowerBounds(WildcardType wildcardType) {
         Type[] bounds = wildcardType.getLowerBounds();
 
@@ -944,6 +969,7 @@ public class TypeUtils {
      * @return whether or not the types can be assigned to their respective type
      * variables.
      */
+    @Impure
     public static boolean typesSatisfyVariables(Map<TypeVariable<?>, Type> typeVarAssigns) {
         // all types must be assignable to all the bounds of the their mapped
         // type variable.
@@ -969,6 +995,7 @@ public class TypeUtils {
      * @return the corresponding {@code Class} object
      * @throws IllegalStateException if the conversion fails
      */
+    @Impure
     private static Class<?> getRawType(ParameterizedType parameterizedType) {
         Type rawType = parameterizedType.getRawType();
 
@@ -996,6 +1023,7 @@ public class TypeUtils {
      * @return the resolved <code>Class</code> object or <code>null</code> if
      * the type could not be resolved
      */
+    @Impure
     public static Class<?> getRawType(Type type, Type assigningType) {
         if (type instanceof Class<?>) {
             // it is raw, no problem
@@ -1065,6 +1093,7 @@ public class TypeUtils {
      * @param type the type to be checked
      * @return <code>true</code> if <code>type</code> is an array class or a {@link GenericArrayType}.
      */
+    @Pure
     public static boolean isArrayType(Type type) {
         return type instanceof GenericArrayType || type instanceof Class<?> && ((Class<?>) type).isArray();
     }
@@ -1074,6 +1103,7 @@ public class TypeUtils {
      * @param type the type to be checked
      * @return component type or null if type is not an array type
      */
+    @Impure
     public static Type getArrayComponentType(Type type) {
         if (type instanceof Class<?>) {
             Class<?> clazz = (Class<?>) type;

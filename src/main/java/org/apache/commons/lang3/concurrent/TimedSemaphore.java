@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
@@ -181,6 +183,7 @@ public class TimedSemaphore {
      * @param limit the limit for the semaphore
      * @throws IllegalArgumentException if the period is less or equals 0
      */
+    @Impure
     public TimedSemaphore(long timePeriod, TimeUnit timeUnit, int limit) {
         this(null, timePeriod, timeUnit, limit);
     }
@@ -197,6 +200,7 @@ public class TimedSemaphore {
      * @param limit the limit for the semaphore
      * @throws IllegalArgumentException if the period is less or equals 0
      */
+    @Impure
     public TimedSemaphore(ScheduledExecutorService service, long timePeriod,
             TimeUnit timeUnit, int limit) {
         if (timePeriod <= 0) {
@@ -228,6 +232,7 @@ public class TimedSemaphore {
      *
      * @return the limit
      */
+    @Pure
     public final synchronized int getLimit() {
         return limit;
     }
@@ -242,6 +247,7 @@ public class TimedSemaphore {
      *
      * @param limit the limit
      */
+    @Impure
     public final synchronized void setLimit(int limit) {
         this.limit = limit;
     }
@@ -251,6 +257,7 @@ public class TimedSemaphore {
      * This method can be invoked an arbitrary number of times. All invocations
      * after the first one do not have any effect.
      */
+    @Impure
     public synchronized void shutdown() {
         if (!shutdown) {
 
@@ -274,6 +281,7 @@ public class TimedSemaphore {
      *
      * @return a flag whether a shutdown has been performed
      */
+    @Pure
     public synchronized boolean isShutdown() {
         return shutdown;
     }
@@ -289,6 +297,7 @@ public class TimedSemaphore {
      * @throws InterruptedException if the thread gets interrupted
      * @throws IllegalStateException if this semaphore is already shut down
      */
+    @Impure
     public synchronized void acquire() throws InterruptedException {
         if (isShutdown()) {
             throw new IllegalStateException("TimedSemaphore is shut down!");
@@ -319,6 +328,7 @@ public class TimedSemaphore {
      * @return the number of non-blocking invocations of the {@link #acquire()}
      * method
      */
+    @Pure
     public synchronized int getLastAcquiresPerPeriod() {
         return lastCallsPerPeriod;
     }
@@ -329,6 +339,7 @@ public class TimedSemaphore {
      *
      * @return the current number of {@link #acquire()} invocations
      */
+    @Pure
     public synchronized int getAcquireCount() {
         return acquireCount;
     }
@@ -344,6 +355,8 @@ public class TimedSemaphore {
      * @return the current number of available {@link #acquire()} calls in the
      * current period
      */
+    @Pure
+    @Impure
     public synchronized int getAvailablePermits() {
         return getLimit() - getAcquireCount();
     }
@@ -357,6 +370,7 @@ public class TimedSemaphore {
      * @return the average number of {@link #acquire()} invocations per time
      * unit
      */
+    @Pure
     public synchronized double getAverageCallsPerPeriod() {
         return (periodCount == 0) ? 0 : (double) totalAcquireCount
                 / (double) periodCount;
@@ -369,6 +383,7 @@ public class TimedSemaphore {
      *
      * @return the time period
      */
+    @Pure
     public long getPeriod() {
         return period;
     }
@@ -378,6 +393,7 @@ public class TimedSemaphore {
      *
      * @return the time unit
      */
+    @Pure
     public TimeUnit getUnit() {
         return unit;
     }
@@ -387,6 +403,7 @@ public class TimedSemaphore {
      *
      * @return the executor service
      */
+    @Pure
     protected ScheduledExecutorService getExecutorService() {
         return executorService;
     }
@@ -398,8 +415,10 @@ public class TimedSemaphore {
      *
      * @return a future object representing the task scheduled
      */
+    @Impure
     protected ScheduledFuture<?> startTimer() {
         return getExecutorService().scheduleAtFixedRate(new Runnable() {
+            @Impure
             public void run() {
                 endOfPeriod();
             }
@@ -411,6 +430,7 @@ public class TimedSemaphore {
      * used internally to monitor the time period. It resets the counter and
      * releases the threads waiting for this barrier.
      */
+    @Impure
     synchronized void endOfPeriod() {
         lastCallsPerPeriod = acquireCount;
         totalAcquireCount += acquireCount;

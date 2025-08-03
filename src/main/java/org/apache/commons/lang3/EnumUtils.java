@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -36,6 +38,7 @@ public class EnumUtils {
      * This constructor is public to permit tools that require a JavaBean
      * instance to operate.
      */
+    @SideEffectFree
     public EnumUtils() {
     }
 
@@ -48,6 +51,7 @@ public class EnumUtils {
      * @param enumClass  the class of the enum to query, not null
      * @return the modifiable map of enum names to enums, never null
      */
+    @Impure
     public static <E extends Enum<E>> Map<String, E> getEnumMap(Class<E> enumClass) {
         Map<String, E> map = new LinkedHashMap<String, E>();
         for (E e: enumClass.getEnumConstants()) {
@@ -65,6 +69,7 @@ public class EnumUtils {
      * @param enumClass  the class of the enum to query, not null
      * @return the modifiable list of enums, never null
      */
+    @Impure
     public static <E extends Enum<E>> List<E> getEnumList(Class<E> enumClass) {
         return new ArrayList<E>(Arrays.asList(enumClass.getEnumConstants()));
     }
@@ -80,6 +85,7 @@ public class EnumUtils {
      * @param enumName   the enum name, null returns false
      * @return true if the enum name is valid, otherwise false
      */
+    @Impure
     public static <E extends Enum<E>> boolean isValidEnum(Class<E> enumClass, String enumName) {
         if (enumName == null) {
             return false;
@@ -103,6 +109,7 @@ public class EnumUtils {
      * @param enumName   the enum name, null returns null
      * @return the enum, null if not found
      */
+    @Impure
     public static <E extends Enum<E>> E getEnum(Class<E> enumClass, String enumName) {
         if (enumName == null) {
             return null;

@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 
@@ -76,6 +78,7 @@ public class CallableBackgroundInitializer<T> extends BackgroundInitializer<T> {
      * @param call the {@code Callable} (must not be <b>null</b>)
      * @throws IllegalArgumentException if the {@code Callable} is <b>null</b>
      */
+    @Impure
     public CallableBackgroundInitializer(Callable<T> call) {
         checkCallable(call);
         callable = call;
@@ -92,6 +95,7 @@ public class CallableBackgroundInitializer<T> extends BackgroundInitializer<T> {
      * execution
      * @throws IllegalArgumentException if the {@code Callable} is <b>null</b>
      */
+    @Impure
     public CallableBackgroundInitializer(Callable<T> call, ExecutorService exec) {
         super(exec);
         checkCallable(call);
@@ -106,6 +110,7 @@ public class CallableBackgroundInitializer<T> extends BackgroundInitializer<T> {
      * @return the result of the initialization
      * @throws Exception if an error occurs
      */
+    @Impure
     @Override
     protected T initialize() throws Exception {
         return callable.call();
@@ -118,6 +123,7 @@ public class CallableBackgroundInitializer<T> extends BackgroundInitializer<T> {
      * @param call the object to check
      * @throws IllegalArgumentException if the {@code Callable} is <b>null</b>
      */
+    @SideEffectFree
     private void checkCallable(Callable<T> call) {
         if (call == null) {
             throw new IllegalArgumentException("Callable must not be null!");

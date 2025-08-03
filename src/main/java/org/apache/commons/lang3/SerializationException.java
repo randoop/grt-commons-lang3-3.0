@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * <p>Exception thrown when the Serialization process fails.</p>
@@ -38,6 +39,7 @@ public class SerializationException extends RuntimeException {
      * <p>Constructs a new {@code SerializationException} without specified
      * detail message.</p>
      */
+    @SideEffectFree
     public SerializationException() {
         super();
     }
@@ -48,6 +50,7 @@ public class SerializationException extends RuntimeException {
      *
      * @param msg  The error message.
      */
+    @SideEffectFree
     public SerializationException(String msg) {
         super(msg);
     }
@@ -59,6 +62,7 @@ public class SerializationException extends RuntimeException {
      * @param cause  The {@code Exception} or {@code Error}
      *  that caused this exception to be thrown.
      */
+    @SideEffectFree
     public SerializationException(Throwable cause) {
         super(cause);
     }
@@ -71,6 +75,7 @@ public class SerializationException extends RuntimeException {
      * @param cause  The {@code Exception} or {@code Error}
      *  that caused this exception to be thrown.
      */
+    @SideEffectFree
     public SerializationException(String msg, Throwable cause) {
         super(msg, cause);
     }

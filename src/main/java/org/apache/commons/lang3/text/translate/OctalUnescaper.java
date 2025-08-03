@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -38,6 +39,7 @@ public class OctalUnescaper extends CharSequenceTranslator {
     /**
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public int translate(CharSequence input, int index, Writer out) throws IOException {
         if(input.charAt(index) == '\\' && index < (input.length() - 1) && Character.isDigit(input.charAt(index + 1)) ) {

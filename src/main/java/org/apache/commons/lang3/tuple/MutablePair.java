@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.tuple;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * <p>A mutable pair consisting of two {@code Object} elements.</p>
@@ -49,6 +51,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
      * @param right  the right element, may be null
      * @return a pair formed from the two parameters, not null
      */
+    @Impure
     public static <L, R> MutablePair<L, R> of(L left, R right) {
         return new MutablePair<L, R>(left, right);
     }
@@ -56,6 +59,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
     /**
      * Create a new pair instance of two nulls.
      */
+    @Impure
     public MutablePair() {
         super();
     }
@@ -66,6 +70,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
      * @param left  the left value, may be null
      * @param right  the right value, may be null
      */
+    @Impure
     public MutablePair(L left, R right) {
         super();
         this.left = left;
@@ -76,6 +81,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public L getLeft() {
         return left;
@@ -86,6 +92,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
      * 
      * @param left  the new value of the left element, may be null
      */
+    @Impure
     public void setLeft(L left) {
         this.left = left;
     }
@@ -93,6 +100,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public R getRight() {
         return right;
@@ -103,6 +111,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
      * 
      * @param right  the new value of the right element, may be null
      */
+    @Impure
     public void setRight(R right) {
         this.right = right;
     }
@@ -114,6 +123,7 @@ public class MutablePair<L, R> extends Pair<L, R> {
      * @param value  the right value to set, not null
      * @return the old value for the right element
      */
+    @Impure
     public R setValue(R value) {
         R result = getRight();
         setRight(value);

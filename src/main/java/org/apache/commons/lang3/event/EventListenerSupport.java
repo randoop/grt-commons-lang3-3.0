@@ -17,6 +17,9 @@
 
 package org.apache.commons.lang3.event;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -102,6 +105,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @throws IllegalArgumentException if <code>listenerInterface</code> is
      *         not an interface.
      */
+    @Impure
     public static <T> EventListenerSupport<T> create(Class<T> listenerInterface) {
         return new EventListenerSupport<T>(listenerInterface);
     }
@@ -118,6 +122,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @throws IllegalArgumentException if <code>listenerInterface</code> is
      *         not an interface.
      */
+    @Impure
     public EventListenerSupport(Class<L> listenerInterface) {
         this(listenerInterface, Thread.currentThread().getContextClassLoader());
     }
@@ -135,6 +140,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @throws IllegalArgumentException if <code>listenerInterface</code> is
      *         not an interface.
      */
+    @Impure
     public EventListenerSupport(Class<L> listenerInterface, ClassLoader classLoader) {
         this();
         Validate.notNull(listenerInterface, "Listener interface cannot be null.");
@@ -148,6 +154,7 @@ public class EventListenerSupport<L> implements Serializable {
      * Create a new EventListenerSupport instance.
      * Serialization-friendly constructor.
      */
+    @SideEffectFree
     private EventListenerSupport() {
     }
 
@@ -159,6 +166,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @return a proxy object which can be used to call listener methods on all
      * of the registered event listeners
      */
+    @Pure
     public L fire() {
         return proxy;
     }
@@ -175,6 +183,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @throws NullPointerException if <code>listener</code> is
      *         <code>null</code>.
      */
+    @Impure
     public void addListener(L listener) {
         Validate.notNull(listener, "Listener object cannot be null.");
         listeners.add(listener);
@@ -185,6 +194,7 @@ public class EventListenerSupport<L> implements Serializable {
      *
      * @return the number of registered listeners.
      */
+    @Pure
     int getListenerCount() {
         return listeners.size();
     }
@@ -197,6 +207,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @throws NullPointerException if <code>listener</code> is
      *         <code>null</code>.
      */
+    @Impure
     public void removeListener(L listener) {
         Validate.notNull(listener, "Listener object cannot be null.");
         listeners.remove(listener);
@@ -208,6 +219,7 @@ public class EventListenerSupport<L> implements Serializable {
      * {@link EventListenerSupport} instance.
      * @return L[]
      */
+    @SideEffectFree
     public L[] getListeners() {
         return listeners.toArray(prototypeArray);
     }
@@ -217,6 +229,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @param objectOutputStream the output stream
      * @throws IOException if an IO error occurs
      */
+    @Impure
     private void writeObject(ObjectOutputStream objectOutputStream) throws IOException {
         ArrayList<L> serializableListeners = new ArrayList<L>();
 
@@ -244,6 +257,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @throws IOException if an IO error occurs
      * @throws ClassNotFoundException if the class cannot be resolved
      */
+    @Impure
     private void readObject(ObjectInputStream objectInputStream) throws IOException, ClassNotFoundException {
         @SuppressWarnings("unchecked")
         L[] listeners = (L[]) objectInputStream.readObject();
@@ -261,6 +275,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @param listenerInterface the class of the listener interface
      * @param classLoader the class loader to be used
      */
+    @Impure
     private void initializeTransientFields(Class<L> listenerInterface, ClassLoader classLoader) {
         @SuppressWarnings("unchecked")
         L[] array = (L[]) Array.newInstance(listenerInterface, 0);
@@ -273,6 +288,7 @@ public class EventListenerSupport<L> implements Serializable {
      * @param listenerInterface the class of the listener interface
      * @param classLoader the class loader to be used
      */
+    @Impure
     private void createProxy(Class<L> listenerInterface, ClassLoader classLoader) {
         proxy = listenerInterface.cast(Proxy.newProxyInstance(classLoader,
                 new Class[] { listenerInterface }, createInvocationHandler()));
@@ -283,6 +299,7 @@ public class EventListenerSupport<L> implements Serializable {
      * to the managed listeners.  Subclasses can override to provide custom behavior.
      * @return ProxyInvocationHandler
      */
+    @Impure
     protected InvocationHandler createInvocationHandler() {
         return new ProxyInvocationHandler();
     }
@@ -306,6 +323,7 @@ public class EventListenerSupport<L> implements Serializable {
          * @return the result of the method call
          * @throws Throwable if an error occurs
          */
+        @Impure
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
             for (L listener : listeners) {
                 method.invoke(listener, args);

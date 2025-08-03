@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Arrays;
 
 import org.apache.commons.lang3.StringUtils;
@@ -77,6 +80,7 @@ public abstract class StrMatcher {
      *
      * @return a matcher for a comma
      */
+    @Pure
     public static StrMatcher commaMatcher() {
         return COMMA_MATCHER;
     }
@@ -86,6 +90,7 @@ public abstract class StrMatcher {
      *
      * @return a matcher for a tab
      */
+    @Pure
     public static StrMatcher tabMatcher() {
         return TAB_MATCHER;
     }
@@ -95,6 +100,7 @@ public abstract class StrMatcher {
      *
      * @return a matcher for a space
      */
+    @Pure
     public static StrMatcher spaceMatcher() {
         return SPACE_MATCHER;
     }
@@ -105,6 +111,7 @@ public abstract class StrMatcher {
      *
      * @return the split matcher
      */
+    @Pure
     public static StrMatcher splitMatcher() {
         return SPLIT_MATCHER;
     }
@@ -114,6 +121,7 @@ public abstract class StrMatcher {
      *
      * @return the trim matcher
      */
+    @Pure
     public static StrMatcher trimMatcher() {
         return TRIM_MATCHER;
     }
@@ -123,6 +131,7 @@ public abstract class StrMatcher {
      *
      * @return a matcher for a single quote
      */
+    @Pure
     public static StrMatcher singleQuoteMatcher() {
         return SINGLE_QUOTE_MATCHER;
     }
@@ -132,6 +141,7 @@ public abstract class StrMatcher {
      *
      * @return a matcher for a double quote
      */
+    @Pure
     public static StrMatcher doubleQuoteMatcher() {
         return DOUBLE_QUOTE_MATCHER;
     }
@@ -141,6 +151,7 @@ public abstract class StrMatcher {
      *
      * @return a matcher for a single or double quote
      */
+    @Pure
     public static StrMatcher quoteMatcher() {
         return QUOTE_MATCHER;
     }
@@ -150,6 +161,7 @@ public abstract class StrMatcher {
      *
      * @return a matcher that matches nothing
      */
+    @Pure
     public static StrMatcher noneMatcher() {
         return NONE_MATCHER;
     }
@@ -160,6 +172,8 @@ public abstract class StrMatcher {
      * @param ch  the character to match, must not be null
      * @return a new Matcher for the given char
      */
+    @SideEffectFree
+    @Impure
     public static StrMatcher charMatcher(char ch) {
         return new CharMatcher(ch);
     }
@@ -170,6 +184,7 @@ public abstract class StrMatcher {
      * @param chars  the characters to match, null or empty matches nothing
      * @return a new matcher for the given char[]
      */
+    @Impure
     public static StrMatcher charSetMatcher(char... chars) {
         if (chars == null || chars.length == 0) {
             return NONE_MATCHER;
@@ -186,6 +201,7 @@ public abstract class StrMatcher {
      * @param chars  the characters to match, null or empty matches nothing
      * @return a new Matcher for the given characters
      */
+    @Impure
     public static StrMatcher charSetMatcher(String chars) {
         if (chars == null || chars.length() == 0) {
             return NONE_MATCHER;
@@ -202,6 +218,8 @@ public abstract class StrMatcher {
      * @param str  the string to match, null or empty matches nothing
      * @return a new Matcher for the given String
      */
+    @SideEffectFree
+    @Impure
     public static StrMatcher stringMatcher(String str) {
         if (StringUtils.isEmpty(str)) {
             return NONE_MATCHER;
@@ -213,6 +231,7 @@ public abstract class StrMatcher {
     /**
      * Constructor.
      */
+    @SideEffectFree
     protected StrMatcher() {
         super();
     }
@@ -242,6 +261,7 @@ public abstract class StrMatcher {
      * @param bufferEnd  the end index (exclusive) of the active buffer, valid for buffer
      * @return the number of matching characters, zero for no match
      */
+    @Impure
     public abstract int isMatch(char[] buffer, int pos, int bufferStart, int bufferEnd);
 
     /**
@@ -264,6 +284,7 @@ public abstract class StrMatcher {
      * @return the number of matching characters, zero for no match
      * @since 2.4
      */
+    @Impure
     public int isMatch(char[] buffer, int pos) {
         return isMatch(buffer, pos, 0, buffer.length);
     }
@@ -281,6 +302,7 @@ public abstract class StrMatcher {
          *
          * @param chars  the characters to match, must not be null
          */
+        @Impure
         CharSetMatcher(char chars[]) {
             super();
             this.chars = chars.clone();
@@ -296,6 +318,7 @@ public abstract class StrMatcher {
          * @param bufferEnd  the end index of the active buffer, valid for buffer
          * @return the number of matching characters, zero for no match
          */
+        @Impure
         @Override
         public int isMatch(char[] buffer, int pos, int bufferStart, int bufferEnd) {
             return Arrays.binarySearch(chars, buffer[pos]) >= 0 ? 1 : 0;
@@ -315,6 +338,8 @@ public abstract class StrMatcher {
          *
          * @param ch  the character to match
          */
+        @SideEffectFree
+        @Impure
         CharMatcher(char ch) {
             super();
             this.ch = ch;
@@ -329,6 +354,7 @@ public abstract class StrMatcher {
          * @param bufferEnd  the end index of the active buffer, valid for buffer
          * @return the number of matching characters, zero for no match
          */
+        @Pure
         @Override
         public int isMatch(char[] buffer, int pos, int bufferStart, int bufferEnd) {
             return ch == buffer[pos] ? 1 : 0;
@@ -348,6 +374,8 @@ public abstract class StrMatcher {
          *
          * @param str  the string to match, must not be null
          */
+        @SideEffectFree
+        @Impure
         StringMatcher(String str) {
             super();
             chars = str.toCharArray();
@@ -362,6 +390,7 @@ public abstract class StrMatcher {
          * @param bufferEnd  the end index of the active buffer, valid for buffer
          * @return the number of matching characters, zero for no match
          */
+        @Pure
         @Override
         public int isMatch(char[] buffer, int pos, int bufferStart, int bufferEnd) {
             int len = chars.length;
@@ -386,6 +415,8 @@ public abstract class StrMatcher {
         /**
          * Constructs a new instance of <code>NoMatcher</code>.
          */
+        @SideEffectFree
+        @Impure
         NoMatcher() {
             super();
         }
@@ -399,6 +430,7 @@ public abstract class StrMatcher {
          * @param bufferEnd  the end index of the active buffer, valid for buffer
          * @return the number of matching characters, zero for no match
          */
+        @Pure
         @Override
         public int isMatch(char[] buffer, int pos, int bufferStart, int bufferEnd) {
             return 0;
@@ -414,6 +446,8 @@ public abstract class StrMatcher {
         /**
          * Constructs a new instance of <code>TrimMatcher</code>.
          */
+        @SideEffectFree
+        @Impure
         TrimMatcher() {
             super();
         }
@@ -427,6 +461,7 @@ public abstract class StrMatcher {
          * @param bufferEnd  the end index of the active buffer, valid for buffer
          * @return the number of matching characters, zero for no match
          */
+        @Pure
         @Override
         public int isMatch(char[] buffer, int pos, int bufferStart, int bufferEnd) {
             return buffer[pos] <= 32 ? 1 : 0;

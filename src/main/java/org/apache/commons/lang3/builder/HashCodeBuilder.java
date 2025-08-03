@@ -17,6 +17,9 @@
 
 package org.apache.commons.lang3.builder;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -132,6 +135,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @return Set the registry of objects being traversed
      * @since 2.3
      */
+    @Impure
     static Set<IDKey> getRegistry() {
         return REGISTRY.get();
     }
@@ -147,6 +151,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @return boolean <code>true</code> if the registry contains the given object.
      * @since 2.3
      */
+    @Impure
     static boolean isRegistered(Object value) {
         Set<IDKey> registry = getRegistry();
         return registry != null && registry.contains(new IDKey(value));
@@ -168,6 +173,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @param excludeFields
      *            Collection of String field names to exclude from use in calculation of hash code
      */
+    @Impure
     private static void reflectionAppend(Object object, Class<?> clazz, HashCodeBuilder builder, boolean useTransients,
             String[] excludeFields) {
         if (isRegistered(object)) {
@@ -234,6 +240,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @throws IllegalArgumentException
      *             if the number is zero or even
      */
+    @Impure
     public static int reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, Object object) {
         return reflectionHashCode(initialNonZeroOddNumber, multiplierNonZeroOddNumber, object, false, null);
     }
@@ -277,6 +284,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @throws IllegalArgumentException
      *             if the number is zero or even
      */
+    @Impure
     public static int reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, Object object,
             boolean testTransients) {
         return reflectionHashCode(initialNonZeroOddNumber, multiplierNonZeroOddNumber, object, testTransients, null);
@@ -329,6 +337,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *             if the number is zero or even
      * @since 2.0
      */
+    @Impure
     public static <T> int reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, T object,
             boolean testTransients, Class<? super T> reflectUpToClass, String... excludeFields) {
 
@@ -377,6 +386,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @throws IllegalArgumentException
      *             if the object is <code>null</code>
      */
+    @Impure
     public static int reflectionHashCode(Object object, boolean testTransients) {
         return reflectionHashCode(17, 37, object, testTransients, null);
     }
@@ -413,6 +423,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @throws IllegalArgumentException
      *             if the object is <code>null</code>
      */
+    @Impure
     public static int reflectionHashCode(Object object, Collection<String> excludeFields) {
         return reflectionHashCode(object, ReflectionToStringBuilder.toNoNullStringArray(excludeFields));
     }
@@ -451,6 +462,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @throws IllegalArgumentException
      *             if the object is <code>null</code>
      */
+    @Impure
     public static int reflectionHashCode(Object object, String... excludeFields) {
         return reflectionHashCode(17, 37, object, false, null, excludeFields);
     }
@@ -463,6 +475,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @param value
      *            The object to register.
      */
+    @Impure
     static void register(Object value) {
         synchronized (HashCodeBuilder.class) {
             if (getRegistry() == null) {
@@ -484,6 +497,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            The object to unregister.
      * @since 2.3
      */
+    @Impure
     static void unregister(Object value) {
         Set<IDKey> registry = getRegistry();
         if (registry != null) {
@@ -513,6 +527,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * Uses two hard coded choices for the constants needed to build a <code>hashCode</code>.
      * </p>
      */
+    @SideEffectFree
     public HashCodeBuilder() {
         iConstant = 37;
         iTotal = 17;
@@ -535,6 +550,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @throws IllegalArgumentException
      *             if the number is zero or even
      */
+    @SideEffectFree
     public HashCodeBuilder(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber) {
         if (initialNonZeroOddNumber == 0) {
             throw new IllegalArgumentException("HashCodeBuilder requires a non zero initial value");
@@ -573,6 +589,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the boolean to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(boolean value) {
         iTotal = iTotal * iConstant + (value ? 0 : 1);
         return this;
@@ -587,6 +604,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(boolean[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -609,6 +627,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the byte to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(byte value) {
         iTotal = iTotal * iConstant + value;
         return this;
@@ -625,6 +644,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(byte[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -645,6 +665,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the char to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(char value) {
         iTotal = iTotal * iConstant + value;
         return this;
@@ -659,6 +680,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(char[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -679,6 +701,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the double to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(double value) {
         return append(Double.doubleToLongBits(value));
     }
@@ -692,6 +715,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(double[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -712,6 +736,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the float to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(float value) {
         iTotal = iTotal * iConstant + Float.floatToIntBits(value);
         return this;
@@ -726,6 +751,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(float[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -746,6 +772,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the int to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(int value) {
         iTotal = iTotal * iConstant + value;
         return this;
@@ -760,6 +787,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(int[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -784,6 +812,7 @@ public class HashCodeBuilder implements Builder<Integer> {
     //       Long.hashCode do. Ideally we should switch to >>> at
     //       some stage. There are backwards compat issues, so
     //       that will have to wait for the time being. cf LANG-342.
+    @Impure
     public HashCodeBuilder append(long value) {
         iTotal = iTotal * iConstant + ((int) (value ^ (value >> 32)));
         return this;
@@ -798,6 +827,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(long[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -818,6 +848,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the Object to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(Object object) {
         if (object == null) {
             iTotal = iTotal * iConstant;
@@ -862,6 +893,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(Object[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -882,6 +914,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the short to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(short value) {
         iTotal = iTotal * iConstant + value;
         return this;
@@ -896,6 +929,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *            the array to add to the <code>hashCode</code>
      * @return this
      */
+    @Impure
     public HashCodeBuilder append(short[] array) {
         if (array == null) {
             iTotal = iTotal * iConstant;
@@ -917,6 +951,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @return this HashCodeBuilder, used to chain calls.
      * @since 2.0
      */
+    @Impure
     public HashCodeBuilder appendSuper(int superHashCode) {
         iTotal = iTotal * iConstant + superHashCode;
         return this;
@@ -929,6 +964,7 @@ public class HashCodeBuilder implements Builder<Integer> {
      *
      * @return <code>hashCode</code> based on the fields appended
      */
+    @Pure
     public int toHashCode() {
         return iTotal;
     }
@@ -940,6 +976,8 @@ public class HashCodeBuilder implements Builder<Integer> {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public Integer build() {
         return Integer.valueOf(toHashCode());
     }
@@ -953,6 +991,8 @@ public class HashCodeBuilder implements Builder<Integer> {
      * @return <code>hashCode</code> based on the fields appended
      * @since 2.5
      */
+    @Pure
+    @Impure
     @Override
     public int hashCode() {
         return toHashCode();

@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -37,6 +38,7 @@ public class AggregateTranslator extends CharSequenceTranslator {
      *
      * @param translators CharSequenceTranslator array to aggregate
      */
+    @Impure
     public AggregateTranslator(CharSequenceTranslator... translators) {
         this.translators = ArrayUtils.clone(translators);
     }
@@ -46,6 +48,7 @@ public class AggregateTranslator extends CharSequenceTranslator {
      * Execution stops with the number of consumed codepoints being returned. 
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public int translate(CharSequence input, int index, Writer out) throws IOException {
         for (CharSequenceTranslator translator : translators) {

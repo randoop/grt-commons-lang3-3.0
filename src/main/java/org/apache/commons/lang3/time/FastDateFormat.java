@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.time;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.text.DateFormat;
@@ -105,6 +108,7 @@ public class FastDateFormat extends Format {
     public static final int SHORT = DateFormat.SHORT;
 
     private static final FormatCache<FastDateFormat> cache= new FormatCache<FastDateFormat>() {
+        @Impure
         @Override
         protected FastDateFormat createInstance(String pattern,    TimeZone timeZone, Locale locale) {
             return new FastDateFormat(pattern, timeZone, locale);
@@ -142,6 +146,7 @@ public class FastDateFormat extends Format {
      *
      * @return a date/time formatter
      */
+    @Impure
     public static FastDateFormat getInstance() {
         return cache.getDateTimeInstance(SHORT, SHORT, null, null);
     }
@@ -155,6 +160,7 @@ public class FastDateFormat extends Format {
      * @return a pattern based date/time formatter
      * @throws IllegalArgumentException if pattern is invalid
      */
+    @Impure
     public static FastDateFormat getInstance(String pattern) {
         return cache.getInstance(pattern, null, null);
     }
@@ -170,6 +176,7 @@ public class FastDateFormat extends Format {
      * @return a pattern based date/time formatter
      * @throws IllegalArgumentException if pattern is invalid
      */
+    @Impure
     public static FastDateFormat getInstance(String pattern, TimeZone timeZone) {
         return cache.getInstance(pattern, timeZone, null);
     }
@@ -184,6 +191,7 @@ public class FastDateFormat extends Format {
      * @return a pattern based date/time formatter
      * @throws IllegalArgumentException if pattern is invalid
      */
+    @Impure
     public static FastDateFormat getInstance(String pattern, Locale locale) {
         return cache.getInstance(pattern, null, locale);
     }
@@ -201,6 +209,7 @@ public class FastDateFormat extends Format {
      * @throws IllegalArgumentException if pattern is invalid
      *  or {@code null}
      */
+    @Impure
     public static FastDateFormat getInstance(String pattern, TimeZone timeZone, Locale locale) {
         return cache.getInstance(pattern, timeZone, locale);
     }
@@ -216,6 +225,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getDateInstance(int style) {
         return cache.getDateTimeInstance(style, null, null, null);
     }
@@ -231,6 +241,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getDateInstance(int style, Locale locale) {
         return cache.getDateTimeInstance(style, null, null, locale);
     }
@@ -247,6 +258,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getDateInstance(int style, TimeZone timeZone) {
         return cache.getDateTimeInstance(style, null, timeZone, null);
     }
@@ -263,6 +275,7 @@ public class FastDateFormat extends Format {
      * @throws IllegalArgumentException if the Locale has no date
      *  pattern defined
      */
+    @Impure
     public static FastDateFormat getDateInstance(int style, TimeZone timeZone, Locale locale) {
         return cache.getDateTimeInstance(style, null, timeZone, locale);
     }
@@ -278,6 +291,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getTimeInstance(int style) {
         return cache.getDateTimeInstance(null, style, null, null);
     }
@@ -293,6 +307,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getTimeInstance(int style, Locale locale) {
         return cache.getDateTimeInstance(null, style, null, locale);
     }
@@ -309,6 +324,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getTimeInstance(int style, TimeZone timeZone) {
         return cache.getDateTimeInstance(null, style, timeZone, null);
     }
@@ -325,6 +341,7 @@ public class FastDateFormat extends Format {
      * @throws IllegalArgumentException if the Locale has no time
      *  pattern defined
      */
+    @Impure
     public static FastDateFormat getTimeInstance(int style, TimeZone timeZone, Locale locale) {
         return cache.getDateTimeInstance(null, style, timeZone, locale);
     }
@@ -341,6 +358,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getDateTimeInstance(int dateStyle, int timeStyle) {
         return cache.getDateTimeInstance(dateStyle, timeStyle, null, null);
     }
@@ -357,6 +375,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getDateTimeInstance(int dateStyle, int timeStyle, Locale locale) {
         return cache.getDateTimeInstance(dateStyle, timeStyle, null, locale);
     }
@@ -374,6 +393,7 @@ public class FastDateFormat extends Format {
      *  pattern defined
      * @since 2.1
      */
+    @Impure
     public static FastDateFormat getDateTimeInstance(int dateStyle, int timeStyle, TimeZone timeZone) {
         return getDateTimeInstance(dateStyle, timeStyle, timeZone, null);
     }
@@ -390,6 +410,7 @@ public class FastDateFormat extends Format {
      * @throws IllegalArgumentException if the Locale has no date/time
      *  pattern defined
      */
+    @Impure
     public static FastDateFormat getDateTimeInstance(
             int dateStyle, int timeStyle, TimeZone timeZone, Locale locale) {
         return cache.getDateTimeInstance(dateStyle, timeStyle, timeZone, locale);
@@ -405,6 +426,7 @@ public class FastDateFormat extends Format {
      * @param locale  the locale to use
      * @return the textual name of the time zone
      */
+    @Impure
     static String getTimeZoneDisplay(TimeZone tz, boolean daylight, int style, Locale locale) {
         TimeZoneDisplayKey key = new TimeZoneDisplayKey(tz, daylight, style, locale);
         String value = cTimeZoneDisplayCache.get(key);
@@ -429,6 +451,7 @@ public class FastDateFormat extends Format {
      * @param locale  non-null locale to use
      * @throws NullPointerException if pattern, timeZone, or locale is null.
      */
+    @Impure
     protected FastDateFormat(String pattern, TimeZone timeZone, Locale locale) {
         mPattern = pattern;
         mTimeZone = timeZone;
@@ -440,6 +463,7 @@ public class FastDateFormat extends Format {
     /**
      * <p>Initializes the instance for first use.</p>
      */
+    @Impure
     private void init() {
         List<Rule> rulesList = parsePattern();
         mRules = rulesList.toArray(new Rule[rulesList.size()]);
@@ -460,6 +484,7 @@ public class FastDateFormat extends Format {
      * @return a {@code List} of Rule objects
      * @throws IllegalArgumentException if pattern is invalid
      */
+    @Impure
     protected List<Rule> parsePattern() {
         DateFormatSymbols symbols = new DateFormatSymbols(mLocale);
         List<Rule> rules = new ArrayList<Rule>();
@@ -590,6 +615,7 @@ public class FastDateFormat extends Format {
      * @param indexRef  index references
      * @return parsed token
      */
+    @Impure
     protected String parseToken(String pattern, int[] indexRef) {
         StringBuilder buf = new StringBuilder();
 
@@ -649,6 +675,8 @@ public class FastDateFormat extends Format {
      * @param padding  the padding required
      * @return a new rule with the correct padding
      */
+    @SideEffectFree
+    @Impure
     protected NumberRule selectNumberRule(int field, int padding) {
         switch (padding) {
         case 1:
@@ -671,6 +699,7 @@ public class FastDateFormat extends Format {
      * @param pos  the position - ignored
      * @return the buffer passed in
      */
+    @Impure
     @Override
     public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) {
         if (obj instanceof Date) {
@@ -692,6 +721,7 @@ public class FastDateFormat extends Format {
      * @return the formatted string
      * @since 2.1
      */
+    @Impure
     public String format(long millis) {
         return format(new Date(millis));
     }
@@ -702,6 +732,7 @@ public class FastDateFormat extends Format {
      * @param date  the date to format
      * @return the formatted string
      */
+    @Impure
     public String format(Date date) {
         Calendar c = new GregorianCalendar(mTimeZone, mLocale);  // hard code GregorianCalendar
         c.setTime(date);
@@ -714,6 +745,7 @@ public class FastDateFormat extends Format {
      * @param calendar  the calendar to format
      * @return the formatted string
      */
+    @Impure
     public String format(Calendar calendar) {
         return format(calendar, new StringBuffer(mMaxLengthEstimate)).toString();
     }
@@ -727,6 +759,7 @@ public class FastDateFormat extends Format {
      * @return the specified string buffer
      * @since 2.1
      */
+    @Impure
     public StringBuffer format(long millis, StringBuffer buf) {
         return format(new Date(millis), buf);
     }
@@ -739,6 +772,7 @@ public class FastDateFormat extends Format {
      * @param buf  the buffer to format into
      * @return the specified string buffer
      */
+    @Impure
     public StringBuffer format(Date date, StringBuffer buf) {
         Calendar c = new GregorianCalendar(mTimeZone, mLocale);  // hard code GregorianCalendar
         c.setTime(date);
@@ -753,6 +787,7 @@ public class FastDateFormat extends Format {
      * @param buf  the buffer to format into
      * @return the specified string buffer
      */
+    @Impure
     public StringBuffer format(Calendar calendar, StringBuffer buf) {
         return applyRules(calendar, buf);
     }
@@ -765,6 +800,7 @@ public class FastDateFormat extends Format {
      * @param buf  the buffer to format into
      * @return the specified string buffer
      */
+    @Impure
     protected StringBuffer applyRules(Calendar calendar, StringBuffer buf) {
         for (Rule rule : mRules) {
             rule.appendTo(buf, calendar);
@@ -781,6 +817,7 @@ public class FastDateFormat extends Format {
      * @param pos  the parsing position
      * @return {@code null} as not supported
      */
+    @Impure
     @Override
     public Object parseObject(String source, ParsePosition pos) {
         pos.setIndex(0);
@@ -795,6 +832,7 @@ public class FastDateFormat extends Format {
      *
      * @return the pattern, {@link java.text.SimpleDateFormat} compatible
      */
+    @Pure
     public String getPattern() {
         return mPattern;
     }
@@ -806,6 +844,7 @@ public class FastDateFormat extends Format {
      *
      * @return the time zone
      */
+    @Pure
     public TimeZone getTimeZone() {
         return mTimeZone;
     }
@@ -815,6 +854,7 @@ public class FastDateFormat extends Format {
      *
      * @return the locale
      */
+    @Pure
     public Locale getLocale() {
         return mLocale;
     }
@@ -828,6 +868,7 @@ public class FastDateFormat extends Format {
      *
      * @return the maximum formatted length
      */
+    @Pure
     public int getMaxLengthEstimate() {
         return mMaxLengthEstimate;
     }
@@ -840,6 +881,7 @@ public class FastDateFormat extends Format {
      * @param obj  the object to compare to
      * @return {@code true} if equal
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof FastDateFormat == false) {
@@ -856,6 +898,7 @@ public class FastDateFormat extends Format {
      *
      * @return a hashcode compatible with equals
      */
+    @Pure
     @Override
     public int hashCode() {
         return mPattern.hashCode() + 13 * (mTimeZone.hashCode() + 13 * mLocale.hashCode());
@@ -866,6 +909,7 @@ public class FastDateFormat extends Format {
      *
      * @return a debugging string
      */
+    @Pure
     @Override
     public String toString() {
         return "FastDateFormat[" + mPattern + "]";
@@ -881,6 +925,7 @@ public class FastDateFormat extends Format {
      * @throws IOException if there is an IO issue.
      * @throws ClassNotFoundException if a class cannot be found.
      */
+    @Impure
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         in.defaultReadObject();
         init();
@@ -897,6 +942,7 @@ public class FastDateFormat extends Format {
          *
          * @return the estimated length
          */
+        @Impure
         int estimateLength();
 
         /**
@@ -905,6 +951,7 @@ public class FastDateFormat extends Format {
          * @param buffer the output buffer
          * @param calendar calendar to be appended
          */
+        @Impure
         void appendTo(StringBuffer buffer, Calendar calendar);
     }
 
@@ -918,6 +965,7 @@ public class FastDateFormat extends Format {
          * @param buffer the output buffer
          * @param value the value to be appended
          */
+        @Impure
         void appendTo(StringBuffer buffer, int value);
     }
 
@@ -933,6 +981,7 @@ public class FastDateFormat extends Format {
          *
          * @param value the character literal
          */
+        @SideEffectFree
         CharacterLiteral(char value) {
             mValue = value;
         }
@@ -940,6 +989,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 1;
         }
@@ -947,6 +997,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             buffer.append(mValue);
         }
@@ -964,6 +1015,7 @@ public class FastDateFormat extends Format {
          *
          * @param value the string literal
          */
+        @SideEffectFree
         StringLiteral(String value) {
             mValue = value;
         }
@@ -971,6 +1023,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return mValue.length();
         }
@@ -978,6 +1031,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             buffer.append(mValue);
         }
@@ -997,6 +1051,7 @@ public class FastDateFormat extends Format {
          * @param field the field
          * @param values the field values
          */
+        @SideEffectFree
         TextField(int field, String[] values) {
             mField = field;
             mValues = values;
@@ -1005,6 +1060,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             int max = 0;
             for (int i=mValues.length; --i >= 0; ) {
@@ -1019,6 +1075,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             buffer.append(mValues[calendar.get(mField)]);
         }
@@ -1035,6 +1092,7 @@ public class FastDateFormat extends Format {
          *
          * @param field the field
          */
+        @SideEffectFree
         UnpaddedNumberField(int field) {
             mField = field;
         }
@@ -1042,6 +1100,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 4;
         }
@@ -1049,6 +1108,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             appendTo(buffer, calendar.get(mField));
         }
@@ -1056,6 +1116,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public final void appendTo(StringBuffer buffer, int value) {
             if (value < 10) {
                 buffer.append((char)(value + '0'));
@@ -1078,6 +1139,7 @@ public class FastDateFormat extends Format {
          * Constructs an instance of {@code UnpaddedMonthField}.
          *
          */
+        @SideEffectFree
         UnpaddedMonthField() {
             super();
         }
@@ -1085,6 +1147,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 2;
         }
@@ -1092,6 +1155,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             appendTo(buffer, calendar.get(Calendar.MONTH) + 1);
         }
@@ -1099,6 +1163,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public final void appendTo(StringBuffer buffer, int value) {
             if (value < 10) {
                 buffer.append((char)(value + '0'));
@@ -1122,6 +1187,7 @@ public class FastDateFormat extends Format {
          * @param field the field
          * @param size size of the output field
          */
+        @SideEffectFree
         PaddedNumberField(int field, int size) {
             if (size < 3) {
                 // Should use UnpaddedNumberField or TwoDigitNumberField.
@@ -1134,6 +1200,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 4;
         }
@@ -1141,6 +1208,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             appendTo(buffer, calendar.get(mField));
         }
@@ -1148,6 +1216,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public final void appendTo(StringBuffer buffer, int value) {
             if (value < 100) {
                 for (int i = mSize; --i >= 2; ) {
@@ -1182,6 +1251,7 @@ public class FastDateFormat extends Format {
          *
          * @param field the field
          */
+        @SideEffectFree
         TwoDigitNumberField(int field) {
             mField = field;
         }
@@ -1189,6 +1259,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 2;
         }
@@ -1196,6 +1267,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             appendTo(buffer, calendar.get(mField));
         }
@@ -1203,6 +1275,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public final void appendTo(StringBuffer buffer, int value) {
             if (value < 100) {
                 buffer.append((char)(value / 10 + '0'));
@@ -1222,6 +1295,7 @@ public class FastDateFormat extends Format {
         /**
          * Constructs an instance of {@code TwoDigitYearField}.
          */
+        @SideEffectFree
         TwoDigitYearField() {
             super();
         }
@@ -1229,6 +1303,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 2;
         }
@@ -1236,6 +1311,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             appendTo(buffer, calendar.get(Calendar.YEAR) % 100);
         }
@@ -1243,6 +1319,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public final void appendTo(StringBuffer buffer, int value) {
             buffer.append((char)(value / 10 + '0'));
             buffer.append((char)(value % 10 + '0'));
@@ -1258,6 +1335,7 @@ public class FastDateFormat extends Format {
         /**
          * Constructs an instance of {@code TwoDigitMonthField}.
          */
+        @SideEffectFree
         TwoDigitMonthField() {
             super();
         }
@@ -1265,6 +1343,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 2;
         }
@@ -1272,6 +1351,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             appendTo(buffer, calendar.get(Calendar.MONTH) + 1);
         }
@@ -1279,6 +1359,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public final void appendTo(StringBuffer buffer, int value) {
             buffer.append((char)(value / 10 + '0'));
             buffer.append((char)(value % 10 + '0'));
@@ -1297,6 +1378,7 @@ public class FastDateFormat extends Format {
          *
          * @param rule the rule
          */
+        @SideEffectFree
         TwelveHourField(NumberRule rule) {
             mRule = rule;
         }
@@ -1304,6 +1386,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public int estimateLength() {
             return mRule.estimateLength();
         }
@@ -1311,6 +1394,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             int value = calendar.get(Calendar.HOUR);
             if (value == 0) {
@@ -1322,6 +1406,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, int value) {
             mRule.appendTo(buffer, value);
         }
@@ -1339,6 +1424,7 @@ public class FastDateFormat extends Format {
          *
          * @param rule the rule
          */
+        @SideEffectFree
         TwentyFourHourField(NumberRule rule) {
             mRule = rule;
         }
@@ -1346,6 +1432,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public int estimateLength() {
             return mRule.estimateLength();
         }
@@ -1353,6 +1440,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             int value = calendar.get(Calendar.HOUR_OF_DAY);
             if (value == 0) {
@@ -1364,6 +1452,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, int value) {
             mRule.appendTo(buffer, value);
         }
@@ -1384,6 +1473,7 @@ public class FastDateFormat extends Format {
          * @param locale the locale
          * @param style the style
          */
+        @Impure
         TimeZoneNameRule(TimeZone timeZone, Locale locale, int style) {
             mTimeZone = timeZone;
 
@@ -1394,6 +1484,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return Math.max(mStandard.length(), mDaylight.length());
         }
@@ -1401,6 +1492,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             if (mTimeZone.useDaylightTime() && calendar.get(Calendar.DST_OFFSET) != 0) {
                 buffer.append(mDaylight);
@@ -1425,6 +1517,7 @@ public class FastDateFormat extends Format {
          *
          * @param colon add colon between HH and MM in the output if {@code true}
          */
+        @SideEffectFree
         TimeZoneNumberRule(boolean colon) {
             mColon = colon;
         }
@@ -1432,6 +1525,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         public int estimateLength() {
             return 5;
         }
@@ -1439,6 +1533,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Impure
         public void appendTo(StringBuffer buffer, Calendar calendar) {
             int offset = calendar.get(Calendar.ZONE_OFFSET) + calendar.get(Calendar.DST_OFFSET);
 
@@ -1480,6 +1575,7 @@ public class FastDateFormat extends Format {
          * @param style the timezone style
          * @param locale the timezone locale
          */
+        @SideEffectFree
         TimeZoneDisplayKey(TimeZone timeZone,
                            boolean daylight, int style, Locale locale) {
             mTimeZone = timeZone;
@@ -1493,6 +1589,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         @Override
         public int hashCode() {
             return (mStyle * 31 + mLocale.hashCode() ) * 31 + mTimeZone.hashCode();
@@ -1501,6 +1598,7 @@ public class FastDateFormat extends Format {
         /**
          * {@inheritDoc}
          */
+        @Pure
         @Override
         public boolean equals(Object obj) {
             if (this == obj) {

@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.concurrent;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * <p>
@@ -50,5 +51,6 @@ public interface ConcurrentInitializer<T> {
      * @throws ConcurrentException if an error occurred during initialization of
      * the object
      */
+    @Impure
     T get() throws ConcurrentException;
 }

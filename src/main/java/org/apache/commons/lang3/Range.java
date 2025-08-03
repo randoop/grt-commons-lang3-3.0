@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.Comparator;
 
@@ -90,6 +93,7 @@ public final class Range<T> implements Serializable {
      * @throws IllegalArgumentException if the element is null
      * @throws ClassCastException if using natural ordering and the elements are not {@code Comparable}
      */
+    @Impure
     public static <T> Range<T> is(T element, Comparator<T> comparator) {
         return between(element, element, comparator);
     }
@@ -131,6 +135,7 @@ public final class Range<T> implements Serializable {
      * @throws IllegalArgumentException if either element is null
      * @throws ClassCastException if using natural ordering and the elements are not {@code Comparable}
      */
+    @Impure
     public static <T> Range<T> between(T fromInclusive, T toInclusive, Comparator<T> comparator) {
         return new Range<T>(fromInclusive, toInclusive, comparator);
     }
@@ -142,6 +147,7 @@ public final class Range<T> implements Serializable {
      * @param element2  the second element, not null
      * @param comparator  the comparator to be used, null for natural ordering
      */
+    @Impure
     @SuppressWarnings("unchecked")
     private Range(T element1, T element2, Comparator<T> comparator) {
         if (element1 == null || element2 == null) {
@@ -169,6 +175,7 @@ public final class Range<T> implements Serializable {
      *
      * @return the minimum value in this range, not null
      */
+    @Pure
     public T getMinimum() {
         return minimum;
     }
@@ -178,6 +185,7 @@ public final class Range<T> implements Serializable {
      *
      * @return the maximum value in this range, not null
      */
+    @Pure
     public T getMaximum() {
         return maximum;
     }
@@ -190,6 +198,7 @@ public final class Range<T> implements Serializable {
      *
      * @return the comparator being used, not null
      */
+    @Pure
     public Comparator<T> getComparator() {
         return comparator;
     }
@@ -202,6 +211,7 @@ public final class Range<T> implements Serializable {
      *
      * @return true if using natural ordering
      */
+    @Pure
     public boolean isNaturalOrdering() {
         return comparator == ComparableComparator.INSTANCE;
     }
@@ -215,6 +225,7 @@ public final class Range<T> implements Serializable {
      * @param element  the element to check for, null returns false
      * @return true if the specified element occurs within this range
      */
+    @Impure
     public boolean contains(T element) {
         if (element == null) {
             return false;
@@ -228,6 +239,7 @@ public final class Range<T> implements Serializable {
      * @param element  the element to check for, null returns false
      * @return true if this range is entirely after the specified element
      */
+    @Impure
     public boolean isAfter(T element) {
         if (element == null) {
             return false;
@@ -241,6 +253,7 @@ public final class Range<T> implements Serializable {
      * @param element  the element to check for, null returns false
      * @return true if the specified element occurs within this range
      */
+    @Impure
     public boolean isStartedBy(T element) {
         if (element == null) {
             return false;
@@ -254,6 +267,7 @@ public final class Range<T> implements Serializable {
      * @param element  the element to check for, null returns false
      * @return true if the specified element occurs within this range
      */
+    @Impure
     public boolean isEndedBy(T element) {
         if (element == null) {
             return false;
@@ -267,6 +281,7 @@ public final class Range<T> implements Serializable {
      * @param element  the element to check for, null returns false
      * @return true if this range is entirely before the specified element
      */
+    @Impure
     public boolean isBefore(T element) {
         if (element == null) {
             return false;
@@ -284,6 +299,7 @@ public final class Range<T> implements Serializable {
      * @param element  the element to check for, not null
      * @return -1, 0 or +1 depending on the element's location relative to the range
      */
+    @Impure
     public int elementCompareTo(T element) {
         if (element == null) {
             // Comparable API says throw NPE on null
@@ -310,6 +326,7 @@ public final class Range<T> implements Serializable {
      * @return true if this range contains the specified range
      * @throws RuntimeException if ranges cannot be compared
      */
+    @Impure
     public boolean containsRange(Range<T> otherRange) {
         if (otherRange == null) {
             return false;
@@ -327,6 +344,7 @@ public final class Range<T> implements Serializable {
      * @return true if this range is completely after the specified range
      * @throws RuntimeException if ranges cannot be compared
      */
+    @Impure
     public boolean isAfterRange(Range<T> otherRange) {
         if (otherRange == null) {
             return false;
@@ -346,6 +364,7 @@ public final class Range<T> implements Serializable {
      *  range; otherwise, {@code false}
      * @throws RuntimeException if ranges cannot be compared
      */
+    @Impure
     public boolean isOverlappedBy(Range<T> otherRange) {
         if (otherRange == null) {
             return false;
@@ -364,6 +383,7 @@ public final class Range<T> implements Serializable {
      * @return true if this range is completely before the specified range
      * @throws RuntimeException if ranges cannot be compared
      */
+    @Impure
     public boolean isBeforeRange(Range<T> otherRange) {
         if (otherRange == null) {
             return false;
@@ -383,6 +403,7 @@ public final class Range<T> implements Serializable {
      * @param obj the reference object with which to compare
      * @return true if this object is equal
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {
@@ -402,6 +423,7 @@ public final class Range<T> implements Serializable {
      *
      * @return a hash code value for this object
      */
+    @Impure
     @Override
     public int hashCode() {
         int result = hashCode;
@@ -422,6 +444,7 @@ public final class Range<T> implements Serializable {
      *
      * @return the {@code String} representation of this range
      */
+    @Impure
     @Override
     public String toString() {
         String result = toString;
@@ -450,6 +473,7 @@ public final class Range<T> implements Serializable {
      * @param format  the format string, optionally containing {@code %1$s}, {@code %2$s} and  {@code %3$s}, not null
      * @return the formatted string, not null
      */
+    @SideEffectFree
     public String toString(String format) {
         return String.format(format, minimum, maximum, comparator);
     }
@@ -465,6 +489,7 @@ public final class Range<T> implements Serializable {
          * @param obj2 right hand side of comparison
          * @return negative, 0, positive comparison value
          */
+        @Pure
         public int compare(Object obj1, Object obj2) {
             return ((Comparable) obj1).compareTo(obj2);
         }

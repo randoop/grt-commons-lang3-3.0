@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
@@ -64,6 +67,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @param end  last character, inclusive, in this range
      * @param negated  true to express everything except the range
      */
+    @SideEffectFree
     private CharRange(char start, char end, boolean negated) {
         super();
         if (start > end) {
@@ -85,6 +89,8 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @see CharRange#CharRange(char, char, boolean)
      * @since 2.5
      */
+    @SideEffectFree
+    @Impure
     public static CharRange is(char ch) {
         return new CharRange(ch, ch, false);
     }
@@ -97,6 +103,8 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @see CharRange#CharRange(char, char, boolean)
      * @since 2.5
      */
+    @SideEffectFree
+    @Impure
     public static CharRange isNot(char ch) {
         return new CharRange(ch, ch, true);
     }
@@ -110,6 +118,8 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @see CharRange#CharRange(char, char, boolean)
      * @since 2.5
      */
+    @SideEffectFree
+    @Impure
     public static CharRange isIn(char start, char end) {
         return new CharRange(start, end, false);
     }
@@ -123,6 +133,8 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @see CharRange#CharRange(char, char, boolean)
      * @since 2.5
      */
+    @SideEffectFree
+    @Impure
     public static CharRange isNotIn(char start, char end) {
         return new CharRange(start, end, true);
     }
@@ -134,6 +146,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * 
      * @return the start char (inclusive)
      */
+    @Pure
     public char getStart() {
         return this.start;
     }
@@ -143,6 +156,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * 
      * @return the end char (inclusive)
      */
+    @Pure
     public char getEnd() {
         return this.end;
     }
@@ -155,6 +169,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      *
      * @return {@code true} if negated
      */
+    @Pure
     public boolean isNegated() {
         return negated;
     }
@@ -167,6 +182,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @param ch  the character to check
      * @return {@code true} if this range contains the input character
      */
+    @Pure
     public boolean contains(char ch) {
         return (ch >= start && ch <= end) != negated;
     }
@@ -179,6 +195,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @return {@code true} if this range entirely contains the input range
      * @throws IllegalArgumentException if {@code null} input
      */
+    @Pure
     public boolean contains(CharRange range) {
         if (range == null) {
             throw new IllegalArgumentException("The Range must not be null");
@@ -204,6 +221,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @param obj  the object to compare to
      * @return true if equal
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {
@@ -221,6 +239,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * 
      * @return a suitable hashCode
      */
+    @Pure
     @Override
     public int hashCode() {
         return 83 + start + 7 * end + (negated ? 1 : 0);
@@ -231,6 +250,7 @@ final class CharRange implements Iterable<Character>, Serializable {
      * 
      * @return string representation of this range
      */
+    @Impure
     @Override
     public String toString() {
         if (iToString == null) {
@@ -257,6 +277,8 @@ final class CharRange implements Iterable<Character>, Serializable {
      * @return an iterator to the chars represented by this range
      * @since 2.5
      */
+    @SideEffectFree
+    @Impure
     public Iterator<Character> iterator() {
         return new CharacterIterator(this);
     }
@@ -277,6 +299,7 @@ final class CharRange implements Iterable<Character>, Serializable {
          *
          * @param r The character range
          */
+        @SideEffectFree
         private CharacterIterator(CharRange r) {
             range = r;
             hasNext = true;
@@ -300,6 +323,7 @@ final class CharRange implements Iterable<Character>, Serializable {
         /**
          * Prepare the next character in the range.
          */
+        @Impure
         private void prepareNext() {
             if (range.negated) {
                 if (current == Character.MAX_VALUE) {
@@ -325,6 +349,7 @@ final class CharRange implements Iterable<Character>, Serializable {
          *
          * @return {@code true} if the iterator has yet to reach the character date
          */
+        @Pure
         public boolean hasNext() {
             return hasNext;
         }
@@ -334,6 +359,7 @@ final class CharRange implements Iterable<Character>, Serializable {
          *
          * @return {@code Character} for the next character
          */
+        @Impure
         public Character next() {
             if (hasNext == false) {
                 throw new NoSuchElementException();
@@ -349,6 +375,7 @@ final class CharRange implements Iterable<Character>, Serializable {
          * @throws UnsupportedOperationException
          * @see java.util.Iterator#remove()
          */
+        @SideEffectFree
         public void remove() {
             throw new UnsupportedOperationException();
         }

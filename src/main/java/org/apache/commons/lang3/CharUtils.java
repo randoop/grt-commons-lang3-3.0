@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * <p>Operations on char primitives and Character objects.</p>
@@ -83,6 +86,7 @@ public class CharUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public CharUtils() {
       super();
     }
@@ -102,6 +106,7 @@ public class CharUtils {
      * @param ch  the character to convert
      * @return a Character of the specified character
      */
+    @Pure
     public static Character toCharacterObject(char ch) {
         if (ch < CHAR_ARRAY.length) {
             return CHAR_ARRAY[ch];
@@ -126,6 +131,8 @@ public class CharUtils {
      * @param str  the character to convert
      * @return the Character value of the first letter of the String
      */
+    @Pure
+    @Impure
     public static Character toCharacterObject(String str) {
         if (StringUtils.isEmpty(str)) {
             return null;
@@ -147,6 +154,7 @@ public class CharUtils {
      * @return the char value of the Character
      * @throws IllegalArgumentException if the Character is null
      */
+    @Pure
     public static char toChar(Character ch) {
         if (ch == null) {
             throw new IllegalArgumentException("The Character must not be null");
@@ -167,6 +175,7 @@ public class CharUtils {
      * @param defaultValue  the value to use if the  Character is null
      * @return the char value of the Character or the default if null
      */
+    @Pure
     public static char toChar(Character ch, char defaultValue) {
         if (ch == null) {
             return defaultValue;
@@ -190,6 +199,8 @@ public class CharUtils {
      * @return the char value of the first letter of the String
      * @throws IllegalArgumentException if the String is empty
      */
+    @Pure
+    @Impure
     public static char toChar(String str) {
         if (StringUtils.isEmpty(str)) {
             throw new IllegalArgumentException("The String must not be empty");
@@ -212,6 +223,8 @@ public class CharUtils {
      * @param defaultValue  the value to use if the  Character is null
      * @return the char value of the first letter of the String or the default if null
      */
+    @Pure
+    @Impure
     public static char toChar(String str, char defaultValue) {
         if (StringUtils.isEmpty(str)) {
             return defaultValue;
@@ -235,6 +248,8 @@ public class CharUtils {
      * @return the int value of the character
      * @throws IllegalArgumentException if the character is not ASCII numeric
      */
+    @Pure
+    @Impure
     public static int toIntValue(char ch) {
         if (isAsciiNumeric(ch) == false) {
             throw new IllegalArgumentException("The character " + ch + " is not in the range '0' - '9'");
@@ -257,6 +272,8 @@ public class CharUtils {
      * @param defaultValue  the default value to use if the character is not numeric
      * @return the int value of the character
      */
+    @Pure
+    @Impure
     public static int toIntValue(char ch, int defaultValue) {
         if (isAsciiNumeric(ch) == false) {
             return defaultValue;
@@ -280,6 +297,8 @@ public class CharUtils {
      * @return the int value of the character
      * @throws IllegalArgumentException if the Character is not ASCII numeric or is null
      */
+    @Pure
+    @Impure
     public static int toIntValue(Character ch) {
         if (ch == null) {
             throw new IllegalArgumentException("The character must not be null");
@@ -303,6 +322,8 @@ public class CharUtils {
      * @param defaultValue  the default value to use if the character is not numeric
      * @return the int value of the character
      */
+    @Pure
+    @Impure
     public static int toIntValue(Character ch, int defaultValue) {
         if (ch == null) {
             return defaultValue;
@@ -325,6 +346,7 @@ public class CharUtils {
      * @param ch  the character to convert
      * @return a String containing the one specified character
      */
+    @SideEffectFree
     public static String toString(char ch) {
         if (ch < 128) {
             return CHAR_STRING_ARRAY[ch];
@@ -349,6 +371,8 @@ public class CharUtils {
      * @param ch  the character to convert
      * @return a String containing the one specified character
      */
+    @SideEffectFree
+    @Impure
     public static String toString(Character ch) {
         if (ch == null) {
             return null;
@@ -370,6 +394,7 @@ public class CharUtils {
      * @param ch  the character to convert
      * @return the escaped unicode string
      */
+    @SideEffectFree
     public static String unicodeEscaped(char ch) {
         if (ch < 0x10) {
             return "\\u000" + Integer.toHexString(ch);
@@ -397,6 +422,8 @@ public class CharUtils {
      * @param ch  the character to convert, may be null
      * @return the escaped unicode string, null if null input
      */
+    @SideEffectFree
+    @Impure
     public static String unicodeEscaped(Character ch) {
         if (ch == null) {
             return null;
@@ -420,6 +447,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if less than 128
      */
+    @Pure
     public static boolean isAscii(char ch) {
         return ch < 128;
     }
@@ -439,6 +467,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if between 32 and 126 inclusive
      */
+    @Pure
     public static boolean isAsciiPrintable(char ch) {
         return ch >= 32 && ch < 127;
     }
@@ -458,6 +487,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if less than 32 or equals 127
      */
+    @Pure
     public static boolean isAsciiControl(char ch) {
         return ch < 32 || ch == 127;
     }
@@ -477,6 +507,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if between 65 and 90 or 97 and 122 inclusive
      */
+    @Pure
     public static boolean isAsciiAlpha(char ch) {
         return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
     }
@@ -496,6 +527,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if between 65 and 90 inclusive
      */
+    @Pure
     public static boolean isAsciiAlphaUpper(char ch) {
         return ch >= 'A' && ch <= 'Z';
     }
@@ -515,6 +547,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if between 97 and 122 inclusive
      */
+    @Pure
     public static boolean isAsciiAlphaLower(char ch) {
         return ch >= 'a' && ch <= 'z';
     }
@@ -534,6 +567,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if between 48 and 57 inclusive
      */
+    @Pure
     public static boolean isAsciiNumeric(char ch) {
         return ch >= '0' && ch <= '9';
     }
@@ -553,6 +587,7 @@ public class CharUtils {
      * @param ch  the character to check
      * @return true if between 48 and 57 or 65 and 90 or 97 and 122 inclusive
      */
+    @Pure
     public static boolean isAsciiAlphanumeric(char ch) {
         return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9');
     }

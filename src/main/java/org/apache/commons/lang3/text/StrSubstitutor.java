@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -146,6 +149,7 @@ public class StrSubstitutor {
      * @param valueMap  the map with the values, may be null
      * @return the result of the replace operation
      */
+    @Impure
     public static <V> String replace(Object source, Map<String, V> valueMap) {
         return new StrSubstitutor(valueMap).replace(source);
     }
@@ -163,6 +167,7 @@ public class StrSubstitutor {
      * @return the result of the replace operation
      * @throws IllegalArgumentException if the prefix or suffix is null
      */
+    @Impure
     public static <V> String replace(Object source, Map<String, V> valueMap, String prefix, String suffix) {
         return new StrSubstitutor(valueMap, prefix, suffix).replace(source);
     }
@@ -175,6 +180,7 @@ public class StrSubstitutor {
      * @param valueProperties the properties with values, may be null
      * @return the result of the replace operation
      */
+    @Impure
     public static String replace(Object source, Properties valueProperties) {
         if (valueProperties == null) {
             return source.toString();
@@ -196,6 +202,7 @@ public class StrSubstitutor {
      * @param source  the source text containing the variables to substitute, null returns null
      * @return the result of the replace operation
      */
+    @Impure
     public static String replaceSystemProperties(Object source) {
         return new StrSubstitutor(StrLookup.systemPropertiesLookup()).replace(source);
     }
@@ -205,6 +212,7 @@ public class StrSubstitutor {
      * Creates a new instance with defaults for variable prefix and suffix
      * and the escaping character.
      */
+    @Impure
     public StrSubstitutor() {
         this((StrLookup<?>) null, DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_ESCAPE);
     }
@@ -216,6 +224,7 @@ public class StrSubstitutor {
      * @param <V> the type of the values in the map
      * @param valueMap  the map with the variables' values, may be null
      */
+    @Impure
     public <V> StrSubstitutor(Map<String, V> valueMap) {
         this(StrLookup.mapLookup(valueMap), DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_ESCAPE);
     }
@@ -229,6 +238,7 @@ public class StrSubstitutor {
      * @param suffix  the suffix for variables, not null
      * @throws IllegalArgumentException if the prefix or suffix is null
      */
+    @Impure
     public <V> StrSubstitutor(Map<String, V> valueMap, String prefix, String suffix) {
         this(StrLookup.mapLookup(valueMap), prefix, suffix, DEFAULT_ESCAPE);
     }
@@ -243,6 +253,7 @@ public class StrSubstitutor {
      * @param escape  the escape character
      * @throws IllegalArgumentException if the prefix or suffix is null
      */
+    @Impure
     public <V> StrSubstitutor(Map<String, V> valueMap, String prefix, String suffix, char escape) {
         this(StrLookup.mapLookup(valueMap), prefix, suffix, escape);
     }
@@ -252,6 +263,7 @@ public class StrSubstitutor {
      *
      * @param variableResolver  the variable resolver, may be null
      */
+    @Impure
     public StrSubstitutor(StrLookup<?> variableResolver) {
         this(variableResolver, DEFAULT_PREFIX, DEFAULT_SUFFIX, DEFAULT_ESCAPE);
     }
@@ -265,6 +277,7 @@ public class StrSubstitutor {
      * @param escape  the escape character
      * @throws IllegalArgumentException if the prefix or suffix is null
      */
+    @Impure
     public StrSubstitutor(StrLookup<?> variableResolver, String prefix, String suffix, char escape) {
         this.setVariableResolver(variableResolver);
         this.setVariablePrefix(prefix);
@@ -281,6 +294,7 @@ public class StrSubstitutor {
      * @param escape  the escape character
      * @throws IllegalArgumentException if the prefix or suffix is null
      */
+    @Impure
     public StrSubstitutor(
             StrLookup<?> variableResolver, StrMatcher prefixMatcher, StrMatcher suffixMatcher, char escape) {
         this.setVariableResolver(variableResolver);
@@ -297,6 +311,7 @@ public class StrSubstitutor {
      * @param source  the string to replace in, null returns null
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(String source) {
         if (source == null) {
             return null;
@@ -320,6 +335,7 @@ public class StrSubstitutor {
      * @param length  the length within the array to be processed, must be valid
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(String source, int offset, int length) {
         if (source == null) {
             return null;
@@ -340,6 +356,7 @@ public class StrSubstitutor {
      * @param source  the character array to replace in, not altered, null returns null
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(char[] source) {
         if (source == null) {
             return null;
@@ -362,6 +379,7 @@ public class StrSubstitutor {
      * @param length  the length within the array to be processed, must be valid
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(char[] source, int offset, int length) {
         if (source == null) {
             return null;
@@ -380,6 +398,7 @@ public class StrSubstitutor {
      * @param source  the buffer to use as a template, not changed, null returns null
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(StringBuffer source) {
         if (source == null) {
             return null;
@@ -402,6 +421,7 @@ public class StrSubstitutor {
      * @param length  the length within the array to be processed, must be valid
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(StringBuffer source, int offset, int length) {
         if (source == null) {
             return null;
@@ -420,6 +440,7 @@ public class StrSubstitutor {
      * @param source  the builder to use as a template, not changed, null returns null
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(StrBuilder source) {
         if (source == null) {
             return null;
@@ -442,6 +463,7 @@ public class StrSubstitutor {
      * @param length  the length within the array to be processed, must be valid
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(StrBuilder source, int offset, int length) {
         if (source == null) {
             return null;
@@ -460,6 +482,7 @@ public class StrSubstitutor {
      * @param source  the source to replace in, null returns null
      * @return the result of the replace operation
      */
+    @Impure
     public String replace(Object source) {
         if (source == null) {
             return null;
@@ -478,6 +501,7 @@ public class StrSubstitutor {
      * @param source  the buffer to replace in, updated, null returns zero
      * @return true if altered
      */
+    @Impure
     public boolean replaceIn(StringBuffer source) {
         if (source == null) {
             return false;
@@ -498,6 +522,7 @@ public class StrSubstitutor {
      * @param length  the length within the buffer to be processed, must be valid
      * @return true if altered
      */
+    @Impure
     public boolean replaceIn(StringBuffer source, int offset, int length) {
         if (source == null) {
             return false;
@@ -518,6 +543,7 @@ public class StrSubstitutor {
      * @param source  the builder to replace in, updated, null returns zero
      * @return true if altered
      */
+    @Impure
     public boolean replaceIn(StrBuilder source) {
         if (source == null) {
             return false;
@@ -537,6 +563,7 @@ public class StrSubstitutor {
      * @param length  the length within the builder to be processed, must be valid
      * @return true if altered
      */
+    @Impure
     public boolean replaceIn(StrBuilder source, int offset, int length) {
         if (source == null) {
             return false;
@@ -559,6 +586,7 @@ public class StrSubstitutor {
      * @param length  the length within the builder to be processed, must be valid
      * @return true if altered
      */
+    @Impure
     protected boolean substitute(StrBuilder buf, int offset, int length) {
         return substitute(buf, offset, length, null) > 0;
     }
@@ -575,6 +603,7 @@ public class StrSubstitutor {
      * @return the length change that occurs, unless priorVariables is null when the int
      *  represents a boolean flag as to whether any change occurred.
      */
+    @Impure
     private int substitute(StrBuilder buf, int offset, int length, List<String> priorVariables) {
         StrMatcher prefixMatcher = getVariablePrefixMatcher();
         StrMatcher suffixMatcher = getVariableSuffixMatcher();
@@ -689,6 +718,7 @@ public class StrSubstitutor {
      * @param varName  the variable name to check
      * @param priorVariables  the list of prior variables
      */
+    @Impure
     private void checkCyclicSubstitution(String varName, List<String> priorVariables) {
         if (priorVariables.contains(varName) == false) {
             return;
@@ -718,6 +748,8 @@ public class StrSubstitutor {
      * @param endPos  the end position of the variable including the suffix, valid
      * @return the variable's value or <b>null</b> if the variable is unknown
      */
+    @SideEffectFree
+    @Impure
     protected String resolveVariable(String variableName, StrBuilder buf, int startPos, int endPos) {
         StrLookup<?> resolver = getVariableResolver();
         if (resolver == null) {
@@ -733,6 +765,7 @@ public class StrSubstitutor {
      *
      * @return the character used for escaping variable references
      */
+    @Pure
     public char getEscapeChar() {
         return this.escapeChar;
     }
@@ -744,6 +777,7 @@ public class StrSubstitutor {
      *
      * @param escapeCharacter  the escape character (0 for disabling escaping)
      */
+    @Impure
     public void setEscapeChar(char escapeCharacter) {
         this.escapeChar = escapeCharacter;
     }
@@ -759,6 +793,7 @@ public class StrSubstitutor {
      *
      * @return the prefix matcher in use
      */
+    @Pure
     public StrMatcher getVariablePrefixMatcher() {
         return prefixMatcher;
     }
@@ -774,6 +809,7 @@ public class StrSubstitutor {
      * @return this, to enable chaining
      * @throws IllegalArgumentException if the prefix matcher is null
      */
+    @Impure
     public StrSubstitutor setVariablePrefixMatcher(StrMatcher prefixMatcher) {
         if (prefixMatcher == null) {
             throw new IllegalArgumentException("Variable prefix matcher must not be null!");
@@ -792,6 +828,7 @@ public class StrSubstitutor {
      * @param prefix  the prefix character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrSubstitutor setVariablePrefix(char prefix) {
         return setVariablePrefixMatcher(StrMatcher.charMatcher(prefix));
     }
@@ -806,6 +843,7 @@ public class StrSubstitutor {
      * @return this, to enable chaining
      * @throws IllegalArgumentException if the prefix is null
      */
+    @Impure
     public StrSubstitutor setVariablePrefix(String prefix) {
        if (prefix == null) {
             throw new IllegalArgumentException("Variable prefix must not be null!");
@@ -824,6 +862,7 @@ public class StrSubstitutor {
      *
      * @return the suffix matcher in use
      */
+    @Pure
     public StrMatcher getVariableSuffixMatcher() {
         return suffixMatcher;
     }
@@ -839,6 +878,7 @@ public class StrSubstitutor {
      * @return this, to enable chaining
      * @throws IllegalArgumentException if the suffix matcher is null
      */
+    @Impure
     public StrSubstitutor setVariableSuffixMatcher(StrMatcher suffixMatcher) {
         if (suffixMatcher == null) {
             throw new IllegalArgumentException("Variable suffix matcher must not be null!");
@@ -857,6 +897,7 @@ public class StrSubstitutor {
      * @param suffix  the suffix character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrSubstitutor setVariableSuffix(char suffix) {
         return setVariableSuffixMatcher(StrMatcher.charMatcher(suffix));
     }
@@ -871,6 +912,7 @@ public class StrSubstitutor {
      * @return this, to enable chaining
      * @throws IllegalArgumentException if the suffix is null
      */
+    @Impure
     public StrSubstitutor setVariableSuffix(String suffix) {
        if (suffix == null) {
             throw new IllegalArgumentException("Variable suffix must not be null!");
@@ -885,6 +927,7 @@ public class StrSubstitutor {
      *
      * @return the VariableResolver
      */
+    @Pure
     public StrLookup<?> getVariableResolver() {
         return this.variableResolver;
     }
@@ -894,6 +937,7 @@ public class StrSubstitutor {
      *
      * @param variableResolver  the VariableResolver
      */
+    @Impure
     public void setVariableResolver(StrLookup<?> variableResolver) {
         this.variableResolver = variableResolver;
     }
@@ -906,6 +950,7 @@ public class StrSubstitutor {
      * @return the substitution in variable names flag
      * @since 3.0
      */
+    @Pure
     public boolean isEnableSubstitutionInVariables() {
         return enableSubstitutionInVariables;
     }
@@ -919,6 +964,7 @@ public class StrSubstitutor {
      * @param enableSubstitutionInVariables the new value of the flag
      * @since 3.0
      */
+    @Impure
     public void setEnableSubstitutionInVariables(
             boolean enableSubstitutionInVariables) {
         this.enableSubstitutionInVariables = enableSubstitutionInVariables;

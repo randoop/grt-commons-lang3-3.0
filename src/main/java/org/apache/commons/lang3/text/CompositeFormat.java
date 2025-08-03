@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.text.FieldPosition;
 import java.text.Format;
 import java.text.ParseException;
@@ -49,6 +51,7 @@ public class CompositeFormat extends Format {
      * @param parser implementation
      * @param formatter implementation
      */
+    @Impure
     public CompositeFormat(Format parser, Format formatter) {
         this.parser = parser;
         this.formatter = formatter;
@@ -63,6 +66,7 @@ public class CompositeFormat extends Format {
      * @return <code>toAppendTo</code>
      * @see Format#format(Object, StringBuffer, FieldPosition)
      */
+    @Impure
     @Override
     public StringBuffer format(Object obj, StringBuffer toAppendTo,
             FieldPosition pos) {
@@ -79,6 +83,7 @@ public class CompositeFormat extends Format {
      * @return the parsed Object
      * @see Format#parseObject(String, ParsePosition)
      */
+    @Impure
     @Override
     public Object parseObject(String source, ParsePosition pos) {
         return parser.parseObject(source, pos);
@@ -89,6 +94,7 @@ public class CompositeFormat extends Format {
      * 
      * @return parser Format implementation
      */
+    @Pure
     public Format getParser() {
         return this.parser;
     }
@@ -98,6 +104,7 @@ public class CompositeFormat extends Format {
      * 
      * @return formatter Format implementation
      */
+    @Pure
     public Format getFormatter() {
         return this.formatter;
     }
@@ -109,6 +116,7 @@ public class CompositeFormat extends Format {
      * @return A reformatted String
      * @throws ParseException thrown by parseObject(String) call
      */
+    @Impure
     public String reformat(String input) throws ParseException {
         return format(parseObject(input));
     }

@@ -17,6 +17,7 @@
 
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.nio.charset.Charset;
 import java.nio.charset.IllegalCharsetNameException;
 
@@ -91,6 +92,7 @@ public class CharEncoding {
      * @param name  the name of the requested charset; may be either a canonical name or an alias, null returns false
      * @return {@code true} if the charset is available in the current Java virtual machine
      */
+    @Impure
     public static boolean isSupported(String name) {
         if (name == null) {
             return false;

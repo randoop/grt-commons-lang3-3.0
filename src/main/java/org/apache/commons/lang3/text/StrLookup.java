@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.Map;
 
 /**
@@ -64,6 +67,7 @@ public abstract class StrLookup<V> {
      *
      * @return a lookup that always returns null, not null
      */
+    @Pure
     public static StrLookup<?> noneLookup() {
         return NONE_LOOKUP;
     }
@@ -79,6 +83,7 @@ public abstract class StrLookup<V> {
      *
      * @return a lookup using system properties, not null
      */
+    @Pure
     public static StrLookup<String> systemPropertiesLookup() {
         return SYSTEM_PROPERTIES_LOOKUP;
     }
@@ -93,6 +98,8 @@ public abstract class StrLookup<V> {
      * @param map  the map of keys to values, may be null
      * @return a lookup using the map, not null
      */
+    @SideEffectFree
+    @Impure
     public static <V> StrLookup<V> mapLookup(Map<String, V> map) {
         return new MapStrLookup<V>(map);
     }
@@ -101,6 +108,7 @@ public abstract class StrLookup<V> {
     /**
      * Constructor.
      */
+    @SideEffectFree
     protected StrLookup() {
         super();
     }
@@ -128,6 +136,7 @@ public abstract class StrLookup<V> {
      * @param key  the key to be looked up, may be null
      * @return the matching value, null if no match
      */
+    @SideEffectFree
     public abstract String lookup(String key);
 
     //-----------------------------------------------------------------------
@@ -144,6 +153,8 @@ public abstract class StrLookup<V> {
          *
          * @param map  the map of keys to values, may be null
          */
+        @SideEffectFree
+        @Impure
         MapStrLookup(Map<String, V> map) {
             this.map = map;
         }
@@ -157,6 +168,7 @@ public abstract class StrLookup<V> {
          * @param key  the key to be looked up, may be null
          * @return the matching value, null if no match
          */
+        @SideEffectFree
         @Override
         public String lookup(String key) {
             if (map == null) {

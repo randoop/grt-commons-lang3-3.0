@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.time;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -113,6 +115,7 @@ public class DateFormatUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public DateFormatUtils() {
         super();
     }
@@ -124,6 +127,7 @@ public class DateFormatUtils {
      * @param pattern  the pattern to use to format the date, not null
      * @return the formatted date
      */
+    @Impure
     public static String formatUTC(long millis, String pattern) {
         return format(new Date(millis), pattern, UTC_TIME_ZONE, null);
     }
@@ -135,6 +139,7 @@ public class DateFormatUtils {
      * @param pattern  the pattern to use to format the date, not null
      * @return the formatted date
      */
+    @Impure
     public static String formatUTC(Date date, String pattern) {
         return format(date, pattern, UTC_TIME_ZONE, null);
     }
@@ -147,6 +152,7 @@ public class DateFormatUtils {
      * @param locale  the locale to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String formatUTC(long millis, String pattern, Locale locale) {
         return format(new Date(millis), pattern, UTC_TIME_ZONE, locale);
     }
@@ -159,6 +165,7 @@ public class DateFormatUtils {
      * @param locale  the locale to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String formatUTC(Date date, String pattern, Locale locale) {
         return format(date, pattern, UTC_TIME_ZONE, locale);
     }
@@ -170,6 +177,7 @@ public class DateFormatUtils {
      * @param pattern  the pattern to use to format the date, not null
      * @return the formatted date
      */
+    @Impure
     public static String format(long millis, String pattern) {
         return format(new Date(millis), pattern, null, null);
     }
@@ -181,6 +189,7 @@ public class DateFormatUtils {
      * @param pattern  the pattern to use to format the date, not null
      * @return the formatted date
      */
+    @Impure
     public static String format(Date date, String pattern) {
         return format(date, pattern, null, null);
     }
@@ -194,6 +203,7 @@ public class DateFormatUtils {
      * @see FastDateFormat#format(Calendar)
      * @since 2.4
      */
+    @Impure
     public static String format(Calendar calendar, String pattern) {
         return format(calendar, pattern, null, null);
     }
@@ -206,6 +216,7 @@ public class DateFormatUtils {
      * @param timeZone  the time zone  to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String format(long millis, String pattern, TimeZone timeZone) {
         return format(new Date(millis), pattern, timeZone, null);
     }
@@ -218,6 +229,7 @@ public class DateFormatUtils {
      * @param timeZone  the time zone  to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String format(Date date, String pattern, TimeZone timeZone) {
         return format(date, pattern, timeZone, null);
     }
@@ -232,6 +244,7 @@ public class DateFormatUtils {
      * @see FastDateFormat#format(Calendar)
      * @since 2.4
      */
+    @Impure
     public static String format(Calendar calendar, String pattern, TimeZone timeZone) {
         return format(calendar, pattern, timeZone, null);
     }
@@ -244,6 +257,7 @@ public class DateFormatUtils {
      * @param locale  the locale to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String format(long millis, String pattern, Locale locale) {
         return format(new Date(millis), pattern, null, locale);
     }
@@ -256,6 +270,7 @@ public class DateFormatUtils {
      * @param locale  the locale to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String format(Date date, String pattern, Locale locale) {
         return format(date, pattern, null, locale);
     }
@@ -270,6 +285,7 @@ public class DateFormatUtils {
      * @see FastDateFormat#format(Calendar)
      * @since 2.4
      */
+    @Impure
     public static String format(Calendar calendar, String pattern, Locale locale) {
         return format(calendar, pattern, null, locale);
     }
@@ -283,6 +299,7 @@ public class DateFormatUtils {
      * @param locale  the locale to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String format(long millis, String pattern, TimeZone timeZone, Locale locale) {
         return format(new Date(millis), pattern, timeZone, locale);
     }
@@ -296,6 +313,7 @@ public class DateFormatUtils {
      * @param locale  the locale to use, may be <code>null</code>
      * @return the formatted date
      */
+    @Impure
     public static String format(Date date, String pattern, TimeZone timeZone, Locale locale) {
         FastDateFormat df = FastDateFormat.getInstance(pattern, timeZone, locale);
         return df.format(date);
@@ -312,6 +330,7 @@ public class DateFormatUtils {
      * @see FastDateFormat#format(Calendar)
      * @since 2.4
      */
+    @Impure
     public static String format(Calendar calendar, String pattern, TimeZone timeZone, Locale locale) {
         FastDateFormat df = FastDateFormat.getInstance(pattern, timeZone, locale);
         return df.format(calendar);

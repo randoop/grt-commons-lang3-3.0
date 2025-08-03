@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
@@ -76,6 +78,7 @@ public class Validate {
     /**
      * Constructor. This class should not normally be instantiated.
      */
+    @SideEffectFree
     public Validate() {
       super();
     }
@@ -102,6 +105,7 @@ public class Validate {
      * @see #isTrue(boolean, String, double)
      * @see #isTrue(boolean, String, Object...)
      */
+    @SideEffectFree
     public static void isTrue(boolean expression, String message, long value) {
         if (expression == false) {
             throw new IllegalArgumentException(String.format(message, Long.valueOf(value)));
@@ -127,6 +131,7 @@ public class Validate {
      * @see #isTrue(boolean, String, long)
      * @see #isTrue(boolean, String, Object...)
      */
+    @Impure
     public static void isTrue(boolean expression, String message, double value) {
         if (expression == false) {
             throw new IllegalArgumentException(String.format(message, new Double(value)));
@@ -151,6 +156,7 @@ public class Validate {
      * @see #isTrue(boolean, String, long)
      * @see #isTrue(boolean, String, double)
      */
+    @SideEffectFree
     public static void isTrue(boolean expression, String message, Object... values) {
         if (expression == false) {
             throw new IllegalArgumentException(String.format(message, values));
@@ -176,6 +182,7 @@ public class Validate {
      * @see #isTrue(boolean, String, double)
      * @see #isTrue(boolean, String, Object...)
      */
+    @SideEffectFree
     public static void isTrue(boolean expression) {
         if (expression == false) {
             throw new IllegalArgumentException(DEFAULT_IS_TRUE_EX_MESSAGE);
@@ -200,6 +207,8 @@ public class Validate {
      * @throws NullPointerException if the object is {@code null}
      * @see #notNull(Object, String, Object...)
      */
+    @SideEffectFree
+    @Impure
     public static <T> T notNull(T object) {
         return notNull(object, DEFAULT_IS_NULL_EX_MESSAGE);
     }
@@ -218,6 +227,7 @@ public class Validate {
      * @throws NullPointerException if the object is {@code null}
      * @see #notNull(Object)
      */
+    @SideEffectFree
     public static <T> T notNull(T object, String message, Object... values) {
         if (object == null) {
             throw new NullPointerException(String.format(message, values));
@@ -244,6 +254,7 @@ public class Validate {
      * @throws IllegalArgumentException if the array is empty
      * @see #notEmpty(Object[])
      */
+    @SideEffectFree
     public static <T> T[] notEmpty(T[] array, String message, Object... values) {
         if (array == null) {
             throw new NullPointerException(String.format(message, values));
@@ -270,6 +281,8 @@ public class Validate {
      * @throws IllegalArgumentException if the array is empty
      * @see #notEmpty(Object[], String, Object...)
      */
+    @SideEffectFree
+    @Impure
     public static <T> T[] notEmpty(T[] array) {
         return notEmpty(array, DEFAULT_NOT_EMPTY_ARRAY_EX_MESSAGE);
     }
@@ -293,6 +306,7 @@ public class Validate {
      * @throws IllegalArgumentException if the collection is empty
      * @see #notEmpty(Object[])
      */
+    @SideEffectFree
     public static <T extends Collection<?>> T notEmpty(T collection, String message, Object... values) {
         if (collection == null) {
             throw new NullPointerException(String.format(message, values));
@@ -319,6 +333,8 @@ public class Validate {
      * @throws IllegalArgumentException if the collection is empty
      * @see #notEmpty(Collection, String, Object...)
      */
+    @SideEffectFree
+    @Impure
     public static <T extends Collection<?>> T notEmpty(T collection) {
         return notEmpty(collection, DEFAULT_NOT_EMPTY_COLLECTION_EX_MESSAGE);
     }
@@ -342,6 +358,7 @@ public class Validate {
      * @throws IllegalArgumentException if the map is empty
      * @see #notEmpty(Object[])
      */
+    @SideEffectFree
     public static <T extends Map<?, ?>> T notEmpty(T map, String message, Object... values) {
         if (map == null) {
             throw new NullPointerException(String.format(message, values));
@@ -368,6 +385,8 @@ public class Validate {
      * @throws IllegalArgumentException if the map is empty
      * @see #notEmpty(Map, String, Object...)
      */
+    @SideEffectFree
+    @Impure
     public static <T extends Map<?, ?>> T notEmpty(T map) {
         return notEmpty(map, DEFAULT_NOT_EMPTY_MAP_EX_MESSAGE);
     }
@@ -391,6 +410,7 @@ public class Validate {
      * @throws IllegalArgumentException if the character sequence is empty
      * @see #notEmpty(CharSequence)
      */
+    @SideEffectFree
     public static <T extends CharSequence> T notEmpty(T chars, String message, Object... values) {
         if (chars == null) {
             throw new NullPointerException(String.format(message, values));
@@ -418,6 +438,8 @@ public class Validate {
      * @throws IllegalArgumentException if the character sequence is empty
      * @see #notEmpty(CharSequence, String, Object...)
      */
+    @SideEffectFree
+    @Impure
     public static <T extends CharSequence> T notEmpty(T chars) {
         return notEmpty(chars, DEFAULT_NOT_EMPTY_CHAR_SEQUENCE_EX_MESSAGE);
     }
@@ -444,6 +466,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T extends CharSequence> T notBlank(T chars, String message, Object... values) {
         if (chars == null) {
             throw new NullPointerException(String.format(message, values));
@@ -473,6 +497,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T extends CharSequence> T notBlank(T chars) {
         return notBlank(chars, DEFAULT_NOT_BLANK_EX_MESSAGE);
     }
@@ -503,6 +529,7 @@ public class Validate {
      * @throws IllegalArgumentException if an element is {@code null}
      * @see #noNullElements(Object[])
      */
+    @Impure
     public static <T> T[] noNullElements(T[] array, String message, Object... values) {
         Validate.notNull(array);
         for (int i = 0; i < array.length; i++) {
@@ -535,6 +562,7 @@ public class Validate {
      * @throws IllegalArgumentException if an element is {@code null}
      * @see #noNullElements(Object[], String, Object...)
      */
+    @Impure
     public static <T> T[] noNullElements(T[] array) {
         return noNullElements(array, DEFAULT_NO_NULL_ELEMENTS_ARRAY_EX_MESSAGE);
     }
@@ -565,6 +593,7 @@ public class Validate {
      * @throws IllegalArgumentException if an element is {@code null}
      * @see #noNullElements(Iterable)
      */
+    @Impure
     public static <T extends Iterable<?>> T noNullElements(T iterable, String message, Object... values) {
         Validate.notNull(iterable);
         int i = 0;
@@ -598,6 +627,7 @@ public class Validate {
      * @throws IllegalArgumentException if an element is {@code null}
      * @see #noNullElements(Iterable, String, Object...)
      */
+    @Impure
     public static <T extends Iterable<?>> T noNullElements(T iterable) {
         return noNullElements(iterable, DEFAULT_NO_NULL_ELEMENTS_COLLECTION_EX_MESSAGE);
     }
@@ -626,6 +656,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T> T[] validIndex(T[] array, int index, String message, Object... values) {
         Validate.notNull(array);
         if (index < 0 || index >= array.length) {
@@ -657,6 +689,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T> T[] validIndex(T[] array, int index) {
         return validIndex(array, index, DEFAULT_VALID_INDEX_ARRAY_EX_MESSAGE, Integer.valueOf(index));
     }
@@ -685,6 +719,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T extends Collection<?>> T validIndex(T collection, int index, String message, Object... values) {
         Validate.notNull(collection);
         if (index < 0 || index >= collection.size()) {
@@ -713,6 +749,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T extends Collection<?>> T validIndex(T collection, int index) {
         return validIndex(collection, index, DEFAULT_VALID_INDEX_COLLECTION_EX_MESSAGE, Integer.valueOf(index));
     }
@@ -742,6 +780,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T extends CharSequence> T validIndex(T chars, int index, String message, Object... values) {
         Validate.notNull(chars);
         if (index < 0 || index >= chars.length()) {
@@ -774,6 +814,8 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public static <T extends CharSequence> T validIndex(T chars, int index) {
         return validIndex(chars, index, DEFAULT_VALID_INDEX_CHAR_SEQUENCE_EX_MESSAGE, Integer.valueOf(index));
     }
@@ -800,6 +842,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static void validState(boolean expression) {
         if (expression == false) {
             throw new IllegalStateException(DEFAULT_VALID_STATE_EX_MESSAGE);
@@ -822,6 +865,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static void validState(boolean expression, String message, Object... values) {
         if (expression == false) {
             throw new IllegalStateException(String.format(message, values));
@@ -846,6 +890,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static void matchesPattern(CharSequence input, String pattern) {
         if (Pattern.matches(pattern, input) == false) {
             throw new IllegalArgumentException(String.format(DEFAULT_MATCHES_PATTERN_EX, input, pattern));
@@ -869,6 +914,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static void matchesPattern(CharSequence input, String pattern, String message, Object... values) {
         if (Pattern.matches(pattern, input) == false) {
             throw new IllegalArgumentException(String.format(message, values));
@@ -893,6 +939,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static <T> void inclusiveBetween(T start, T end, Comparable<T> value) {
         if (value.compareTo(start) < 0 || value.compareTo(end) > 0) {
             throw new IllegalArgumentException(String.format(DEFAULT_INCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end));
@@ -917,6 +964,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static <T> void inclusiveBetween(T start, T end, Comparable<T> value, String message, Object... values) {
         if (value.compareTo(start) < 0 || value.compareTo(end) > 0) {
             throw new IllegalArgumentException(String.format(message, values));
@@ -941,6 +989,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static <T> void exclusiveBetween(T start, T end, Comparable<T> value) {
         if (value.compareTo(start) <= 0 || value.compareTo(end) >= 0) {
             throw new IllegalArgumentException(String.format(DEFAULT_EXCLUSIVE_BETWEEN_EX_MESSAGE, value, start, end));
@@ -965,6 +1014,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static <T> void exclusiveBetween(T start, T end, Comparable<T> value, String message, Object... values) {
         if (value.compareTo(start) <= 0 || value.compareTo(end) >= 0) {
             throw new IllegalArgumentException(String.format(message, values));
@@ -991,6 +1041,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static void isInstanceOf(Class<?> type, Object obj) {
         if (type.isInstance(obj) == false) {
             throw new IllegalArgumentException(String.format(DEFAULT_IS_INSTANCE_OF_EX_MESSAGE, type.getName()));
@@ -1014,6 +1065,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static void isInstanceOf(Class<?> type, Object obj, String message, Object... values) {
         if (type.isInstance(obj) == false) {
             throw new IllegalArgumentException(String.format(message, values));
@@ -1040,6 +1092,7 @@ public class Validate {
      *
      * @since 3.0
      */
+    @SideEffectFree
     public static void isAssignableFrom(Class<?> superType, Class<?> type) {
         if (superType.isAssignableFrom(type) == false) {
             throw new IllegalArgumentException(String.format(DEFAULT_IS_ASSIGNABLE_EX_MESSAGE, superType.getName()));
@@ -1063,6 +1116,7 @@ public class Validate {
      * @throws IllegalArgumentException if argument can not be converted to the specified class
      * @see #isAssignableFrom(Class, Class)
      */
+    @SideEffectFree
     public static void isAssignableFrom(Class<?> superType, Class<?> type, String message, Object... values) {
         if (superType.isAssignableFrom(type) == false) {
             throw new IllegalArgumentException(String.format(message, values));

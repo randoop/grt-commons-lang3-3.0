@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.tuple;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * <p>An immutable pair consisting of two {@code Object} elements.</p>
@@ -54,6 +56,7 @@ public final class ImmutablePair<L, R> extends Pair<L, R> {
      * @param right  the right element, may be null
      * @return a pair formed from the two parameters, not null
      */
+    @Impure
     public static <L, R> ImmutablePair<L, R> of(L left, R right) {
         return new ImmutablePair<L, R>(left, right);
     }
@@ -64,6 +67,7 @@ public final class ImmutablePair<L, R> extends Pair<L, R> {
      * @param left  the left value, may be null
      * @param right  the right value, may be null
      */
+    @Impure
     public ImmutablePair(L left, R right) {
         super();
         this.left = left;
@@ -74,6 +78,7 @@ public final class ImmutablePair<L, R> extends Pair<L, R> {
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public L getLeft() {
         return left;
@@ -82,6 +87,7 @@ public final class ImmutablePair<L, R> extends Pair<L, R> {
     /**
      * {@inheritDoc}
      */
+    @Pure
     @Override
     public R getRight() {
         return right;
@@ -96,6 +102,7 @@ public final class ImmutablePair<L, R> extends Pair<L, R> {
      * @return never
      * @throws UnsupportedOperationException as this operation is not supported
      */
+    @Pure
     public R setValue(R value) {
         throw new UnsupportedOperationException();
     }

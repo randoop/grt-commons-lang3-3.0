@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.text.translate;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -32,6 +33,7 @@ public abstract class CodePointTranslator extends CharSequenceTranslator {
      * Implementation of translate that maps onto the abstract translate(int, Writer) method. 
      * {@inheritDoc}
      */
+    @Impure
     @Override
     public final int translate(CharSequence input, int index, Writer out) throws IOException {
         int codepoint = Character.codePointAt(input, index);
@@ -51,6 +53,7 @@ public abstract class CodePointTranslator extends CharSequenceTranslator {
      * @return boolean as to whether translation occurred or not
      * @throws IOException if and only if the Writer produces an IOException
      */
+    @Impure
     public abstract boolean translate(int codepoint, Writer out) throws IOException;
 
 }

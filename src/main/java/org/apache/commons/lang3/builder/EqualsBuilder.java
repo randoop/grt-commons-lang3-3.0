@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.builder;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -117,6 +120,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @return Set the registry of objects being traversed
      * @since 3.0
      */
+    @Impure
     static Set<Pair<IDKey, IDKey>> getRegistry() {
         return REGISTRY.get();
     }
@@ -131,6 +135,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      *
      * @return the pair
      */
+    @Impure
     static Pair<IDKey, IDKey> getRegisterPair(Object lhs, Object rhs) {
         IDKey left = new IDKey(lhs);
         IDKey right = new IDKey(rhs);
@@ -150,6 +155,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @return boolean <code>true</code> if the registry contains the given object.
      * @since 3.0
      */
+    @Impure
     static boolean isRegistered(Object lhs, Object rhs) {
         Set<Pair<IDKey, IDKey>> registry = getRegistry();
         Pair<IDKey, IDKey> pair = getRegisterPair(lhs, rhs);
@@ -168,6 +174,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param lhs <code>this</code> object to register
      * @param rhs the other object to register
      */
+    @Impure
     static void register(Object lhs, Object rhs) {
         synchronized (EqualsBuilder.class) {
             if (getRegistry() == null) {
@@ -192,6 +199,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs the other object to unregister
      * @since 3.0
      */
+    @Impure
     static void unregister(Object lhs, Object rhs) {
         Set<Pair<IDKey, IDKey>> registry = getRegistry();
         if (registry != null) {
@@ -219,6 +227,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * <p>Starts off assuming that equals is <code>true</code>.</p>
      * @see Object#equals(Object)
      */
+    @SideEffectFree
     public EqualsBuilder() {
         // do nothing for now.
     }
@@ -244,6 +253,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param excludeFields  Collection of String field names to exclude from testing
      * @return <code>true</code> if the two Objects have tested equals.
      */
+    @Impure
     public static boolean reflectionEquals(Object lhs, Object rhs, Collection<String> excludeFields) {
         return reflectionEquals(lhs, rhs, ReflectionToStringBuilder.toNoNullStringArray(excludeFields));
     }
@@ -267,6 +277,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param excludeFields  array of field names to exclude from testing
      * @return <code>true</code> if the two Objects have tested equals.
      */
+    @Impure
     public static boolean reflectionEquals(Object lhs, Object rhs, String... excludeFields) {
         return reflectionEquals(lhs, rhs, false, null, excludeFields);
     }
@@ -291,6 +302,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param testTransients  whether to include transient fields
      * @return <code>true</code> if the two Objects have tested equals.
      */
+    @Impure
     public static boolean reflectionEquals(Object lhs, Object rhs, boolean testTransients) {
         return reflectionEquals(lhs, rhs, testTransients, null);
     }
@@ -321,6 +333,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @return <code>true</code> if the two Objects have tested equals.
      * @since 2.0
      */
+    @Impure
     public static boolean reflectionEquals(Object lhs, Object rhs, boolean testTransients, Class<?> reflectUpToClass,
             String... excludeFields) {
         if (lhs == rhs) {
@@ -381,6 +394,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param useTransients  whether to test transient fields
      * @param excludeFields  array of field names to exclude from testing
      */
+    @Impure
     private static void reflectionAppend(
         Object lhs,
         Object rhs,
@@ -426,6 +440,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @return EqualsBuilder - used to chain calls.
      * @since 2.0
      */
+    @Impure
     public EqualsBuilder appendSuper(boolean superEquals) {
         if (isEquals == false) {
             return this;
@@ -444,6 +459,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand object
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(Object lhs, Object rhs) {
         if (isEquals == false) {
             return this;
@@ -499,6 +515,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      *                  the right hand <code>long</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(long lhs, long rhs) {
         if (isEquals == false) {
             return this;
@@ -514,6 +531,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>int</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(int lhs, int rhs) {
         if (isEquals == false) {
             return this;
@@ -529,6 +547,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>short</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(short lhs, short rhs) {
         if (isEquals == false) {
             return this;
@@ -544,6 +563,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>char</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(char lhs, char rhs) {
         if (isEquals == false) {
             return this;
@@ -559,6 +579,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>byte</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(byte lhs, byte rhs) {
         if (isEquals == false) {
             return this;
@@ -580,6 +601,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>double</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(double lhs, double rhs) {
         if (isEquals == false) {
             return this;
@@ -600,6 +622,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>float</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(float lhs, float rhs) {
         if (isEquals == false) {
             return this;
@@ -614,6 +637,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>boolean</code>
      * @return EqualsBuilder - used to chain calls.
       */
+    @Impure
     public EqualsBuilder append(boolean lhs, boolean rhs) {
         if (isEquals == false) {
             return this;
@@ -632,6 +656,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>Object[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(Object[] lhs, Object[] rhs) {
         if (isEquals == false) {
             return this;
@@ -663,6 +688,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>long[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(long[] lhs, long[] rhs) {
         if (isEquals == false) {
             return this;
@@ -694,6 +720,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>int[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(int[] lhs, int[] rhs) {
         if (isEquals == false) {
             return this;
@@ -725,6 +752,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>short[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(short[] lhs, short[] rhs) {
         if (isEquals == false) {
             return this;
@@ -756,6 +784,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>char[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(char[] lhs, char[] rhs) {
         if (isEquals == false) {
             return this;
@@ -787,6 +816,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>byte[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(byte[] lhs, byte[] rhs) {
         if (isEquals == false) {
             return this;
@@ -818,6 +848,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>double[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(double[] lhs, double[] rhs) {
         if (isEquals == false) {
             return this;
@@ -849,6 +880,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>float[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(float[] lhs, float[] rhs) {
         if (isEquals == false) {
             return this;
@@ -880,6 +912,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param rhs  the right hand <code>boolean[]</code>
      * @return EqualsBuilder - used to chain calls.
      */
+    @Impure
     public EqualsBuilder append(boolean[] lhs, boolean[] rhs) {
         if (isEquals == false) {
             return this;
@@ -907,6 +940,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      *
      * @return boolean
      */
+    @Pure
     public boolean isEquals() {
         return this.isEquals;
     }
@@ -920,6 +954,8 @@ public class EqualsBuilder implements Builder<Boolean> {
      *
      * @since 3.0
      */
+    @Pure
+    @Impure
     public Boolean build() {
         return Boolean.valueOf(isEquals());
     }
@@ -930,6 +966,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * @param isEquals The value to set.
      * @since 2.1
      */
+    @Impure
     protected void setEquals(boolean isEquals) {
         this.isEquals = isEquals;
     }
@@ -938,6 +975,7 @@ public class EqualsBuilder implements Builder<Boolean> {
      * Reset the EqualsBuilder so you can use the same object again
      * @since 2.5
      */
+    @Impure
     public void reset() {
         this.isEquals = true;
     }

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -107,6 +110,7 @@ public class ClassUtils {
      * @param primitive Canonical name of primitive type
      * @param abbreviation Corresponding abbreviation of primitive type
      */
+    @Impure
     private static void addAbbreviation(String primitive, String abbreviation) {
         abbreviationMap.put(primitive, abbreviation);
         reverseAbbreviationMap.put(abbreviation, primitive);
@@ -134,6 +138,7 @@ public class ClassUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public ClassUtils() {
       super();
     }
@@ -147,6 +152,7 @@ public class ClassUtils {
      * @param valueIfNull  the value to return if null
      * @return the class name of the object without the package name, or the null value
      */
+    @Impure
     public static String getShortClassName(Object object, String valueIfNull) {
         if (object == null) {
             return valueIfNull;
@@ -164,6 +170,7 @@ public class ClassUtils {
      * @param cls  the class to get the short name for.
      * @return the class name without the package name or an empty string
      */
+    @Impure
     public static String getShortClassName(Class<?> cls) {
         if (cls == null) {
             return StringUtils.EMPTY;
@@ -183,6 +190,7 @@ public class ClassUtils {
      * @param className  the className to get the short name for
      * @return the class name of the class without the package name or an empty string
      */
+    @Impure
     public static String getShortClassName(String className) {
         if (className == null) {
             return StringUtils.EMPTY;
@@ -227,6 +235,7 @@ public class ClassUtils {
      * @since 3.0
      * @see Class#getSimpleName()
      */
+    @Impure
     public static String getSimpleName(Class<?> cls) {
         if (cls == null) {
             return StringUtils.EMPTY;
@@ -243,6 +252,7 @@ public class ClassUtils {
      * @since 3.0
      * @see Class#getSimpleName()
      */
+    @Impure
     public static String getSimpleName(Object object, String valueIfNull) {
         if (object == null) {
             return valueIfNull;
@@ -259,6 +269,8 @@ public class ClassUtils {
      * @param valueIfNull  the value to return if null
      * @return the package name of the object, or the null value
      */
+    @SideEffectFree
+    @Impure
     public static String getPackageName(Object object, String valueIfNull) {
         if (object == null) {
             return valueIfNull;
@@ -272,6 +284,8 @@ public class ClassUtils {
      * @param cls  the class to get the package name for, may be {@code null}.
      * @return the package name or an empty string
      */
+    @SideEffectFree
+    @Impure
     public static String getPackageName(Class<?> cls) {
         if (cls == null) {
             return StringUtils.EMPTY;
@@ -288,6 +302,7 @@ public class ClassUtils {
      * @param className  the className to get the package name for, may be {@code null}
      * @return the package name or an empty string
      */
+    @SideEffectFree
     public static String getPackageName(String className) {
         if (className == null || className.length() == 0) {
             return StringUtils.EMPTY;
@@ -318,6 +333,7 @@ public class ClassUtils {
      * @return the {@code List} of superclasses in order going up from this one
      *  {@code null} if null input
      */
+    @Impure
     public static List<Class<?>> getAllSuperclasses(Class<?> cls) {
         if (cls == null) {
             return null;
@@ -344,6 +360,7 @@ public class ClassUtils {
      * @return the {@code List} of interfaces in order,
      *  {@code null} if null input
      */
+    @Impure
     public static List<Class<?>> getAllInterfaces(Class<?> cls) {
         if (cls == null) {
             return null;
@@ -361,6 +378,7 @@ public class ClassUtils {
      * @param cls  the class to look up, may be {@code null}
      * @param interfacesFound the {@code Set} of interfaces for the class
      */
+    @Impure
     private static void getAllInterfaces(Class<?> cls, HashSet<Class<?>> interfacesFound) {
         while (cls != null) {
             Class<?>[] interfaces = cls.getInterfaces();
@@ -389,6 +407,7 @@ public class ClassUtils {
      *  {@code null} if null input
      * @throws ClassCastException if classNames contains a non String entry
      */
+    @Impure
     public static List<Class<?>> convertClassNamesToClasses(List<String> classNames) {
         if (classNames == null) {
             return null;
@@ -416,6 +435,7 @@ public class ClassUtils {
      *  {@code null} if null input
      * @throws ClassCastException if {@code classes} contains a non-{@code Class} entry
      */
+    @Impure
     public static List<String> convertClassesToClassNames(List<Class<?>> classes) {
         if (classes == null) {
             return null;
@@ -469,6 +489,8 @@ public class ClassUtils {
      * @param toClassArray  the array of Classes to try to assign into, may be {@code null}
      * @return {@code true} if assignment possible
      */
+    @Pure
+    @Impure
     public static boolean isAssignable(Class<?>[] classArray, Class<?>... toClassArray) {
         return isAssignable(classArray, toClassArray, SystemUtils.isJavaVersionAtLeast(JavaVersion.JAVA_1_5));
     }
@@ -505,6 +527,8 @@ public class ClassUtils {
      * @param autoboxing  whether to use implicit autoboxing/unboxing between primitives and wrappers
      * @return {@code true} if assignment possible
      */
+    @Pure
+    @Impure
     public static boolean isAssignable(Class<?>[] classArray, Class<?>[] toClassArray, boolean autoboxing) {
         if (ArrayUtils.isSameLength(classArray, toClassArray) == false) {
             return false;
@@ -554,6 +578,8 @@ public class ClassUtils {
      * @param toClass  the Class to try to assign into, returns false if null
      * @return {@code true} if assignment possible
      */
+    @Pure
+    @Impure
     public static boolean isAssignable(Class<?> cls, Class<?> toClass) {
         return isAssignable(cls, toClass, SystemUtils.isJavaVersionAtLeast(JavaVersion.JAVA_1_5));
     }
@@ -585,6 +611,8 @@ public class ClassUtils {
      * @param autoboxing  whether to use implicit autoboxing/unboxing between primitives and wrappers
      * @return {@code true} if assignment possible
      */
+    @Pure
+    @Impure
     public static boolean isAssignable(Class<?> cls, Class<?> toClass, boolean autoboxing) {
         if (toClass == null) {
             return false;
@@ -670,6 +698,7 @@ public class ClassUtils {
      * {@code cls} is not a primitive. {@code null} if null input.
      * @since 2.1
      */
+    @Pure
     public static Class<?> primitiveToWrapper(Class<?> cls) {
         Class<?> convertedClass = cls;
         if (cls != null && cls.isPrimitive()) {
@@ -688,6 +717,7 @@ public class ClassUtils {
      * Empty array if an empty array passed in.
      * @since 2.1
      */
+    @Impure
     public static Class<?>[] primitivesToWrappers(Class<?>... classes) {
         if (classes == null) {
             return null;
@@ -720,6 +750,7 @@ public class ClassUtils {
      * @see #primitiveToWrapper(Class)
      * @since 2.4
      */
+    @Pure
     public static Class<?> wrapperToPrimitive(Class<?> cls) {
         return wrapperPrimitiveMap.get(cls);
     }
@@ -738,6 +769,7 @@ public class ClassUtils {
      * @see #wrapperToPrimitive(Class)
      * @since 2.4
      */
+    @Impure
     public static Class<?>[] wrappersToPrimitives(Class<?>... classes) {
         if (classes == null) {
             return null;
@@ -763,6 +795,7 @@ public class ClassUtils {
      * @return {@code true} if the class is an inner or static nested class,
      *  false if not or {@code null}
      */
+    @Pure
     public static boolean isInnerClass(Class<?> cls) {
         return cls != null && cls.getEnclosingClass() != null;
     }
@@ -781,6 +814,7 @@ public class ClassUtils {
      * @return the class represented by {@code className} using the {@code classLoader}
      * @throws ClassNotFoundException if the class is not found
      */
+    @Impure
     public static Class<?> getClass(
             ClassLoader classLoader, String className, boolean initialize) throws ClassNotFoundException {
         try {
@@ -822,6 +856,7 @@ public class ClassUtils {
      * @return the class represented by {@code className} using the {@code classLoader}
      * @throws ClassNotFoundException if the class is not found
      */
+    @Impure
     public static Class<?> getClass(ClassLoader classLoader, String className) throws ClassNotFoundException {
         return getClass(classLoader, className, true);
     }
@@ -837,6 +872,7 @@ public class ClassUtils {
      * @return the class represented by {@code className} using the current thread's context class loader
      * @throws ClassNotFoundException if the class is not found
      */
+    @Impure
     public static Class<?> getClass(String className) throws ClassNotFoundException {
         return getClass(className, true);
     }
@@ -852,6 +888,7 @@ public class ClassUtils {
      * @return the class represented by {@code className} using the current thread's context class loader
      * @throws ClassNotFoundException if the class is not found
      */
+    @Impure
     public static Class<?> getClass(String className, boolean initialize) throws ClassNotFoundException {
         ClassLoader contextCL = Thread.currentThread().getContextClassLoader();
         ClassLoader loader = contextCL == null ? ClassUtils.class.getClassLoader() : contextCL;
@@ -881,6 +918,7 @@ public class ClassUtils {
      * @throws NoSuchMethodException if the method is not found in the given class
      *  or if the metothod doen't conform with the requirements
      */
+    @Impure
     public static Method getPublicMethod(Class<?> cls, String methodName, Class<?>... parameterTypes)
             throws SecurityException, NoSuchMethodException {
 
@@ -919,6 +957,7 @@ public class ClassUtils {
      * @param className  the class name
      * @return the converted name
      */
+    @Impure
     private static String toCanonicalName(String className) {
         className = StringUtils.deleteWhitespace(className);
         if (className == null) {
@@ -950,6 +989,7 @@ public class ClassUtils {
      * @return a {@code Class} array, {@code null} if null array input
      * @since 2.4
      */
+    @Impure
     public static Class<?>[] toClass(Object... array) {
         if (array == null) {
             return null;
@@ -973,6 +1013,7 @@ public class ClassUtils {
      * @return the canonical name of the object without the package name, or the null value
      * @since 2.4
      */
+    @Impure
     public static String getShortCanonicalName(Object object, String valueIfNull) {
         if (object == null) {
             return valueIfNull;
@@ -987,6 +1028,7 @@ public class ClassUtils {
      * @return the canonical name without the package name or an empty string
      * @since 2.4
      */
+    @Impure
     public static String getShortCanonicalName(Class<?> cls) {
         if (cls == null) {
             return StringUtils.EMPTY;
@@ -1003,6 +1045,7 @@ public class ClassUtils {
      * @return the canonical name of the class without the package name or an empty string
      * @since 2.4
      */
+    @Impure
     public static String getShortCanonicalName(String canonicalName) {
         return ClassUtils.getShortClassName(getCanonicalName(canonicalName));
     }
@@ -1017,6 +1060,7 @@ public class ClassUtils {
      * @return the package name of the object, or the null value
      * @since 2.4
      */
+    @Impure
     public static String getPackageCanonicalName(Object object, String valueIfNull) {
         if (object == null) {
             return valueIfNull;
@@ -1031,6 +1075,7 @@ public class ClassUtils {
      * @return the package name or an empty string
      * @since 2.4
      */
+    @Impure
     public static String getPackageCanonicalName(Class<?> cls) {
         if (cls == null) {
             return StringUtils.EMPTY;
@@ -1048,6 +1093,7 @@ public class ClassUtils {
      * @return the package name or an empty string
      * @since 2.4
      */
+    @Impure
     public static String getPackageCanonicalName(String canonicalName) {
         return ClassUtils.getPackageName(getCanonicalName(canonicalName));
     }
@@ -1068,6 +1114,7 @@ public class ClassUtils {
      * @return canonical form of class name
      * @since 2.4
      */
+    @Impure
     private static String getCanonicalName(String className) {
         className = StringUtils.deleteWhitespace(className);
         if (className == null) {

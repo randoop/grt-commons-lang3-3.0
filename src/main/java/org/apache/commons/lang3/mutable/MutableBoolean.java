@@ -17,6 +17,9 @@
 
 package org.apache.commons.lang3.mutable;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 
 /**
@@ -41,6 +44,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
     /**
      * Constructs a new MutableBoolean with the default value of false.
      */
+    @SideEffectFree
     public MutableBoolean() {
         super();
     }
@@ -50,6 +54,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * 
      * @param value  the initial value to store
      */
+    @SideEffectFree
     public MutableBoolean(boolean value) {
         super();
         this.value = value;
@@ -61,6 +66,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * @param value  the initial value to store, not null
      * @throws NullPointerException if the object is null
      */
+    @SideEffectFree
     public MutableBoolean(Boolean value) {
         super();
         this.value = value.booleanValue();
@@ -72,6 +78,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * 
      * @return the value as a Boolean, never null
      */
+    @Pure
     public Boolean getValue() {
         return Boolean.valueOf(this.value);
     }
@@ -81,6 +88,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * 
      * @param value  the value to set
      */
+    @Impure
     public void setValue(boolean value) {
         this.value = value;
     }
@@ -91,6 +99,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * @param value  the value to set, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public void setValue(Boolean value) {
         this.value = value.booleanValue();
     }
@@ -102,6 +111,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * @return <code>true</code> if the current value is <code>true</code>
      * @since 2.5
      */
+    @Pure
     public boolean isTrue() {
         return value == true;
     }
@@ -112,6 +122,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * @return <code>true</code> if the current value is <code>false</code>
      * @since 2.5
      */
+    @Pure
     public boolean isFalse() {
         return value == false;
     }
@@ -122,6 +133,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * 
      * @return the boolean value represented by this object.
      */
+    @Pure
     public boolean booleanValue() {
         return value;
     }
@@ -133,6 +145,8 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * @return a Boolean instance containing the value from this mutable, never null
      * @since 2.5
      */
+    @Pure
+    @Impure
     public Boolean toBoolean() {
         return Boolean.valueOf(booleanValue());
     }
@@ -146,6 +160,8 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * @param obj  the object to compare with, null returns false
      * @return <code>true</code> if the objects are the same; <code>false</code> otherwise.
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof MutableBoolean) {
@@ -159,6 +175,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * 
      * @return the hash code returned by <code>Boolean.TRUE</code> or <code>Boolean.FALSE</code>
      */
+    @Pure
     @Override
     public int hashCode() {
         return value ? Boolean.TRUE.hashCode() : Boolean.FALSE.hashCode();
@@ -172,6 +189,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * @return negative if this is less, zero if equal, positive if greater
      *  where false is less than true
      */
+    @Pure
     public int compareTo(MutableBoolean other) {
         boolean anotherVal = other.value;
         return value == anotherVal ? 0 : (value ? 1 : -1);
@@ -183,6 +201,7 @@ public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparabl
      * 
      * @return the mutable value as a string
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return String.valueOf(value);

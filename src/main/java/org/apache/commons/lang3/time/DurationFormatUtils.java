@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.time;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -49,6 +52,7 @@ public class DurationFormatUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public DurationFormatUtils() {
         super();
     }
@@ -72,6 +76,7 @@ public class DurationFormatUtils {
      * @param durationMillis  the duration to format
      * @return the formatted duration, not null
      */
+    @Impure
     public static String formatDurationHMS(long durationMillis) {
         return formatDuration(durationMillis, "H:mm:ss.SSS");
     }
@@ -87,6 +92,7 @@ public class DurationFormatUtils {
      * @param durationMillis  the duration to format
      * @return the formatted duration, not null
      */
+    @Impure
     public static String formatDurationISO(long durationMillis) {
         return formatDuration(durationMillis, ISO_EXTENDED_FORMAT_PATTERN, false);
     }
@@ -102,6 +108,7 @@ public class DurationFormatUtils {
      * @param format  the way in which to format the duration, not null
      * @return the formatted duration, not null
      */
+    @Impure
     public static String formatDuration(long durationMillis, String format) {
         return formatDuration(durationMillis, format, true);
     }
@@ -119,6 +126,7 @@ public class DurationFormatUtils {
      * @param padWithZeros  whether to pad the left hand side of numbers with 0's
      * @return the formatted duration, not null
      */
+    @Impure
     public static String formatDuration(long durationMillis, String format, boolean padWithZeros) {
 
         Token[] tokens = lexx(format);
@@ -163,6 +171,7 @@ public class DurationFormatUtils {
      * @param suppressTrailingZeroElements  suppresses trailing 0 elements
      * @return the formatted text in days/hours/minutes/seconds, not null
      */
+    @Impure
     public static String formatDurationWords(
         long durationMillis,
         boolean suppressLeadingZeroElements,
@@ -226,6 +235,7 @@ public class DurationFormatUtils {
      * @param endMillis  the end of the duration to format
      * @return the formatted duration, not null
      */
+    @Impure
     public static String formatPeriodISO(long startMillis, long endMillis) {
         return formatPeriod(startMillis, endMillis, ISO_EXTENDED_FORMAT_PATTERN, false, TimeZone.getDefault());
     }
@@ -239,6 +249,7 @@ public class DurationFormatUtils {
      * @param format  the way in which to format the duration, not null
      * @return the formatted duration, not null
      */
+    @Impure
     public static String formatPeriod(long startMillis, long endMillis, String format) {
         return formatPeriod(startMillis, endMillis, format, true, TimeZone.getDefault());
     }
@@ -266,6 +277,7 @@ public class DurationFormatUtils {
      * @param timezone  the millis are defined in
      * @return the formatted duration, not null
      */
+    @Impure
     public static String formatPeriod(long startMillis, long endMillis, String format, boolean padWithZeros, 
             TimeZone timezone) {
 
@@ -411,6 +423,7 @@ public class DurationFormatUtils {
      * @param padWithZeros  whether to pad
      * @return the formatted string
      */
+    @Impure
     static String format(Token[] tokens, int years, int months, int days, int hours, int minutes, int seconds,
             int milliseconds, boolean padWithZeros) {
         StringBuffer buffer = new StringBuffer();
@@ -480,6 +493,7 @@ public class DurationFormatUtils {
      * @param format  the format to parse, not null
      * @return array of Token[]
      */
+    @Impure
     static Token[] lexx(String format) {
         char[] array = format.toCharArray();
         ArrayList<Token> list = new ArrayList<Token>(array.length);
@@ -549,6 +563,8 @@ public class DurationFormatUtils {
          * @param value to look for
          * @return boolean <code>true</code> if contained
          */
+        @Pure
+        @Impure
         static boolean containsTokenWithValue(Token[] tokens, Object value) {
             int sz = tokens.length;
             for (int i = 0; i < sz; i++) {
@@ -567,6 +583,7 @@ public class DurationFormatUtils {
          *
          * @param value to wrap
          */
+        @SideEffectFree
         Token(Object value) {
             this.value = value;
             this.count = 1;
@@ -579,6 +596,7 @@ public class DurationFormatUtils {
          * @param value to wrap
          * @param count to wrap
          */
+        @SideEffectFree
         Token(Object value, int count) {
             this.value = value;
             this.count = count;
@@ -587,6 +605,7 @@ public class DurationFormatUtils {
         /**
          * Adds another one of the value
          */
+        @Impure
         void increment() { 
             count++;
         }
@@ -596,6 +615,7 @@ public class DurationFormatUtils {
          *
          * @return int number of values represented
          */
+        @Pure
         int getCount() {
             return count;
         }
@@ -605,6 +625,7 @@ public class DurationFormatUtils {
          * 
          * @return Object value
          */
+        @Pure
         Object getValue() {
             return value;
         }
@@ -615,6 +636,7 @@ public class DurationFormatUtils {
          * @param obj2 Object to consider equality of
          * @return boolean <code>true</code> if equal
          */
+        @SideEffectFree
         @Override
         public boolean equals(Object obj2) {
             if (obj2 instanceof Token) {
@@ -643,6 +665,7 @@ public class DurationFormatUtils {
          *
          * @return The hash code for the token
          */
+        @Pure
         @Override
         public int hashCode() {
             return this.value.hashCode();
@@ -653,6 +676,7 @@ public class DurationFormatUtils {
          *
          * @return String representation of the token
          */
+        @Impure
         @Override
         public String toString() {
             return StringUtils.repeat(this.value.toString(), this.count);

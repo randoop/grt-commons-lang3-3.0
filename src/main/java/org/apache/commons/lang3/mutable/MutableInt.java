@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.mutable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A mutable <code>int</code> wrapper.
@@ -38,6 +41,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
     /**
      * Constructs a new MutableInt with the default value of zero.
      */
+    @Impure
     public MutableInt() {
         super();
     }
@@ -47,6 +51,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * 
      * @param value  the initial value to store
      */
+    @Impure
     public MutableInt(int value) {
         super();
         this.value = value;
@@ -58,6 +63,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @param value  the initial value to store, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public MutableInt(Number value) {
         super();
         this.value = value.intValue();
@@ -70,6 +76,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @throws NumberFormatException if the string cannot be parsed into an int
      * @since 2.5
      */
+    @Impure
     public MutableInt(String value) throws NumberFormatException {
         super();
         this.value = Integer.parseInt(value);
@@ -81,6 +88,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * 
      * @return the value as a Integer, never null
      */
+    @SideEffectFree
     public Integer getValue() {
         return new Integer(this.value);
     }
@@ -90,6 +98,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * 
      * @param value  the value to set
      */
+    @Impure
     public void setValue(int value) {
         this.value = value;
     }
@@ -100,6 +109,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @param value  the value to set, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public void setValue(Number value) {
         this.value = value.intValue();
     }
@@ -110,6 +120,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void increment() {
         value++;
     }
@@ -119,6 +130,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void decrement() {
         value--;
     }
@@ -130,6 +142,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @param operand  the value to add, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(int operand) {
         this.value += operand;
     }
@@ -141,6 +154,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(Number operand) {
         this.value += operand.intValue();
     }
@@ -151,6 +165,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @param operand  the value to subtract, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(int operand) {
         this.value -= operand;
     }
@@ -162,6 +177,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(Number operand) {
         this.value -= operand.intValue();
     }
@@ -173,6 +189,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      *
      * @return the numeric value represented by this object after conversion to type int.
      */
+    @Pure
     @Override
     public int intValue() {
         return value;
@@ -183,6 +200,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      *
      * @return the numeric value represented by this object after conversion to type long.
      */
+    @Pure
     @Override
     public long longValue() {
         return value;
@@ -193,6 +211,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      *
      * @return the numeric value represented by this object after conversion to type float.
      */
+    @Pure
     @Override
     public float floatValue() {
         return value;
@@ -203,6 +222,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      *
      * @return the numeric value represented by this object after conversion to type double.
      */
+    @Pure
     @Override
     public double doubleValue() {
         return value;
@@ -214,6 +234,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      *
      * @return a Integer instance containing the value from this mutable, never null
      */
+    @SideEffectFree
     public Integer toInteger() {
         return Integer.valueOf(intValue());
     }
@@ -227,6 +248,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @param obj  the object to compare with, null returns false
      * @return <code>true</code> if the objects are the same; <code>false</code> otherwise.
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof MutableInt) {
@@ -240,6 +262,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * 
      * @return a suitable hash code
      */
+    @Pure
     @Override
     public int hashCode() {
         return value;
@@ -252,6 +275,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * @param other  the other mutable to compare to, not null
      * @return negative if this is less, zero if equal, positive if greater
      */
+    @Pure
     public int compareTo(MutableInt other) {
         int anotherVal = other.value;
         return value < anotherVal ? -1 : (value == anotherVal ? 0 : 1);
@@ -263,6 +287,7 @@ public class MutableInt extends Number implements Comparable<MutableInt>, Mutabl
      * 
      * @return the mutable value as a string
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return String.valueOf(value);

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Reader;
 import java.io.Writer;
 import java.util.Iterator;
@@ -96,6 +99,8 @@ public class StrBuilder implements CharSequence, Appendable {
     /**
      * Constructor that creates an empty builder initial capacity 32 characters.
      */
+    @SideEffectFree
+    @Impure
     public StrBuilder() {
         this(CAPACITY);
     }
@@ -105,6 +110,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @param initialCapacity  the initial capacity, zero or less will be converted to 32
      */
+    @SideEffectFree
     public StrBuilder(int initialCapacity) {
         super();
         if (initialCapacity <= 0) {
@@ -119,6 +125,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @param str  the string to copy, null treated as blank string
      */
+    @Impure
     public StrBuilder(String str) {
         super();
         if (str == null) {
@@ -135,6 +142,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return the new line text, null means use system default
      */
+    @Pure
     public String getNewLineText() {
         return newLine;
     }
@@ -145,6 +153,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param newLine  the new line text, null means use system default
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder setNewLineText(String newLine) {
         this.newLine = newLine;
         return this;
@@ -156,6 +165,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return the null text, null means no append
      */
+    @Pure
     public String getNullText() {
         return nullText;
     }
@@ -166,6 +176,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param nullText  the null text, null means no append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder setNullText(String nullText) {
         if (nullText != null && nullText.length() == 0) {
             nullText = null;
@@ -180,6 +191,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return the length
      */
+    @Pure
     public int length() {
         return size;
     }
@@ -192,6 +204,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the length is negative
      */
+    @Impure
     public StrBuilder setLength(int length) {
         if (length < 0) {
             throw new StringIndexOutOfBoundsException(length);
@@ -216,6 +229,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return the capacity
      */
+    @Pure
     public int capacity() {
         return buffer.length;
     }
@@ -226,6 +240,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param capacity  the capacity to ensure
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder ensureCapacity(int capacity) {
         if (capacity > buffer.length) {
             char[] old = buffer;
@@ -240,6 +255,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder minimizeCapacity() {
         if (buffer.length > length()) {
             char[] old = buffer;
@@ -258,6 +274,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return the length
      */
+    @Pure
     public int size() {
         return size;
     }
@@ -270,6 +287,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return <code>true</code> if the size is <code>0</code>.
      */
+    @Pure
     public boolean isEmpty() {
         return size == 0;
     }
@@ -285,6 +303,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder clear() {
         size = 0;
         return this;
@@ -300,6 +319,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return the character at the index
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Pure
     public char charAt(int index) {
         if (index < 0 || index >= length()) {
             throw new StringIndexOutOfBoundsException(index);
@@ -317,6 +337,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder setCharAt(int index, char ch) {
         if (index < 0 || index >= length()) {
             throw new StringIndexOutOfBoundsException(index);
@@ -334,6 +355,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder deleteCharAt(int index) {
         if (index < 0 || index >= size) {
             throw new StringIndexOutOfBoundsException(index);
@@ -348,6 +370,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * 
      * @return a new array that represents the contents of the builder
      */
+    @SideEffectFree
     public char[] toCharArray() {
         if (size == 0) {
             return ArrayUtils.EMPTY_CHAR_ARRAY;
@@ -367,6 +390,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @throws IndexOutOfBoundsException if startIndex is invalid,
      *  or if endIndex is invalid (but endIndex greater than size is valid)
      */
+    @SideEffectFree
+    @Impure
     public char[] toCharArray(int startIndex, int endIndex) {
         endIndex = validateRange(startIndex, endIndex);
         int len = endIndex - startIndex;
@@ -384,6 +409,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param destination  the destination array, null will cause an array to be created
      * @return the input array, unless that was null or too small
      */
+    @SideEffectFree
     public char[] getChars(char[] destination) {
         int len = length();
         if (destination == null || destination.length < len) {
@@ -403,6 +429,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @throws NullPointerException if the array is null
      * @throws IndexOutOfBoundsException if any index is invalid
      */
+    @SideEffectFree
     public void getChars(int startIndex, int endIndex, char destination[], int destinationIndex) {
         if (startIndex < 0) {
             throw new StringIndexOutOfBoundsException(startIndex);
@@ -426,6 +453,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendNewLine() {
         if (newLine == null)  {
             append(SystemUtils.LINE_SEPARATOR);
@@ -439,6 +467,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendNull() {
         if (nullText == null)  {
             return this;
@@ -453,6 +482,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param obj  the object to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(Object obj) {
         if (obj == null) {
             return appendNull();
@@ -468,6 +498,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 3.0
      */
+    @Impure
     public StrBuilder append(CharSequence seq) {
         if (seq == null) {
             return appendNull();
@@ -485,6 +516,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 3.0
      */
+    @Impure
     public StrBuilder append(CharSequence seq, int startIndex, int length) {
         if (seq == null) {
             return appendNull();
@@ -499,6 +531,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(String str) {
         if (str == null) {
             return appendNull();
@@ -522,6 +555,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param length  the length to append, must be valid
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(String str, int startIndex, int length) {
         if (str == null) {
             return appendNull();
@@ -548,6 +582,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string buffer to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(StringBuffer str) {
         if (str == null) {
             return appendNull();
@@ -571,6 +606,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param length  the length to append, must be valid
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(StringBuffer str, int startIndex, int length) {
         if (str == null) {
             return appendNull();
@@ -597,6 +633,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string builder to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(StrBuilder str) {
         if (str == null) {
             return appendNull();
@@ -620,6 +657,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param length  the length to append, must be valid
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(StrBuilder str, int startIndex, int length) {
         if (str == null) {
             return appendNull();
@@ -646,6 +684,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param chars  the char array to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(char[] chars) {
         if (chars == null) {
             return appendNull();
@@ -669,6 +708,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param length  the length to append, must be valid
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(char[] chars, int startIndex, int length) {
         if (chars == null) {
             return appendNull();
@@ -694,6 +734,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param value  the value to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(boolean value) {
         if (value) {
             ensureCapacity(size + 4);
@@ -719,6 +760,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 3.0
      */
+    @Impure
     public StrBuilder append(char ch) {
         int len = length();
         ensureCapacity(len + 1);
@@ -732,6 +774,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param value  the value to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(int value) {
         return append(String.valueOf(value));
     }
@@ -742,6 +785,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param value  the value to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(long value) {
         return append(String.valueOf(value));
     }
@@ -752,6 +796,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param value  the value to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(float value) {
         return append(String.valueOf(value));
     }
@@ -762,6 +807,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param value  the value to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder append(double value) {
         return append(String.valueOf(value));
     }
@@ -775,6 +821,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(Object obj) {
         return append(obj).appendNewLine();
     }
@@ -787,6 +834,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(String str) {
         return append(str).appendNewLine();
     }
@@ -801,6 +849,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(String str, int startIndex, int length) {
         return append(str, startIndex, length).appendNewLine();
     }
@@ -813,6 +862,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(StringBuffer str) {
         return append(str).appendNewLine();
     }
@@ -827,6 +877,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(StringBuffer str, int startIndex, int length) {
         return append(str, startIndex, length).appendNewLine();
     }
@@ -839,6 +890,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(StrBuilder str) {
         return append(str).appendNewLine();
     }
@@ -853,6 +905,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(StrBuilder str, int startIndex, int length) {
         return append(str, startIndex, length).appendNewLine();
     }
@@ -865,6 +918,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(char[] chars) {
         return append(chars).appendNewLine();
     }
@@ -879,6 +933,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(char[] chars, int startIndex, int length) {
         return append(chars, startIndex, length).appendNewLine();
     }
@@ -890,6 +945,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(boolean value) {
         return append(value).appendNewLine();
     }
@@ -901,6 +957,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(char ch) {
         return append(ch).appendNewLine();
     }
@@ -912,6 +969,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(int value) {
         return append(value).appendNewLine();
     }
@@ -923,6 +981,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(long value) {
         return append(value).appendNewLine();
     }
@@ -934,6 +993,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(float value) {
         return append(value).appendNewLine();
     }
@@ -945,6 +1005,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendln(double value) {
         return append(value).appendNewLine();
     }
@@ -959,6 +1020,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendAll(Object[] array) {
         if (array != null && array.length > 0) {
             for (Object element : array) {
@@ -977,6 +1039,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendAll(Iterable<?> iterable) {
         if (iterable != null) {
             Iterator<?> it = iterable.iterator();
@@ -996,6 +1059,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendAll(Iterator<?> it) {
         if (it != null) {
             while (it.hasNext()) {
@@ -1016,6 +1080,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param separator  the separator to use, null means no separator
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendWithSeparators(Object[] array, String separator) {
         if (array != null && array.length > 0) {
             separator = (separator == null ? "" : separator);
@@ -1038,6 +1103,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param separator  the separator to use, null means no separator
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendWithSeparators(Iterable<?> iterable, String separator) {
         if (iterable != null) {
             separator = (separator == null ? "" : separator);
@@ -1062,6 +1128,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param separator  the separator to use, null means no separator
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendWithSeparators(Iterator<?> it, String separator) {
         if (it != null) {
             separator = (separator == null ? "" : separator);
@@ -1096,6 +1163,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendSeparator(String separator) {
         return appendSeparator(separator, null);
     }
@@ -1127,6 +1195,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.5
      */
+    @Impure
     public StrBuilder appendSeparator(String standard, String defaultIfEmpty) {
         String str = isEmpty() ? defaultIfEmpty : standard;
         if (str != null) {
@@ -1154,6 +1223,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendSeparator(char separator) {
         if (size() > 0) {
             append(separator);
@@ -1172,6 +1242,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.5
      */
+    @Impure
     public StrBuilder appendSeparator(char standard, char defaultIfEmpty) {
         if (size() > 0) {
             append(standard);
@@ -1201,6 +1272,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendSeparator(String separator, int loopIndex) {
         if (separator != null && loopIndex > 0) {
             append(separator);
@@ -1228,6 +1300,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @since 2.3
      */
+    @Impure
     public StrBuilder appendSeparator(char separator, int loopIndex) {
         if (loopIndex > 0) {
             append(separator);
@@ -1243,6 +1316,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param padChar  the character to append
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendPadding(int length, char padChar) {
         if (length >= 0) {
             ensureCapacity(size + length);
@@ -1265,6 +1339,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param padChar  the pad character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendFixedWidthPadLeft(Object obj, int width, char padChar) {
         if (width > 0) {
             ensureCapacity(size + width);
@@ -1297,6 +1372,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param padChar  the pad character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendFixedWidthPadLeft(int value, int width, char padChar) {
         return appendFixedWidthPadLeft(String.valueOf(value), width, padChar);
     }
@@ -1312,6 +1388,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param padChar  the pad character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendFixedWidthPadRight(Object obj, int width, char padChar) {
         if (width > 0) {
             ensureCapacity(size + width);
@@ -1344,6 +1421,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param padChar  the pad character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder appendFixedWidthPadRight(int value, int width, char padChar) {
         return appendFixedWidthPadRight(String.valueOf(value), width, padChar);
     }
@@ -1358,6 +1436,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, Object obj) {
         if (obj == null) {
             return insert(index, nullText);
@@ -1374,6 +1453,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     @SuppressWarnings("null") // str cannot be null
     public StrBuilder insert(int index, String str) {
         validateIndex(index);
@@ -1400,6 +1480,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, char chars[]) {
         validateIndex(index);
         if (chars == null) {
@@ -1426,6 +1507,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if any index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, char chars[], int offset, int length) {
         validateIndex(index);
         if (chars == null) {
@@ -1454,6 +1536,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, boolean value) {
         validateIndex(index);
         if (value) {
@@ -1485,6 +1568,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, char value) {
         validateIndex(index);
         ensureCapacity(size + 1);
@@ -1502,6 +1586,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, int value) {
         return insert(index, String.valueOf(value));
     }
@@ -1514,6 +1599,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, long value) {
         return insert(index, String.valueOf(value));
     }
@@ -1526,6 +1612,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, float value) {
         return insert(index, String.valueOf(value));
     }
@@ -1538,6 +1625,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder insert(int index, double value) {
         return insert(index, String.valueOf(value));
     }
@@ -1551,6 +1639,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param len  the length, must be valid
      * @throws IndexOutOfBoundsException if any index is invalid
      */
+    @Impure
     private void deleteImpl(int startIndex, int endIndex, int len) {
         System.arraycopy(buffer, endIndex, buffer, startIndex, size - endIndex);
         size -= len;
@@ -1565,6 +1654,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder delete(int startIndex, int endIndex) {
         endIndex = validateRange(startIndex, endIndex);
         int len = endIndex - startIndex;
@@ -1581,6 +1671,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param ch  the character to delete
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder deleteAll(char ch) {
         for (int i = 0; i < size; i++) {
             if (buffer[i] == ch) {
@@ -1604,6 +1695,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param ch  the character to delete
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder deleteFirst(char ch) {
         for (int i = 0; i < size; i++) {
             if (buffer[i] == ch) {
@@ -1621,6 +1713,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to delete, null causes no action
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder deleteAll(String str) {
         int len = (str == null ? 0 : str.length());
         if (len > 0) {
@@ -1639,6 +1732,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to delete, null causes no action
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder deleteFirst(String str) {
         int len = (str == null ? 0 : str.length());
         if (len > 0) {
@@ -1661,6 +1755,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param matcher  the matcher to use to find the deletion, null causes no action
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder deleteAll(StrMatcher matcher) {
         return replace(matcher, null, 0, size, -1);
     }
@@ -1675,6 +1770,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param matcher  the matcher to use to find the deletion, null causes no action
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder deleteFirst(StrMatcher matcher) {
         return replace(matcher, null, 0, size, 1);
     }
@@ -1690,6 +1786,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param insertLen  the length of the insert string, must be valid
      * @throws IndexOutOfBoundsException if any index is invalid
      */
+    @Impure
     private void replaceImpl(int startIndex, int endIndex, int removeLen, String insertStr, int insertLen) {
         int newSize = size - removeLen + insertLen;
         if (insertLen != removeLen) {
@@ -1713,6 +1810,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Impure
     public StrBuilder replace(int startIndex, int endIndex, String replaceStr) {
         endIndex = validateRange(startIndex, endIndex);
         int insertLen = (replaceStr == null ? 0 : replaceStr.length());
@@ -1729,6 +1827,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param replace  the replace character
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder replaceAll(char search, char replace) {
         if (search != replace) {
             for (int i = 0; i < size; i++) {
@@ -1748,6 +1847,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param replace  the replace character
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder replaceFirst(char search, char replace) {
         if (search != replace) {
             for (int i = 0; i < size; i++) {
@@ -1768,6 +1868,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param replaceStr  the replace string, null is equivalent to an empty string
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder replaceAll(String searchStr, String replaceStr) {
         int searchLen = (searchStr == null ? 0 : searchStr.length());
         if (searchLen > 0) {
@@ -1788,6 +1889,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param replaceStr  the replace string, null is equivalent to an empty string
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder replaceFirst(String searchStr, String replaceStr) {
         int searchLen = (searchStr == null ? 0 : searchStr.length());
         if (searchLen > 0) {
@@ -1812,6 +1914,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param replaceStr  the replace string, null is equivalent to an empty string
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder replaceAll(StrMatcher matcher, String replaceStr) {
         return replace(matcher, replaceStr, 0, size, -1);
     }
@@ -1827,6 +1930,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param replaceStr  the replace string, null is equivalent to an empty string
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder replaceFirst(StrMatcher matcher, String replaceStr) {
         return replace(matcher, replaceStr, 0, size, 1);
     }
@@ -1848,6 +1952,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if start index is invalid
      */
+    @Impure
     public StrBuilder replace(
             StrMatcher matcher, String replaceStr,
             int startIndex, int endIndex, int replaceCount) {
@@ -1870,6 +1975,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return this, to enable chaining
      * @throws IndexOutOfBoundsException if any index is invalid
      */
+    @Impure
     private StrBuilder replaceImpl(
             StrMatcher matcher, String replaceStr,
             int from, int to, int replaceCount) {
@@ -1898,6 +2004,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * 
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder reverse() {
         if (size == 0) {
             return this;
@@ -1920,6 +2027,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return this, to enable chaining
      */
+    @Impure
     public StrBuilder trim() {
         if (size == 0) {
             return this;
@@ -1951,6 +2059,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to search for, null returns false
      * @return true if the builder starts with the string
      */
+    @Pure
     public boolean startsWith(String str) {
         if (str == null) {
             return false;
@@ -1978,6 +2087,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to search for, null returns false
      * @return true if the builder ends with the string
      */
+    @Pure
     public boolean endsWith(String str) {
         if (str == null) {
             return false;
@@ -2003,6 +2113,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * {@inheritDoc}
      * @since 3.0
      */
+    @SideEffectFree
+    @Impure
     public CharSequence subSequence(int startIndex, int endIndex) {
       if (startIndex < 0) {
           throw new StringIndexOutOfBoundsException(startIndex);
@@ -2023,6 +2135,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return the new string
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @SideEffectFree
+    @Impure
     public String substring(int start) {
         return substring(start, size);
     }
@@ -2040,6 +2154,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return the new string
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @SideEffectFree
+    @Impure
     public String substring(int startIndex, int endIndex) {
         endIndex = validateRange(startIndex, endIndex);
         return new String(buffer, startIndex, endIndex - startIndex);
@@ -2057,6 +2173,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param length  the number of characters to extract, negative returns empty string
      * @return the new string
      */
+    @SideEffectFree
     public String leftString(int length) {
         if (length <= 0) {
             return "";
@@ -2079,6 +2196,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param length  the number of characters to extract, negative returns empty string
      * @return the new string
      */
+    @SideEffectFree
     public String rightString(int length) {
         if (length <= 0) {
             return "";
@@ -2105,6 +2223,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param length  the number of characters to extract, negative returns empty string
      * @return the new string
      */
+    @SideEffectFree
     public String midString(int index, int length) {
         if (index < 0) {
             index = 0;
@@ -2126,6 +2245,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param ch  the character to find
      * @return true if the builder contains the character
      */
+    @Pure
     public boolean contains(char ch) {
         char[] thisBuf = buffer;
         for (int i = 0; i < this.size; i++) {
@@ -2142,6 +2262,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to find
      * @return true if the builder contains the string
      */
+    @Pure
+    @Impure
     public boolean contains(String str) {
         return indexOf(str, 0) >= 0;
     }
@@ -2157,6 +2279,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param matcher  the matcher to use, null returns -1
      * @return true if the matcher finds a match in the builder
      */
+    @Impure
     public boolean contains(StrMatcher matcher) {
         return indexOf(matcher, 0) >= 0;
     }
@@ -2168,6 +2291,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param ch  the character to find
      * @return the first index of the character, or -1 if not found
      */
+    @Pure
+    @Impure
     public int indexOf(char ch) {
         return indexOf(ch, 0);
     }
@@ -2179,6 +2304,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param startIndex  the index to start at, invalid index rounded to edge
      * @return the first index of the character, or -1 if not found
      */
+    @Pure
     public int indexOf(char ch, int startIndex) {
         startIndex = (startIndex < 0 ? 0 : startIndex);
         if (startIndex >= size) {
@@ -2201,6 +2327,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to find, null returns -1
      * @return the first index of the string, or -1 if not found
      */
+    @Pure
+    @Impure
     public int indexOf(String str) {
         return indexOf(str, 0);
     }
@@ -2215,6 +2343,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param startIndex  the index to start at, invalid index rounded to edge
      * @return the first index of the string, or -1 if not found
      */
+    @Pure
+    @Impure
     public int indexOf(String str, int startIndex) {
         startIndex = (startIndex < 0 ? 0 : startIndex);
         if (str == null || startIndex >= size) {
@@ -2254,6 +2384,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param matcher  the matcher to use, null returns -1
      * @return the first index matched, or -1 if not found
      */
+    @Impure
     public int indexOf(StrMatcher matcher) {
         return indexOf(matcher, 0);
     }
@@ -2270,6 +2401,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param startIndex  the index to start at, invalid index rounded to edge
      * @return the first index matched, or -1 if not found
      */
+    @Impure
     public int indexOf(StrMatcher matcher, int startIndex) {
         startIndex = (startIndex < 0 ? 0 : startIndex);
         if (matcher == null || startIndex >= size) {
@@ -2292,6 +2424,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param ch  the character to find
      * @return the last index of the character, or -1 if not found
      */
+    @Pure
+    @Impure
     public int lastIndexOf(char ch) {
         return lastIndexOf(ch, size - 1);
     }
@@ -2303,6 +2437,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param startIndex  the index to start at, invalid index rounded to edge
      * @return the last index of the character, or -1 if not found
      */
+    @Pure
     public int lastIndexOf(char ch, int startIndex) {
         startIndex = (startIndex >= size ? size - 1 : startIndex);
         if (startIndex < 0) {
@@ -2324,6 +2459,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param str  the string to find, null returns -1
      * @return the last index of the string, or -1 if not found
      */
+    @Pure
+    @Impure
     public int lastIndexOf(String str) {
         return lastIndexOf(str, size - 1);
     }
@@ -2338,6 +2475,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param startIndex  the index to start at, invalid index rounded to edge
      * @return the last index of the string, or -1 if not found
      */
+    @Pure
+    @Impure
     public int lastIndexOf(String str, int startIndex) {
         startIndex = (startIndex >= size ? size - 1 : startIndex);
         if (str == null || startIndex < 0) {
@@ -2375,6 +2514,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param matcher  the matcher to use, null returns -1
      * @return the last index matched, or -1 if not found
      */
+    @Impure
     public int lastIndexOf(StrMatcher matcher) {
         return lastIndexOf(matcher, size);
     }
@@ -2391,6 +2531,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param startIndex  the index to start at, invalid index rounded to edge
      * @return the last index matched, or -1 if not found
      */
+    @Impure
     public int lastIndexOf(StrMatcher matcher, int startIndex) {
         startIndex = (startIndex >= size ? size - 1 : startIndex);
         if (matcher == null || startIndex < 0) {
@@ -2439,6 +2580,8 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return a tokenizer that is linked to this builder
      */
+    @SideEffectFree
+    @Impure
     public StrTokenizer asTokenizer() {
         return new StrBuilderTokenizer();
     }
@@ -2463,6 +2606,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return a reader that reads from this builder
      */
+    @Impure
     public Reader asReader() {
         return new StrBuilderReader();
     }
@@ -2488,6 +2632,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return a writer that populates this builder
      */
+    @Impure
     public Writer asWriter() {
         return new StrBuilderWriter();
     }
@@ -2530,6 +2675,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param other  the object to check, null returns false
      * @return true if the builders contain the same characters in the same order
      */
+    @Pure
     public boolean equalsIgnoreCase(StrBuilder other) {
         if (this == other) {
             return true;
@@ -2556,6 +2702,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param other  the object to check, null returns false
      * @return true if the builders contain the same characters in the same order
      */
+    @Pure
     public boolean equals(StrBuilder other) {
         if (this == other) {
             return true;
@@ -2580,6 +2727,8 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param obj  the object to check, null returns false
      * @return true if the builders contain the same characters in the same order
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof StrBuilder) {
@@ -2593,6 +2742,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return a hash code
      */
+    @Pure
     @Override
     public int hashCode() {
         char buf[] = buffer;
@@ -2613,6 +2763,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return the builder as a String
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return new String(buffer, 0, size);
@@ -2624,6 +2775,7 @@ public class StrBuilder implements CharSequence, Appendable {
      *
      * @return the builder as a StringBuffer
      */
+    @Impure
     public StringBuffer toStringBuffer() {
         return new StringBuffer(size).append(buffer, 0, size);
     }
@@ -2638,6 +2790,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @return the new string
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @Pure
     protected int validateRange(int startIndex, int endIndex) {
         if (startIndex < 0) {
             throw new StringIndexOutOfBoundsException(startIndex);
@@ -2657,6 +2810,7 @@ public class StrBuilder implements CharSequence, Appendable {
      * @param index  the index, must be valid
      * @throws IndexOutOfBoundsException if the index is invalid
      */
+    @SideEffectFree
     protected void validateIndex(int index) {
         if (index < 0 || index > size) {
             throw new StringIndexOutOfBoundsException(index);
@@ -2672,11 +2826,14 @@ public class StrBuilder implements CharSequence, Appendable {
         /**
          * Default constructor.
          */
+        @SideEffectFree
+        @Impure
         StrBuilderTokenizer() {
             super();
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         protected List<String> tokenize(char[] chars, int offset, int count) {
             if (chars == null) {
@@ -2687,6 +2844,7 @@ public class StrBuilder implements CharSequence, Appendable {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public String getContent() {
             String str = super.getContent();
@@ -2711,17 +2869,20 @@ public class StrBuilder implements CharSequence, Appendable {
         /**
          * Default constructor.
          */
+        @Impure
         StrBuilderReader() {
             super();
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         @Override
         public void close() {
             // do nothing
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public int read() {
             if (ready() == false) {
@@ -2731,6 +2892,7 @@ public class StrBuilder implements CharSequence, Appendable {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public int read(char b[], int off, int len) {
             if (off < 0 || len < 0 || off > b.length ||
@@ -2752,6 +2914,7 @@ public class StrBuilder implements CharSequence, Appendable {
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public long skip(long n) {
             if (pos + n > StrBuilder.this.size()) {
@@ -2765,24 +2928,29 @@ public class StrBuilder implements CharSequence, Appendable {
         }
 
         /** {@inheritDoc} */
+        @Pure
+        @Impure
         @Override
         public boolean ready() {
             return pos < StrBuilder.this.size();
         }
 
         /** {@inheritDoc} */
+        @Pure
         @Override
         public boolean markSupported() {
             return true;
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void mark(int readAheadLimit) {
             mark = pos;
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void reset() {
             pos = mark;
@@ -2798,47 +2966,55 @@ public class StrBuilder implements CharSequence, Appendable {
         /**
          * Default constructor.
          */
+        @Impure
         StrBuilderWriter() {
             super();
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         @Override
         public void close() {
             // do nothing
         }
 
         /** {@inheritDoc} */
+        @SideEffectFree
         @Override
         public void flush() {
             // do nothing
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void write(int c) {
             StrBuilder.this.append((char) c);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void write(char[] cbuf) {
             StrBuilder.this.append(cbuf);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void write(char[] cbuf, int off, int len) {
             StrBuilder.this.append(cbuf, off, len);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void write(String str) {
             StrBuilder.this.append(str);
         }
 
         /** {@inheritDoc} */
+        @Impure
         @Override
         public void write(String str, int off, int len) {
             StrBuilder.this.append(str, off, len);

@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
@@ -36,6 +39,7 @@ public class ConcurrentUtils {
      * Private constructor so that no instances can be created. This class
      * contains only static utility methods.
      */
+    @SideEffectFree
     private ConcurrentUtils() {
     }
 
@@ -57,6 +61,8 @@ public class ConcurrentUtils {
      * @param ex the exception to be processed
      * @return a {@code ConcurrentException} with the checked cause
      */
+    @SideEffectFree
+    @Impure
     public static ConcurrentException extractCause(ExecutionException ex) {
         if (ex == null || ex.getCause() == null) {
             return null;
@@ -78,6 +84,8 @@ public class ConcurrentUtils {
      * @param ex the exception to be processed
      * @return a {@code ConcurrentRuntimeException} with the checked cause
      */
+    @SideEffectFree
+    @Impure
     public static ConcurrentRuntimeException extractCauseUnchecked(
             ExecutionException ex) {
         if (ex == null || ex.getCause() == null) {
@@ -101,6 +109,8 @@ public class ConcurrentUtils {
      * @throws ConcurrentException if the cause of the {@code
      * ExecutionException} is a checked exception
      */
+    @SideEffectFree
+    @Impure
     public static void handleCause(ExecutionException ex)
             throws ConcurrentException {
         ConcurrentException cex = extractCause(ex);
@@ -123,6 +133,8 @@ public class ConcurrentUtils {
      * ExecutionException} is a checked exception; this exception is then
      * wrapped in the thrown runtime exception
      */
+    @SideEffectFree
+    @Impure
     public static void handleCauseUnchecked(ExecutionException ex) {
         ConcurrentRuntimeException crex = extractCauseUnchecked(ex);
 
@@ -140,6 +152,7 @@ public class ConcurrentUtils {
      * @throws IllegalArgumentException if the {@code Throwable} is not a
      * checked exception
      */
+    @Pure
     static Throwable checkedException(Throwable ex) {
         if (ex != null && !(ex instanceof RuntimeException)
                 && !(ex instanceof Error)) {
@@ -155,6 +168,7 @@ public class ConcurrentUtils {
      *
      * @param ex the exception in question
      */
+    @SideEffectFree
     private static void throwCause(ExecutionException ex) {
         if (ex.getCause() instanceof RuntimeException) {
             throw (RuntimeException) ex.getCause();
@@ -179,6 +193,7 @@ public class ConcurrentUtils {
      * @throws ConcurrentException if the {@code ConcurrentInitializer} throws
      * an exception
      */
+    @Impure
     public static <T> T initialize(ConcurrentInitializer<T> initializer)
             throws ConcurrentException {
         return (initializer != null) ? initializer.get() : null;
@@ -197,6 +212,7 @@ public class ConcurrentUtils {
      * @return the object managed by the {@code ConcurrentInitializer}
      * @throws ConcurrentRuntimeException if the initializer throws an exception
      */
+    @Impure
     public static <T> T initializeUnchecked(ConcurrentInitializer<T> initializer) {
         try {
             return initialize(initializer);
@@ -238,6 +254,7 @@ public class ConcurrentUtils {
      * @param value the value to be added
      * @return the value stored in the map after this operation
      */
+    @Impure
     public static <K, V> V putIfAbsent(ConcurrentMap<K, V> map, K key, V value) {
         if (map == null) {
             return null;
@@ -267,6 +284,7 @@ public class ConcurrentUtils {
      * not be the object created by the {@link ConcurrentInitializer}
      * @throws ConcurrentException if the initializer throws an exception
      */
+    @Impure
     public static <K, V> V createIfAbsent(ConcurrentMap<K, V> map, K key,
             ConcurrentInitializer<V> init) throws ConcurrentException {
         if (map == null || init == null) {
@@ -295,6 +313,7 @@ public class ConcurrentUtils {
      * not be the object created by the {@link ConcurrentInitializer}
      * @throws ConcurrentRuntimeException if the initializer throws an exception
      */
+    @Impure
     public static <K, V> V createIfAbsentUnchecked(ConcurrentMap<K, V> map,
             K key, ConcurrentInitializer<V> init) {
         try {
@@ -320,6 +339,8 @@ public class ConcurrentUtils {
      * @param value  the constant value to return, may be null
      * @return an instance of Future that will return the value, never null
      */
+    @SideEffectFree
+    @Impure
     public static <T> Future<T> constantFuture(T value) {
         return new ConstantFuture<T>(value);
     }
@@ -338,6 +359,7 @@ public class ConcurrentUtils {
          *
          * @param value the value (may be <b>null</b>)
          */
+        @SideEffectFree
         ConstantFuture(T value) {
             this.value = value;
         }
@@ -347,6 +369,7 @@ public class ConcurrentUtils {
          * the constant object managed by this {@code Future} implementation is
          * always available.
          */
+        @Pure
         public boolean isDone() {
             return true;
         }
@@ -354,6 +377,7 @@ public class ConcurrentUtils {
         /**
          * {@inheritDoc} This implementation just returns the constant value.
          */
+        @Pure
         public T get() {
             return value;
         }
@@ -362,6 +386,7 @@ public class ConcurrentUtils {
          * {@inheritDoc} This implementation just returns the constant value; it
          * does not block, therefore the timeout has no meaning.
          */
+        @Pure
         public T get(long timeout, TimeUnit unit) {
             return value;
         }
@@ -370,6 +395,7 @@ public class ConcurrentUtils {
          * {@inheritDoc} This implementation always returns <b>false</b>; there
          * is no background process which could be cancelled.
          */
+        @Pure
         public boolean isCancelled() {
             return false;
         }
@@ -378,6 +404,7 @@ public class ConcurrentUtils {
          * {@inheritDoc} The cancel operation is not supported. This
          * implementation always returns <b>false</b>.
          */
+        @Pure
         public boolean cancel(boolean mayInterruptIfRunning) {
             return false;
         }

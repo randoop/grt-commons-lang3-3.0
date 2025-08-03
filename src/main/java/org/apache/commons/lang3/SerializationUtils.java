@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -52,6 +54,7 @@ public class SerializationUtils {
      * to operate.</p>
      * @since 2.0
      */
+    @SideEffectFree
     public SerializationUtils() {
         super();
     }
@@ -72,6 +75,7 @@ public class SerializationUtils {
      * @return the cloned object
      * @throws SerializationException (runtime) if the serialization fails
      */
+    @Impure
     public static <T extends Serializable> T clone(T object) {
         /*
          * when we serialize and deserialize an object,
@@ -100,6 +104,7 @@ public class SerializationUtils {
      * @throws IllegalArgumentException if {@code outputStream} is {@code null}
      * @throws SerializationException (runtime) if the serialization fails
      */
+    @Impure
     public static void serialize(Serializable obj, OutputStream outputStream) {
         if (outputStream == null) {
             throw new IllegalArgumentException("The OutputStream must not be null");
@@ -131,6 +136,7 @@ public class SerializationUtils {
      * @return a byte[] with the converted Serializable
      * @throws SerializationException (runtime) if the serialization fails
      */
+    @Impure
     public static byte[] serialize(Serializable obj) {
         ByteArrayOutputStream baos = new ByteArrayOutputStream(512);
         serialize(obj, baos);
@@ -154,6 +160,7 @@ public class SerializationUtils {
      * @throws IllegalArgumentException if {@code inputStream} is {@code null}
      * @throws SerializationException (runtime) if the serialization fails
      */
+    @Impure
     public static Object deserialize(InputStream inputStream) {
         if (inputStream == null) {
             throw new IllegalArgumentException("The InputStream must not be null");
@@ -187,6 +194,7 @@ public class SerializationUtils {
      * @throws IllegalArgumentException if {@code objectData} is {@code null}
      * @throws SerializationException (runtime) if the serialization fails
      */
+    @Impure
     public static Object deserialize(byte[] objectData) {
         if (objectData == null) {
             throw new IllegalArgumentException("The byte[] must not be null");

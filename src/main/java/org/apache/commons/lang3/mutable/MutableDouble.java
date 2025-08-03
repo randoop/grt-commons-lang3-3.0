@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.mutable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A mutable <code>double</code> wrapper.
@@ -38,6 +41,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
     /**
      * Constructs a new MutableDouble with the default value of zero.
      */
+    @Impure
     public MutableDouble() {
         super();
     }
@@ -47,6 +51,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * 
      * @param value  the initial value to store
      */
+    @Impure
     public MutableDouble(double value) {
         super();
         this.value = value;
@@ -58,6 +63,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @param value  the initial value to store, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public MutableDouble(Number value) {
         super();
         this.value = value.doubleValue();
@@ -70,6 +76,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @throws NumberFormatException if the string cannot be parsed into a double
      * @since 2.5
      */
+    @Impure
     public MutableDouble(String value) throws NumberFormatException {
         super();
         this.value = Double.parseDouble(value);
@@ -81,6 +88,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * 
      * @return the value as a Double, never null
      */
+    @Impure
     public Double getValue() {
         return new Double(this.value);
     }
@@ -90,6 +98,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * 
      * @param value  the value to set
      */
+    @Impure
     public void setValue(double value) {
         this.value = value;
     }
@@ -100,6 +109,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @param value  the value to set, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public void setValue(Number value) {
         this.value = value.doubleValue();
     }
@@ -110,6 +120,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * 
      * @return true if NaN
      */
+    @Pure
     public boolean isNaN() {
         return Double.isNaN(value);
     }
@@ -119,6 +130,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * 
      * @return true if infinite
      */
+    @Pure
     public boolean isInfinite() {
         return Double.isInfinite(value);
     }
@@ -129,6 +141,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void increment() {
         value++;
     }
@@ -138,6 +151,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void decrement() {
         value--;
     }
@@ -149,6 +163,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @param operand  the value to add
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(double operand) {
         this.value += operand;
     }
@@ -160,6 +175,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(Number operand) {
         this.value += operand.doubleValue();
     }
@@ -170,6 +186,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @param operand  the value to subtract, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(double operand) {
         this.value -= operand;
     }
@@ -181,6 +198,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(Number operand) {
         this.value -= operand.doubleValue();
     }
@@ -192,6 +210,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      *
      * @return the numeric value represented by this object after conversion to type int.
      */
+    @Pure
     @Override
     public int intValue() {
         return (int) value;
@@ -202,6 +221,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      *
      * @return the numeric value represented by this object after conversion to type long.
      */
+    @Pure
     @Override
     public long longValue() {
         return (long) value;
@@ -212,6 +232,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      *
      * @return the numeric value represented by this object after conversion to type float.
      */
+    @Pure
     @Override
     public float floatValue() {
         return (float) value;
@@ -222,6 +243,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      *
      * @return the numeric value represented by this object after conversion to type double.
      */
+    @Pure
     @Override
     public double doubleValue() {
         return value;
@@ -233,6 +255,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      *
      * @return a Double instance containing the value from this mutable, never null
      */
+    @SideEffectFree
     public Double toDouble() {
         return Double.valueOf(doubleValue());
     }
@@ -267,6 +290,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @param obj  the object to compare with, null returns false
      * @return <code>true</code> if the objects are the same; <code>false</code> otherwise.
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         return (obj instanceof MutableDouble)
@@ -278,6 +302,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * 
      * @return a suitable hash code
      */
+    @Pure
     @Override
     public int hashCode() {
         long bits = Double.doubleToLongBits(value);
@@ -291,6 +316,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * @param other  the other mutable to compare to, not null
      * @return negative if this is less, zero if equal, positive if greater
      */
+    @Pure
     public int compareTo(MutableDouble other) {
         double anotherVal = other.value;
         return Double.compare(value, anotherVal);
@@ -302,6 +328,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
      * 
      * @return the mutable value as a string
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return String.valueOf(value);

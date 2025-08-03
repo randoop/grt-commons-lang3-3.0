@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.SystemUtils;
 
@@ -39,6 +42,7 @@ public class WordUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public WordUtils() {
       super();
     }
@@ -63,6 +67,7 @@ public class WordUtils {
      * @param wrapLength  the column to wrap the words at, less than 1 is treated as 1
      * @return a line with newlines inserted, <code>null</code> if null input
      */
+    @Impure
     public static String wrap(String str, int wrapLength) {
         return wrap(str, wrapLength, null, false);
     }
@@ -85,6 +90,7 @@ public class WordUtils {
      * @param wrapLongWords  true if long words (such as URLs) should be wrapped
      * @return a line with newlines inserted, <code>null</code> if null input
      */
+    @Impure
     public static String wrap(String str, int wrapLength, String newLineStr, boolean wrapLongWords) {
         if (str == null) {
             return null;
@@ -164,6 +170,7 @@ public class WordUtils {
      * @see #uncapitalize(String)
      * @see #capitalizeFully(String)
      */
+    @Impure
     public static String capitalize(String str) {
         return capitalize(str, null);
     }
@@ -197,6 +204,7 @@ public class WordUtils {
      * @see #capitalizeFully(String)
      * @since 2.1
      */
+    @Impure
     public static String capitalize(String str, char... delimiters) {
         int delimLen = delimiters == null ? -1 : delimiters.length;
         if (StringUtils.isEmpty(str) || delimLen == 0) {
@@ -236,6 +244,7 @@ public class WordUtils {
      * @param str  the String to capitalize, may be null
      * @return capitalized String, <code>null</code> if null String input
      */
+    @Impure
     public static String capitalizeFully(String str) {
         return capitalizeFully(str, null);
     }
@@ -266,6 +275,7 @@ public class WordUtils {
      * @return capitalized String, <code>null</code> if null String input
      * @since 2.1
      */
+    @Impure
     public static String capitalizeFully(String str, char... delimiters) {
         int delimLen = (delimiters == null ? -1 : delimiters.length);
         if (StringUtils.isEmpty(str) || delimLen == 0) {
@@ -293,6 +303,7 @@ public class WordUtils {
      * @return uncapitalized String, <code>null</code> if null String input
      * @see #capitalize(String)
      */
+    @Impure
     public static String uncapitalize(String str) {
         return uncapitalize(str, null);
     }
@@ -322,6 +333,7 @@ public class WordUtils {
      * @see #capitalize(String)
      * @since 2.1
      */
+    @Impure
     public static String uncapitalize(String str, char... delimiters) {
         int delimLen = (delimiters == null ? -1 : delimiters.length);
         if (StringUtils.isEmpty(str) || delimLen == 0) {
@@ -364,6 +376,7 @@ public class WordUtils {
      * @param str  the String to swap case, may be null
      * @return the changed String, <code>null</code> if null String input
      */
+    @Impure
     public static String swapCase(String str) {
         if (StringUtils.isEmpty(str)) {
             return str;
@@ -417,6 +430,7 @@ public class WordUtils {
      * @see #initials(String,char[])
      * @since 2.2
      */
+    @Impure
     public static String initials(String str) {
         return initials(str, null);
     }
@@ -448,6 +462,7 @@ public class WordUtils {
      * @see #initials(String)
      * @since 2.2
      */
+    @Impure
     public static String initials(String str, char... delimiters) {
         if (StringUtils.isEmpty(str)) {
             return str;
@@ -482,6 +497,7 @@ public class WordUtils {
      * @param delimiters  the delimiters
      * @return true if it is a delimiter
      */
+    @Pure
     private static boolean isDelimiter(char ch, char[] delimiters) {
         if (delimiters == null) {
             return Character.isWhitespace(ch);

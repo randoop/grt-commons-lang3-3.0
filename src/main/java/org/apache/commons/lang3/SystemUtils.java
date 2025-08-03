@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.File;
 
 /**
@@ -1174,6 +1177,7 @@ public class SystemUtils {
      * @see System#getProperty(String)
      * @since 2.1
      */
+    @SideEffectFree
     public static File getJavaHome() {
         return new File(System.getProperty(JAVA_HOME_KEY));
     }
@@ -1189,6 +1193,7 @@ public class SystemUtils {
      * @see System#getProperty(String)
      * @since 2.1
      */
+    @SideEffectFree
     public static File getJavaIoTmpDir() {
         return new File(System.getProperty(JAVA_IO_TMPDIR_KEY));
     }
@@ -1201,6 +1206,8 @@ public class SystemUtils {
      * @param versionPrefix the prefix for the java version
      * @return true if matches, or false if not or can't determine
      */
+    @Pure
+    @Impure
     private static boolean getJavaVersionMatches(String versionPrefix) {
         return isJavaVersionMatch(JAVA_SPECIFICATION_VERSION, versionPrefix);
     }
@@ -1212,6 +1219,8 @@ public class SystemUtils {
      * @param osVersionPrefix the prefix for the version
      * @return true if matches, or false if not or can't determine
      */
+    @Pure
+    @Impure
     private static boolean getOSMatches(String osNamePrefix, String osVersionPrefix) {
         return isOSMatch(OS_NAME, OS_VERSION, osNamePrefix, osVersionPrefix);
     }
@@ -1222,6 +1231,8 @@ public class SystemUtils {
      * @param osNamePrefix the prefix for the os name
      * @return true if matches, or false if not or can't determine
      */
+    @Pure
+    @Impure
     private static boolean getOSMatchesName(String osNamePrefix) {
         return isOSNameMatch(OS_NAME, osNamePrefix);
     }
@@ -1239,6 +1250,7 @@ public class SystemUtils {
      * @param property the system property name
      * @return the system property value or {@code null} if a security problem occurs
      */
+    @Impure
     private static String getSystemProperty(String property) {
         try {
             return System.getProperty(property);
@@ -1261,6 +1273,7 @@ public class SystemUtils {
      * @see System#getProperty(String)
      * @since 2.1
      */
+    @SideEffectFree
     public static File getUserDir() {
         return new File(System.getProperty(USER_DIR_KEY));
     }
@@ -1276,6 +1289,7 @@ public class SystemUtils {
      * @see System#getProperty(String)
      * @since 2.1
      */
+    @SideEffectFree
     public static File getUserHome() {
         return new File(System.getProperty(USER_HOME_KEY));
     }
@@ -1288,6 +1302,7 @@ public class SystemUtils {
      * @since 2.1
      * @since Java 1.4
      */
+    @SideEffectFree
     public static boolean isJavaAwtHeadless() {
         return JAVA_AWT_HEADLESS != null ? JAVA_AWT_HEADLESS.equals(Boolean.TRUE.toString()) : false;
     }
@@ -1307,6 +1322,8 @@ public class SystemUtils {
      * @param requiredVersion the required version, for example 1.31f
      * @return {@code true} if the actual version is equal or greater than the required version
      */
+    @Pure
+    @Impure
     public static boolean isJavaVersionAtLeast(JavaVersion requiredVersion) {
         return JAVA_SPECIFICATION_VERSION_AS_ENUM.atLeast(requiredVersion);
     }
@@ -1323,6 +1340,7 @@ public class SystemUtils {
      * @param versionPrefix the prefix for the expected Java version
      * @return true if matches, or false if not or can't determine
      */
+    @Pure
     static boolean isJavaVersionMatch(String version, String versionPrefix) {
         if (version == null) {
             return false;
@@ -1342,6 +1360,7 @@ public class SystemUtils {
      * @param osVersionPrefix the prefix for the expected OS version
      * @return true if matches, or false if not or can't determine
      */
+    @Pure
     static boolean isOSMatch(String osName, String osVersion, String osNamePrefix, String osVersionPrefix) {
         if (osName == null || osVersion == null) {
             return false;
@@ -1359,6 +1378,7 @@ public class SystemUtils {
      * @param osNamePrefix the prefix for the expected OS name
      * @return true if matches, or false if not or can't determine
      */
+    @Pure
     static boolean isOSNameMatch(String osName, String osNamePrefix) {
         if (osName == null) {
             return false;
@@ -1376,6 +1396,7 @@ public class SystemUtils {
      * This constructor is public to permit tools that require a JavaBean instance to operate.
      * </p>
      */
+    @SideEffectFree
     public SystemUtils() {
         super();
     }

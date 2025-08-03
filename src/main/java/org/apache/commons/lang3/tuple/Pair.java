@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.tuple;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.Serializable;
 import java.util.Map;
 
@@ -56,6 +59,7 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * @param right  the right element, may be null
      * @return a pair formed from the two parameters, not null
      */
+    @Impure
     public static <L, R> Pair<L, R> of(L left, R right) {
         return new ImmutablePair<L, R>(left, right);
     }
@@ -68,6 +72,7 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * 
      * @return the left element, may be null
      */
+    @Pure
     public abstract L getLeft();
 
     /**
@@ -77,6 +82,7 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * 
      * @return the right element, may be null
      */
+    @Pure
     public abstract R getRight();
 
     /**
@@ -87,6 +93,8 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * 
      * @return the left element as the key, may be null
      */
+    @Pure
+    @Impure
     public final L getKey() {
         return getLeft();
     }
@@ -99,6 +107,8 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * 
      * @return the right element as the value, may be null
      */
+    @Pure
+    @Impure
     public R getValue() {
         return getRight();
     }
@@ -111,6 +121,7 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * @param other  the other pair, not null
      * @return negative if this is less, zero if equal, positive if greater
      */
+    @Impure
     public int compareTo(Pair<L, R> other) {
       return new CompareToBuilder().append(getLeft(), other.getLeft())
               .append(getRight(), other.getRight()).toComparison();
@@ -122,6 +133,8 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * @param obj  the object to compare to, null returns false
      * @return true if the elements of the pair are equal
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {
@@ -141,6 +154,7 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * 
      * @return the hash code
      */
+    @Pure
     @Override
     public int hashCode() {
         // see Map.Entry API specification
@@ -153,6 +167,7 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * 
      * @return a string describing this object, not null
      */
+    @Impure
     @Override
     public String toString() {
         return new StringBuilder().append('(').append(getLeft()).append(',').append(getRight()).append(')').toString();
@@ -169,6 +184,8 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
      * @param format  the format string, optionally containing {@code %1$s} and {@code %2$s}, not null
      * @return the formatted string, not null
      */
+    @SideEffectFree
+    @Impure
     public String toString(String format) {
         return String.format(format, getLeft(), getRight());
     }

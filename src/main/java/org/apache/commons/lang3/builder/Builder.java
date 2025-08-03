@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.builder;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * <p>
@@ -85,5 +86,6 @@ public interface Builder<T> {
      * 
      * @return the object constructed or result calculated by the builder.
      */
+    @Impure
     public T build();
 }

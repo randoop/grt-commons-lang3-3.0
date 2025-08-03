@@ -16,6 +16,7 @@
  */
 package org.apache.commons.lang3.exception;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.List;
 import java.util.Set;
 
@@ -93,6 +94,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * <p>
      * The context information is stored using a default implementation.
      */
+    @Impure
     public ContextedException() {
         super();
         exceptionContext = new DefaultExceptionContext();
@@ -105,6 +107,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * 
      * @param message  the exception message, may be null
      */
+    @Impure
     public ContextedException(String message) {
         super(message);
         exceptionContext = new DefaultExceptionContext();
@@ -117,6 +120,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * 
      * @param cause  the underlying cause of the exception, may be null
      */
+    @Impure
     public ContextedException(Throwable cause) {
         super(cause);
         exceptionContext = new DefaultExceptionContext();
@@ -130,6 +134,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * @param message  the exception message, may be null
      * @param cause  the underlying cause of the exception, may be null
      */
+    @Impure
     public ContextedException(String message, Throwable cause) {
         super(message, cause);
         exceptionContext = new DefaultExceptionContext();
@@ -142,6 +147,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * @param cause  the underlying cause of the exception, may be null
      * @param context  the context used to store the additional information, null uses default implementation
      */
+    @Impure
     public ContextedException(String message, Throwable cause, ExceptionContext context) {
         super(message, cause);
         if (context == null) {
@@ -164,6 +170,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * @param value  information needed to understand exception, may be {@code null}
      * @return {@code this}, for method chaining, not {@code null}
      */
+    @Impure
     public ContextedException addContextValue(String label, Object value) {        
         exceptionContext.addContextValue(label, value);
         return this;
@@ -182,6 +189,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * @param value  information needed to understand exception, may be {@code null}
      * @return {@code this}, for method chaining, not {@code null}
      */
+    @Impure
     public ContextedException setContextValue(String label, Object value) {        
         exceptionContext.setContextValue(label, value);
         return this;
@@ -190,6 +198,7 @@ public class ContextedException extends Exception implements ExceptionContext {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public List<Object> getContextValues(String label) {
         return this.exceptionContext.getContextValues(label);
     }
@@ -197,6 +206,7 @@ public class ContextedException extends Exception implements ExceptionContext {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public Object getFirstContextValue(String label) {
         return this.exceptionContext.getFirstContextValue(label);
     }
@@ -204,6 +214,7 @@ public class ContextedException extends Exception implements ExceptionContext {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public List<Pair<String, Object>> getContextEntries() {
         return this.exceptionContext.getContextEntries();
     }
@@ -211,6 +222,7 @@ public class ContextedException extends Exception implements ExceptionContext {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public Set<String> getContextLabels() {
         return exceptionContext.getContextLabels();
     }
@@ -221,6 +233,7 @@ public class ContextedException extends Exception implements ExceptionContext {
      * @see java.lang.Throwable#getMessage()
      * @return the message, never null
      */
+    @Impure
     @Override
     public String getMessage(){
         return getFormattedExceptionMessage(super.getMessage());
@@ -229,6 +242,7 @@ public class ContextedException extends Exception implements ExceptionContext {
     /**
      * {@inheritDoc}
      */
+    @Impure
     public String getFormattedExceptionMessage(String baseMessage) {
         return exceptionContext.getFormattedExceptionMessage(baseMessage);
     }

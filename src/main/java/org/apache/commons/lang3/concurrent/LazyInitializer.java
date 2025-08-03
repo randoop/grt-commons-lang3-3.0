@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.concurrent;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * <p>
@@ -88,6 +90,7 @@ public abstract class LazyInitializer<T> implements ConcurrentInitializer<T> {
      * @throws ConcurrentException if an error occurred during initialization of
      * the object
      */
+    @Impure
     public T get() throws ConcurrentException {
         // use a temporary variable to reduce the number of reads of the
         // volatile field
@@ -115,5 +118,6 @@ public abstract class LazyInitializer<T> implements ConcurrentInitializer<T> {
      * @return the managed data object
      * @throws ConcurrentException if an error occurs during object creation
      */
+    @Pure
     protected abstract T initialize() throws ConcurrentException;
 }

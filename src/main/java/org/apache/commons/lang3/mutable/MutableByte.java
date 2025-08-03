@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.mutable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A mutable <code>byte</code> wrapper.
@@ -38,6 +41,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
     /**
      * Constructs a new MutableByte with the default value of zero.
      */
+    @Impure
     public MutableByte() {
         super();
     }
@@ -47,6 +51,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * 
      * @param value  the initial value to store
      */
+    @Impure
     public MutableByte(byte value) {
         super();
         this.value = value;
@@ -58,6 +63,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @param value  the initial value to store, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public MutableByte(Number value) {
         super();
         this.value = value.byteValue();
@@ -70,6 +76,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @throws NumberFormatException if the string cannot be parsed into a byte
      * @since 2.5
      */
+    @Impure
     public MutableByte(String value) throws NumberFormatException {
         super();
         this.value = Byte.parseByte(value);
@@ -81,6 +88,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * 
      * @return the value as a Byte, never null
      */
+    @Pure
     public Byte getValue() {
         return Byte.valueOf(this.value);
     }
@@ -90,6 +98,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * 
      * @param value  the value to set
      */
+    @Impure
     public void setValue(byte value) {
         this.value = value;
     }
@@ -100,6 +109,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @param value  the value to set, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public void setValue(Number value) {
         this.value = value.byteValue();
     }
@@ -110,6 +120,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void increment() {
         value++;
     }
@@ -119,6 +130,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void decrement() {
         value--;
     }
@@ -130,6 +142,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @param operand  the value to add, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(byte operand) {
         this.value += operand;
     }
@@ -141,6 +154,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(Number operand) {
         this.value += operand.byteValue();
     }
@@ -151,6 +165,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @param operand  the value to subtract, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(byte operand) {
         this.value -= operand;
     }
@@ -162,6 +177,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(Number operand) {
         this.value -= operand.byteValue();
     }
@@ -173,6 +189,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @return the numeric value represented by this object after conversion to type byte.
      */
+    @Pure
     @Override
     public byte byteValue() {
         return value;
@@ -183,6 +200,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @return the numeric value represented by this object after conversion to type int.
      */
+    @Pure
     @Override
     public int intValue() {
         return value;
@@ -193,6 +211,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @return the numeric value represented by this object after conversion to type long.
      */
+    @Pure
     @Override
     public long longValue() {
         return value;
@@ -203,6 +222,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @return the numeric value represented by this object after conversion to type float.
      */
+    @Pure
     @Override
     public float floatValue() {
         return value;
@@ -213,6 +233,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @return the numeric value represented by this object after conversion to type double.
      */
+    @Pure
     @Override
     public double doubleValue() {
         return value;
@@ -224,6 +245,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      *
      * @return a Byte instance containing the value from this mutable
      */
+    @Pure
     public Byte toByte() {
         return Byte.valueOf(byteValue());
     }
@@ -237,6 +259,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @param obj  the object to compare with, null returns false
      * @return <code>true</code> if the objects are the same; <code>false</code> otherwise.
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof MutableByte) {
@@ -250,6 +273,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * 
      * @return a suitable hash code
      */
+    @Pure
     @Override
     public int hashCode() {
         return value;
@@ -262,6 +286,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * @param other  the other mutable to compare to, not null
      * @return negative if this is less, zero if equal, positive if greater
      */
+    @Pure
     public int compareTo(MutableByte other) {
         byte anotherVal = other.value;
         return value < anotherVal ? -1 : (value == anotherVal ? 0 : 1);
@@ -273,6 +298,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
      * 
      * @return the mutable value as a string
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return String.valueOf(value);

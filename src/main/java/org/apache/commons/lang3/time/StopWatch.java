@@ -16,6 +16,9 @@
  */
 
 package org.apache.commons.lang3.time;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * <p>
@@ -105,6 +108,7 @@ public class StopWatch {
      * Constructor.
      * </p>
      */
+    @SideEffectFree
     public StopWatch() {
         super();
     }
@@ -121,6 +125,7 @@ public class StopWatch {
      * @throws IllegalStateException
      *             if the StopWatch is already running.
      */
+    @Impure
     public void start() {
         if (this.runningState == STATE_STOPPED) {
             throw new IllegalStateException("Stopwatch must be reset before being restarted. ");
@@ -145,6 +150,7 @@ public class StopWatch {
      * @throws IllegalStateException
      *             if the StopWatch is not running.
      */
+    @Impure
     public void stop() {
         if (this.runningState != STATE_RUNNING && this.runningState != STATE_SUSPENDED) {
             throw new IllegalStateException("Stopwatch is not running. ");
@@ -164,6 +170,7 @@ public class StopWatch {
      * This method clears the internal values to allow the object to be reused.
      * </p>
      */
+    @Impure
     public void reset() {
         this.runningState = STATE_UNSTARTED;
         this.splitState = STATE_UNSPLIT;
@@ -182,6 +189,7 @@ public class StopWatch {
      * @throws IllegalStateException
      *             if the StopWatch is not running.
      */
+    @Impure
     public void split() {
         if (this.runningState != STATE_RUNNING) {
             throw new IllegalStateException("Stopwatch is not running. ");
@@ -203,6 +211,7 @@ public class StopWatch {
      * @throws IllegalStateException
      *             if the StopWatch has not been split.
      */
+    @Impure
     public void unsplit() {
         if (this.splitState != STATE_SPLIT) {
             throw new IllegalStateException("Stopwatch has not been split. ");
@@ -223,6 +232,7 @@ public class StopWatch {
      * @throws IllegalStateException
      *             if the StopWatch is not currently running.
      */
+    @Impure
     public void suspend() {
         if (this.runningState != STATE_RUNNING) {
             throw new IllegalStateException("Stopwatch must be running to suspend. ");
@@ -244,6 +254,7 @@ public class StopWatch {
      * @throws IllegalStateException
      *             if the StopWatch has not been suspended.
      */
+    @Impure
     public void resume() {
         if (this.runningState != STATE_SUSPENDED) {
             throw new IllegalStateException("Stopwatch must be suspended to resume. ");
@@ -264,6 +275,7 @@ public class StopWatch {
      * 
      * @return the time in milliseconds
      */
+    @Impure
     public long getTime() {
         return getNanoTime() / NANO_2_MILLIS;
     }
@@ -280,6 +292,7 @@ public class StopWatch {
      * @return the time in nanoseconds
      * @since 3.0
      */
+    @Impure
     public long getNanoTime() {
         if (this.runningState == STATE_STOPPED || this.runningState == STATE_SUSPENDED) {
             return this.stopTime - this.startTime;
@@ -306,6 +319,8 @@ public class StopWatch {
      *             if the StopWatch has not yet been split.
      * @since 2.1
      */
+    @Pure
+    @Impure
     public long getSplitTime() {
         return getSplitNanoTime() / NANO_2_MILLIS;
     }
@@ -324,6 +339,7 @@ public class StopWatch {
      *             if the StopWatch has not yet been split.
      * @since 3.0
      */
+    @Pure
     public long getSplitNanoTime() {
         if (this.splitState != STATE_SPLIT) {
             throw new IllegalStateException("Stopwatch must be split to get the split time. ");
@@ -339,6 +355,7 @@ public class StopWatch {
      *             if this StopWatch has not been started
      * @since 2.4
      */
+    @Pure
     public long getStartTime() {
         if (this.runningState == STATE_UNSTARTED) {
             throw new IllegalStateException("Stopwatch has not been started");
@@ -358,6 +375,7 @@ public class StopWatch {
      * 
      * @return the time as a String
      */
+    @Impure
     @Override
     public String toString() {
         return DurationFormatUtils.formatDurationHMS(getTime());
@@ -375,6 +393,7 @@ public class StopWatch {
      * @return the split time as a String
      * @since 2.1
      */
+    @Impure
     public String toSplitString() {
         return DurationFormatUtils.formatDurationHMS(getSplitTime());
     }

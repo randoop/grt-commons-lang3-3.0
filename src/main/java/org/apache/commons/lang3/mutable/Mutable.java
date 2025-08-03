@@ -16,6 +16,7 @@
  */
 
 package org.apache.commons.lang3.mutable;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Provides mutable access to a value.
@@ -36,6 +37,7 @@ public interface Mutable<T> {
      * 
      * @return the stored value
      */
+    @Impure
     T getValue();
 
     /**
@@ -48,6 +50,7 @@ public interface Mutable<T> {
      * @throws ClassCastException
      *             if the type is invalid
      */
+    @Impure
     void setValue(T value);
 
 }

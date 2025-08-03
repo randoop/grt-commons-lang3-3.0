@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.mutable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A mutable <code>short</code> wrapper.
@@ -38,6 +41,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
     /**
      * Constructs a new MutableShort with the default value of zero.
      */
+    @Impure
     public MutableShort() {
         super();
     }
@@ -47,6 +51,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * 
      * @param value  the initial value to store
      */
+    @Impure
     public MutableShort(short value) {
         super();
         this.value = value;
@@ -58,6 +63,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @param value  the initial value to store, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public MutableShort(Number value) {
         super();
         this.value = value.shortValue();
@@ -70,6 +76,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @throws NumberFormatException if the string cannot be parsed into a short
      * @since 2.5
      */
+    @Impure
     public MutableShort(String value) throws NumberFormatException {
         super();
         this.value = Short.parseShort(value);
@@ -81,6 +88,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * 
      * @return the value as a Short, never null
      */
+    @SideEffectFree
     public Short getValue() {
         return new Short(this.value);
     }
@@ -90,6 +98,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * 
      * @param value  the value to set
      */
+    @Impure
     public void setValue(short value) {
         this.value = value;
     }
@@ -100,6 +109,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @param value  the value to set, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public void setValue(Number value) {
         this.value = value.shortValue();
     }
@@ -110,6 +120,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void increment() {
         value++;
     }
@@ -119,6 +130,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void decrement() {
         value--;
     }
@@ -130,6 +142,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @param operand  the value to add, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(short operand) {
         this.value += operand;
     }
@@ -141,6 +154,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(Number operand) {
         this.value += operand.shortValue();
     }
@@ -151,6 +165,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @param operand  the value to subtract, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(short operand) {
         this.value -= operand;
     }
@@ -162,6 +177,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(Number operand) {
         this.value -= operand.shortValue();
     }
@@ -173,6 +189,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @return the numeric value represented by this object after conversion to type short.
      */
+    @Pure
     @Override
     public short shortValue() {
         return value;
@@ -183,6 +200,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @return the numeric value represented by this object after conversion to type int.
      */
+    @Pure
     @Override
     public int intValue() {
         return value;
@@ -193,6 +211,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @return the numeric value represented by this object after conversion to type long.
      */
+    @Pure
     @Override
     public long longValue() {
         return value;
@@ -203,6 +222,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @return the numeric value represented by this object after conversion to type float.
      */
+    @Pure
     @Override
     public float floatValue() {
         return value;
@@ -213,6 +233,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @return the numeric value represented by this object after conversion to type double.
      */
+    @Pure
     @Override
     public double doubleValue() {
         return value;
@@ -224,6 +245,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      *
      * @return a Short instance containing the value from this mutable, never null
      */
+    @SideEffectFree
     public Short toShort() {
         return Short.valueOf(shortValue());
     }
@@ -237,6 +259,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @param obj  the object to compare with, null returns false
      * @return <code>true</code> if the objects are the same; <code>false</code> otherwise.
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof MutableShort) {
@@ -250,6 +273,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * 
      * @return a suitable hash code
      */
+    @Pure
     @Override
     public int hashCode() {
         return value;
@@ -262,6 +286,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * @param other  the other mutable to compare to, not null
      * @return negative if this is less, zero if equal, positive if greater
      */
+    @Pure
     public int compareTo(MutableShort other) {
         short anotherVal = other.value;
         return value < anotherVal ? -1 : (value == anotherVal ? 0 : 1);
@@ -273,6 +298,7 @@ public class MutableShort extends Number implements Comparable<MutableShort>, Mu
      * 
      * @return the mutable value as a string
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return String.valueOf(value);

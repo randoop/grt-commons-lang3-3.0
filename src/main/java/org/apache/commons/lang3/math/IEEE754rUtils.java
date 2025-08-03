@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.math;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * <p>Provides IEEE-754r variants of NumberUtils methods. </p>
@@ -34,6 +36,8 @@ public class IEEE754rUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
+    @Impure
     public static double min(double[] array) {
         // Validates input
         if (array == null) {
@@ -59,6 +63,8 @@ public class IEEE754rUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
+    @Impure
     public static float min(float[] array) {
         // Validates input
         if (array == null) {
@@ -86,6 +92,8 @@ public class IEEE754rUtils {
      * @param c  value 3
      * @return  the smallest of the values
      */
+    @Pure
+    @Impure
     public static double min(double a, double b, double c) {
         return min(min(a, b), c);
     }
@@ -99,6 +107,7 @@ public class IEEE754rUtils {
      * @param b  value 2
      * @return  the smallest of the values
      */
+    @Pure
     public static double min(double a, double b) {
         if(Double.isNaN(a)) {
             return b;
@@ -120,6 +129,8 @@ public class IEEE754rUtils {
      * @param c  value 3
      * @return  the smallest of the values
      */
+    @Pure
+    @Impure
     public static float min(float a, float b, float c) {
         return min(min(a, b), c);
     }
@@ -133,6 +144,7 @@ public class IEEE754rUtils {
      * @param b  value 2
      * @return  the smallest of the values
      */
+    @Pure
     public static float min(float a, float b) {
         if(Float.isNaN(a)) {
             return b;
@@ -152,6 +164,8 @@ public class IEEE754rUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
+    @Impure
     public static double max(double[] array) {
         // Validates input
         if (array== null) {
@@ -177,6 +191,8 @@ public class IEEE754rUtils {
      * @throws IllegalArgumentException if <code>array</code> is <code>null</code>
      * @throws IllegalArgumentException if <code>array</code> is empty
      */
+    @Pure
+    @Impure
     public static float max(float[] array) {
         // Validates input
         if (array == null) {
@@ -204,6 +220,8 @@ public class IEEE754rUtils {
      * @param c  value 3
      * @return  the largest of the values
      */
+    @Pure
+    @Impure
     public static double max(double a, double b, double c) {
         return max(max(a, b), c);
     }
@@ -217,6 +235,7 @@ public class IEEE754rUtils {
      * @param b  value 2
      * @return  the largest of the values
      */
+    @Pure
     public static double max(double a, double b) {
         if(Double.isNaN(a)) {
             return b;
@@ -238,6 +257,8 @@ public class IEEE754rUtils {
      * @param c  value 3
      * @return  the largest of the values
      */
+    @Pure
+    @Impure
     public static float max(float a, float b, float c) {
         return max(max(a, b), c);
     }
@@ -251,6 +272,7 @@ public class IEEE754rUtils {
      * @param b  value 2
      * @return  the largest of the values
      */
+    @Pure
     public static float max(float a, float b) {
         if(Float.isNaN(a)) {
             return b;

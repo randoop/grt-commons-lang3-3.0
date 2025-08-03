@@ -15,6 +15,9 @@
  * limitations under the License.
  */
 package org.apache.commons.lang3.mutable;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * A mutable <code>float</code> wrapper.
@@ -38,6 +41,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
     /**
      * Constructs a new MutableFloat with the default value of zero.
      */
+    @Impure
     public MutableFloat() {
         super();
     }
@@ -47,6 +51,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * 
      * @param value  the initial value to store
      */
+    @Impure
     public MutableFloat(float value) {
         super();
         this.value = value;
@@ -58,6 +63,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @param value  the initial value to store, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public MutableFloat(Number value) {
         super();
         this.value = value.floatValue();
@@ -70,6 +76,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @throws NumberFormatException if the string cannot be parsed into a float
      * @since 2.5
      */
+    @Impure
     public MutableFloat(String value) throws NumberFormatException {
         super();
         this.value = Float.parseFloat(value);
@@ -81,6 +88,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * 
      * @return the value as a Float, never null
      */
+    @Impure
     public Float getValue() {
         return new Float(this.value);
     }
@@ -90,6 +98,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * 
      * @param value  the value to set
      */
+    @Impure
     public void setValue(float value) {
         this.value = value;
     }
@@ -100,6 +109,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @param value  the value to set, not null
      * @throws NullPointerException if the object is null
      */
+    @Impure
     public void setValue(Number value) {
         this.value = value.floatValue();
     }
@@ -110,6 +120,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * 
      * @return true if NaN
      */
+    @Pure
     public boolean isNaN() {
         return Float.isNaN(value);
     }
@@ -119,6 +130,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * 
      * @return true if infinite
      */
+    @Pure
     public boolean isInfinite() {
         return Float.isInfinite(value);
     }
@@ -129,6 +141,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void increment() {
         value++;
     }
@@ -138,6 +151,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      *
      * @since Commons Lang 2.2
      */
+    @Impure
     public void decrement() {
         value--;
     }
@@ -149,6 +163,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @param operand  the value to add, not null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(float operand) {
         this.value += operand;
     }
@@ -160,6 +175,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void add(Number operand) {
         this.value += operand.floatValue();
     }
@@ -170,6 +186,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @param operand  the value to subtract
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(float operand) {
         this.value -= operand;
     }
@@ -181,6 +198,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @throws NullPointerException if the object is null
      * @since Commons Lang 2.2
      */
+    @Impure
     public void subtract(Number operand) {
         this.value -= operand.floatValue();
     }
@@ -192,6 +210,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      *
      * @return the numeric value represented by this object after conversion to type int.
      */
+    @Pure
     @Override
     public int intValue() {
         return (int) value;
@@ -202,6 +221,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      *
      * @return the numeric value represented by this object after conversion to type long.
      */
+    @Pure
     @Override
     public long longValue() {
         return (long) value;
@@ -212,6 +232,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      *
      * @return the numeric value represented by this object after conversion to type float.
      */
+    @Pure
     @Override
     public float floatValue() {
         return value;
@@ -222,6 +243,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      *
      * @return the numeric value represented by this object after conversion to type double.
      */
+    @Pure
     @Override
     public double doubleValue() {
         return value;
@@ -233,6 +255,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      *
      * @return a Float instance containing the value from this mutable, never null
      */
+    @SideEffectFree
     public Float toFloat() {
         return Float.valueOf(floatValue());
     }
@@ -269,6 +292,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @return <code>true</code> if the objects are the same; <code>false</code> otherwise.
      * @see java.lang.Float#floatToIntBits(float)
      */
+    @Pure
     @Override
     public boolean equals(Object obj) {
         return (obj instanceof MutableFloat)
@@ -280,6 +304,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * 
      * @return a suitable hash code
      */
+    @Pure
     @Override
     public int hashCode() {
         return Float.floatToIntBits(value);
@@ -292,6 +317,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * @param other  the other mutable to compare to, not null
      * @return negative if this is less, zero if equal, positive if greater
      */
+    @Pure
     public int compareTo(MutableFloat other) {
         float anotherVal = other.value;
         return Float.compare(value, anotherVal);
@@ -303,6 +329,7 @@ public class MutableFloat extends Number implements Comparable<MutableFloat>, Mu
      * 
      * @return the mutable value as a string
      */
+    @SideEffectFree
     @Override
     public String toString() {
         return String.valueOf(value);

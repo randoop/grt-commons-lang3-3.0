@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -53,6 +56,7 @@ public class LocaleUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public LocaleUtils() {
       super();
     }
@@ -85,6 +89,7 @@ public class LocaleUtils {
      * @return a Locale, null if null input
      * @throws IllegalArgumentException if the string is an invalid format
      */
+    @Impure
     public static Locale toLocale(String str) {
         if (str == null) {
             return null;
@@ -136,6 +141,7 @@ public class LocaleUtils {
      * @param locale  the locale to start from
      * @return the unmodifiable list of Locale objects, 0 being locale, not null
      */
+    @Impure
     public static List<Locale> localeLookupList(Locale locale) {
         return localeLookupList(locale, locale);
     }
@@ -158,6 +164,7 @@ public class LocaleUtils {
      * @param defaultLocale  the default locale to use if no other is found
      * @return the unmodifiable list of Locale objects, 0 being locale, not null
      */
+    @Impure
     public static List<Locale> localeLookupList(Locale locale, Locale defaultLocale) {
         List<Locale> list = new ArrayList<Locale>(4);
         if (locale != null) {
@@ -185,6 +192,7 @@ public class LocaleUtils {
      *
      * @return the unmodifiable list of available locales
      */
+    @Pure
     public static List<Locale> availableLocaleList() {
         return SyncAvoid.AVAILABLE_LOCALE_LIST;
     }
@@ -199,6 +207,7 @@ public class LocaleUtils {
      *
      * @return the unmodifiable set of available locales
      */
+    @Pure
     public static Set<Locale> availableLocaleSet() {
         return SyncAvoid.AVAILABLE_LOCALE_SET;
     }
@@ -210,6 +219,8 @@ public class LocaleUtils {
      * @param locale the Locale object to check if it is available
      * @return true if the locale is a known locale
      */
+    @Pure
+    @Impure
     public static boolean isAvailableLocale(Locale locale) {
         return availableLocaleList().contains(locale);
     }
@@ -224,6 +235,7 @@ public class LocaleUtils {
      * @param countryCode  the 2 letter country code, null returns empty
      * @return an unmodifiable List of Locale objects, not null
      */
+    @Impure
     public static List<Locale> languagesByCountry(String countryCode) {
         if (countryCode == null) {
             return Collections.emptyList();
@@ -256,6 +268,7 @@ public class LocaleUtils {
      * @param languageCode  the 2 letter language code, null returns empty
      * @return an unmodifiable List of Locale objects, not null
      */
+    @Impure
     public static List<Locale> countriesByLanguage(String languageCode) {
         if (languageCode == null) {
             return Collections.emptyList();

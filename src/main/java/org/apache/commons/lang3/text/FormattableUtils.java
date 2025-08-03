@@ -16,6 +16,8 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import static java.util.FormattableFlags.LEFT_JUSTIFY;
 
 import java.util.Formattable;
@@ -50,6 +52,7 @@ public class FormattableUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public FormattableUtils() {
         super();
     }
@@ -62,6 +65,7 @@ public class FormattableUtils {
      * @param formattable  the instance to convert to a string, not null
      * @return the resulting string, not null
      */
+    @SideEffectFree
     public static String toString(Formattable formattable) {
         return String.format(SIMPLEST_FORMAT, formattable);
     }
@@ -78,6 +82,7 @@ public class FormattableUtils {
      * @param precision  the precision of the output, see {@code Formattable}
      * @return the {@code formatter} instance, not null
      */
+    @Impure
     public static Formatter append(CharSequence seq, Formatter formatter, int flags, int width,
             int precision) {
         return append(seq, formatter, flags, width, precision, ' ', null);
@@ -95,6 +100,7 @@ public class FormattableUtils {
      * @param padChar  the pad character to use
      * @return the {@code formatter} instance, not null
      */
+    @Impure
     public static Formatter append(CharSequence seq, Formatter formatter, int flags, int width,
             int precision, char padChar) {
         return append(seq, formatter, flags, width, precision, padChar, null);
@@ -113,6 +119,7 @@ public class FormattableUtils {
      *  empty causes a hard truncation
      * @return the {@code formatter} instance, not null
      */
+    @Impure
     public static Formatter append(CharSequence seq, Formatter formatter, int flags, int width,
             int precision, CharSequence ellipsis) {
         return append(seq, formatter, flags, width, precision, ' ', ellipsis);
@@ -131,6 +138,7 @@ public class FormattableUtils {
      *  empty causes a hard truncation
      * @return the {@code formatter} instance, not null
      */
+    @Impure
     public static Formatter append(CharSequence seq, Formatter formatter, int flags, int width,
             int precision, char padChar, CharSequence ellipsis) {
         Validate.isTrue(ellipsis == null || precision < 0 || ellipsis.length() <= precision,

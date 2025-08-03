@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.text;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -134,6 +137,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * 
      * @return a clone of <code>CSV_TOKENIZER_PROTOTYPE</code>.
      */
+    @SideEffectFree
     private static StrTokenizer getCSVClone() {
         return (StrTokenizer) CSV_TOKENIZER_PROTOTYPE.clone();
     }
@@ -147,6 +151,8 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * You must call a "reset" method to set the string which you want to parse.
      * @return a new tokenizer instance which parses Comma Separated Value strings
      */
+    @SideEffectFree
+    @Impure
     public static StrTokenizer getCSVInstance() {
         return getCSVClone();
     }
@@ -160,6 +166,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the text to parse
      * @return a new tokenizer instance which parses Comma Separated Value strings
      */
+    @Impure
     public static StrTokenizer getCSVInstance(String input) {
         StrTokenizer tok = getCSVClone();
         tok.reset(input);
@@ -175,6 +182,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the text to parse
      * @return a new tokenizer instance which parses Comma Separated Value strings
      */
+    @Impure
     public static StrTokenizer getCSVInstance(char[] input) {
         StrTokenizer tok = getCSVClone();
         tok.reset(input);
@@ -186,6 +194,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * 
      * @return a clone of <code>TSV_TOKENIZER_PROTOTYPE</code>.
      */
+    @SideEffectFree
     private static StrTokenizer getTSVClone() {
         return (StrTokenizer) TSV_TOKENIZER_PROTOTYPE.clone();
     }
@@ -199,6 +208,8 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * You must call a "reset" method to set the string which you want to parse.
      * @return a new tokenizer instance which parses Tab Separated Value strings.
      */
+    @SideEffectFree
+    @Impure
     public static StrTokenizer getTSVInstance() {
         return getTSVClone();
     }
@@ -210,6 +221,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string to parse
      * @return a new tokenizer instance which parses Tab Separated Value strings.
      */
+    @Impure
     public static StrTokenizer getTSVInstance(String input) {
         StrTokenizer tok = getTSVClone();
         tok.reset(input);
@@ -223,6 +235,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string to parse
      * @return a new tokenizer instance which parses Tab Separated Value strings.
      */
+    @Impure
     public static StrTokenizer getTSVInstance(char[] input) {
         StrTokenizer tok = getTSVClone();
         tok.reset(input);
@@ -236,6 +249,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * <p>
      * This constructor is normally used with {@link #reset(String)}.
      */
+    @SideEffectFree
     public StrTokenizer() {
         super();
         this.chars = null;
@@ -247,6 +261,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @param input  the string which is to be parsed
      */
+    @SideEffectFree
     public StrTokenizer(String input) {
         super();
         if (input != null) {
@@ -262,6 +277,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string which is to be parsed
      * @param delim  the field delimiter character
      */
+    @Impure
     public StrTokenizer(String input, char delim) {
         this(input);
         setDelimiterChar(delim);
@@ -273,6 +289,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string which is to be parsed
      * @param delim  the field delimiter string
      */
+    @Impure
     public StrTokenizer(String input, String delim) {
         this(input);
         setDelimiterString(delim);
@@ -284,6 +301,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string which is to be parsed
      * @param delim  the field delimiter matcher
      */
+    @Impure
     public StrTokenizer(String input, StrMatcher delim) {
         this(input);
         setDelimiterMatcher(delim);
@@ -297,6 +315,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param delim  the field delimiter character
      * @param quote  the field quoted string character
      */
+    @Impure
     public StrTokenizer(String input, char delim, char quote) {
         this(input, delim);
         setQuoteChar(quote);
@@ -310,6 +329,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param delim  the field delimiter matcher
      * @param quote  the field quoted string matcher
      */
+    @Impure
     public StrTokenizer(String input, StrMatcher delim, StrMatcher quote) {
         this(input, delim);
         setQuoteMatcher(quote);
@@ -321,6 +341,8 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @param input  the string which is to be parsed, not cloned
      */
+    @SideEffectFree
+    @Impure
     public StrTokenizer(char[] input) {
         super();
         this.chars = ArrayUtils.clone(input);
@@ -332,6 +354,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string which is to be parsed, not cloned
      * @param delim the field delimiter character
      */
+    @Impure
     public StrTokenizer(char[] input, char delim) {
         this(input);
         setDelimiterChar(delim);
@@ -343,6 +366,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string which is to be parsed, not cloned
      * @param delim the field delimiter string
      */
+    @Impure
     public StrTokenizer(char[] input, String delim) {
         this(input);
         setDelimiterString(delim);
@@ -354,6 +378,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the string which is to be parsed, not cloned
      * @param delim  the field delimiter matcher
      */
+    @Impure
     public StrTokenizer(char[] input, StrMatcher delim) {
         this(input);
         setDelimiterMatcher(delim);
@@ -367,6 +392,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param delim  the field delimiter character
      * @param quote  the field quoted string character
      */
+    @Impure
     public StrTokenizer(char[] input, char delim, char quote) {
         this(input, delim);
         setQuoteChar(quote);
@@ -380,6 +406,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param delim  the field delimiter character
      * @param quote  the field quoted string character
      */
+    @Impure
     public StrTokenizer(char[] input, StrMatcher delim, StrMatcher quote) {
         this(input, delim);
         setQuoteMatcher(quote);
@@ -392,6 +419,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the number of matched tokens
      */
+    @Impure
     public int size() {
         checkTokenized();
         return tokens.length;
@@ -404,6 +432,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the next sequential token, or null when no more tokens are found
      */
+    @Impure
     public String nextToken() {
         if (hasNext()) {
             return tokens[tokenPos++];
@@ -416,6 +445,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the previous sequential token, or null when no more tokens are found
      */
+    @Impure
     public String previousToken() {
         if (hasPrevious()) {
             return tokens[--tokenPos];
@@ -428,6 +458,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the tokens as a String array
      */
+    @Impure
     public String[] getTokenArray() {
         checkTokenized();
         return tokens.clone();
@@ -438,6 +469,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the tokens as a String array
      */
+    @Impure
     public List<String> getTokenList() {
         checkTokenized();
         List<String> list = new ArrayList<String>(tokens.length);
@@ -454,6 +486,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer reset() {
         tokenPos = 0;
         tokens = null;
@@ -468,6 +501,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the new string to tokenize, null sets no text to parse
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer reset(String input) {
         reset();
         if (input != null) {
@@ -486,6 +520,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param input  the new character array to tokenize, not cloned, null sets no text to parse
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer reset(char[] input) {
         reset();
         this.chars = ArrayUtils.clone(input);
@@ -499,6 +534,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return true if there are more tokens
      */
+    @Impure
     public boolean hasNext() {
         checkTokenized();
         return tokenPos < tokens.length;
@@ -510,6 +546,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @return the next String token
      * @throws NoSuchElementException if there are no more elements
      */
+    @Impure
     public String next() {
         if (hasNext()) {
             return tokens[tokenPos++];
@@ -522,6 +559,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the next token index
      */
+    @Pure
     public int nextIndex() {
         return tokenPos;
     }
@@ -531,6 +569,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return true if there are previous tokens
      */
+    @Impure
     public boolean hasPrevious() {
         checkTokenized();
         return tokenPos > 0;
@@ -541,6 +580,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the previous token
      */
+    @Impure
     public String previous() {
         if (hasPrevious()) {
             return tokens[--tokenPos];
@@ -553,6 +593,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the previous token index
      */
+    @Pure
     public int previousIndex() {
         return tokenPos - 1;
     }
@@ -562,6 +603,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @throws UnsupportedOperationException always
      */
+    @SideEffectFree
     public void remove() {
         throw new UnsupportedOperationException("remove() is unsupported");
     }
@@ -571,6 +613,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param obj this parameter ignored.
      * @throws UnsupportedOperationException always
      */
+    @SideEffectFree
     public void set(String obj) {
         throw new UnsupportedOperationException("set() is unsupported");
     }
@@ -580,6 +623,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param obj this parameter ignored.
      * @throws UnsupportedOperationException always
      */
+    @SideEffectFree
     public void add(String obj) {
         throw new UnsupportedOperationException("add() is unsupported");
     }
@@ -589,6 +633,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
     /**
      * Checks if tokenization has been done, and if not then do it.
      */
+    @Impure
     private void checkTokenized() {
         if (tokens == null) {
             if (chars == null) {
@@ -622,6 +667,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param count  the number of characters to tokenize, must be valid
      * @return the modifiable list of String tokens, unmodifiable if null array or zero count
      */
+    @Impure
     protected List<String> tokenize(char[] chars, int offset, int count) {
         if (chars == null || count == 0) {
             return Collections.emptyList();
@@ -649,6 +695,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param list  the list to add to
      * @param tok  the token to add
      */
+    @Impure
     private void addToken(List<String> list, String tok) {
         if (tok == null || tok.length() == 0) {
             if (isIgnoreEmptyTokens()) {
@@ -672,6 +719,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @return the starting position of the next field (the character
      *  immediately after the delimiter), or -1 if end of string found
      */
+    @Impure
     private int readNextToken(char[] chars, int start, int len, StrBuilder workArea, List<String> tokens) {
         // skip all leading whitespace, unless it is the
         // field delimiter or the quote character
@@ -722,6 +770,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *  immediately after the delimiter, or if end of string found,
      *  then the length of string
      */
+    @Impure
     private int readWithQuotes(char[] chars, int start, int len, StrBuilder workArea, 
                                List<String> tokens, int quoteStart, int quoteLen) {
         // Loop until we've found the end of the quoted
@@ -820,6 +869,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param quoteLen  the length of the matched quote, 0 if no quoting
      * @return true if a quote is matched
      */
+    @Pure
     private boolean isQuote(char[] chars, int pos, int len, int quoteStart, int quoteLen) {
         for (int i = 0; i < quoteLen; i++) {
             if ((pos + i) >= len || chars[pos + i] != chars[quoteStart + i]) {
@@ -836,6 +886,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the delimiter matcher in use
      */
+    @Pure
     public StrMatcher getDelimiterMatcher() {
         return this.delimMatcher;
     }
@@ -848,6 +899,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param delim  the delimiter matcher to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setDelimiterMatcher(StrMatcher delim) {
         if (delim == null) {
             this.delimMatcher = StrMatcher.noneMatcher();
@@ -863,6 +915,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param delim  the delimiter character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setDelimiterChar(char delim) {
         return setDelimiterMatcher(StrMatcher.charMatcher(delim));
     }
@@ -873,6 +926,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param delim  the delimiter string to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setDelimiterString(String delim) {
         return setDelimiterMatcher(StrMatcher.stringMatcher(delim));
     }
@@ -888,6 +942,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the quote matcher in use
      */
+    @Pure
     public StrMatcher getQuoteMatcher() {
         return quoteMatcher;
     }
@@ -901,6 +956,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param quote  the quote matcher to use, null ignored
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setQuoteMatcher(StrMatcher quote) {
         if (quote != null) {
             this.quoteMatcher = quote;
@@ -917,6 +973,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param quote  the quote character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setQuoteChar(char quote) {
         return setQuoteMatcher(StrMatcher.charMatcher(quote));
     }
@@ -932,6 +989,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the ignored matcher in use
      */
+    @Pure
     public StrMatcher getIgnoredMatcher() {
         return ignoredMatcher;
     }
@@ -945,6 +1003,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param ignored  the ignored matcher to use, null ignored
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setIgnoredMatcher(StrMatcher ignored) {
         if (ignored != null) {
             this.ignoredMatcher = ignored;
@@ -961,6 +1020,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param ignored  the ignored character to use
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setIgnoredChar(char ignored) {
         return setIgnoredMatcher(StrMatcher.charMatcher(ignored));
     }
@@ -976,6 +1036,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the trimmer matcher in use
      */
+    @Pure
     public StrMatcher getTrimmerMatcher() {
         return trimmerMatcher;
     }
@@ -989,6 +1050,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param trimmer  the trimmer matcher to use, null ignored
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setTrimmerMatcher(StrMatcher trimmer) {
         if (trimmer != null) {
             this.trimmerMatcher = trimmer;
@@ -1003,6 +1065,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return true if empty tokens are returned as null
      */
+    @Pure
     public boolean isEmptyTokenAsNull() {
         return this.emptyAsNull;
     }
@@ -1014,6 +1077,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param emptyAsNull  whether empty tokens are returned as null
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setEmptyTokenAsNull(boolean emptyAsNull) {
         this.emptyAsNull = emptyAsNull;
         return this;
@@ -1026,6 +1090,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return true if empty tokens are not returned
      */
+    @Pure
     public boolean isIgnoreEmptyTokens() {
         return ignoreEmptyTokens;
     }
@@ -1037,6 +1102,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @param ignoreEmptyTokens  whether empty tokens are not returned
      * @return this, to enable chaining
      */
+    @Impure
     public StrTokenizer setIgnoreEmptyTokens(boolean ignoreEmptyTokens) {
         this.ignoreEmptyTokens = ignoreEmptyTokens;
         return this;
@@ -1048,6 +1114,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the string content being parsed
      */
+    @Impure
     public String getContent() {
         if (chars == null) {
             return null;
@@ -1063,6 +1130,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * 
      * @return a new instance of this Tokenizer which has been reset.
      */
+    @Impure
     @Override
     public Object clone() {
         try {
@@ -1079,6 +1147,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      * @return a new instance of this Tokenizer which has been reset.
      * @throws CloneNotSupportedException if there is a problem cloning
      */
+    @Impure
     Object cloneReset() throws CloneNotSupportedException {
         // this method exists to enable 100% test coverage
         StrTokenizer cloned = (StrTokenizer) super.clone();
@@ -1095,6 +1164,7 @@ public class StrTokenizer implements ListIterator<String>, Cloneable {
      *
      * @return the string content being parsed
      */
+    @Impure
     @Override
     public String toString() {
         if (tokens == null) {

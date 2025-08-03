@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.concurrent;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.apache.commons.lang3.ObjectUtils;
 
 /**
@@ -54,6 +57,7 @@ public class ConstantInitializer<T> implements ConcurrentInitializer<T> {
      *
      * @param obj the object to be managed by this initializer
      */
+    @SideEffectFree
     public ConstantInitializer(T obj) {
         object = obj;
     }
@@ -65,6 +69,7 @@ public class ConstantInitializer<T> implements ConcurrentInitializer<T> {
      *
      * @return the object managed by this initializer
      */
+    @Pure
     public final T getObject() {
         return object;
     }
@@ -76,6 +81,8 @@ public class ConstantInitializer<T> implements ConcurrentInitializer<T> {
      * @return the object managed by this initializer
      * @throws ConcurrentException if an error occurs
      */
+    @Pure
+    @Impure
     public T get() throws ConcurrentException {
         return getObject();
     }
@@ -86,6 +93,8 @@ public class ConstantInitializer<T> implements ConcurrentInitializer<T> {
      *
      * @return a hash code for this object
      */
+    @Pure
+    @Impure
     @Override
     public int hashCode() {
         return (getObject() != null) ? getObject().hashCode() : 0;
@@ -100,6 +109,8 @@ public class ConstantInitializer<T> implements ConcurrentInitializer<T> {
      * @param obj the object to compare to
      * @return a flag whether the objects are equal
      */
+    @Pure
+    @Impure
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -120,6 +131,8 @@ public class ConstantInitializer<T> implements ConcurrentInitializer<T> {
      *
      * @return a string for this object
      */
+    @SideEffectFree
+    @Impure
     @Override
     public String toString() {
         return String.format(FMT_TO_STRING, Integer.valueOf(System.identityHashCode(this)),

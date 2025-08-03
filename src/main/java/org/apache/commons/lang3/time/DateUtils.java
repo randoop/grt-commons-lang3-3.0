@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3.time;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.text.ParseException;
 import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
@@ -132,6 +135,7 @@ public class DateUtils {
      * <p>This constructor is public to permit tools that require a JavaBean
      * instance to operate.</p>
      */
+    @SideEffectFree
     public DateUtils() {
         super();
     }
@@ -150,6 +154,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if either date is <code>null</code>
      * @since 2.1
      */
+    @Impure
     public static boolean isSameDay(Date date1, Date date2) {
         if (date1 == null || date2 == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -174,6 +179,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if either calendar is <code>null</code>
      * @since 2.1
      */
+    @Pure
     public static boolean isSameDay(Calendar cal1, Calendar cal2) {
         if (cal1 == null || cal2 == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -195,6 +201,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if either date is <code>null</code>
      * @since 2.1
      */
+    @Impure
     public static boolean isSameInstant(Date date1, Date date2) {
         if (date1 == null || date2 == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -213,6 +220,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if either date is <code>null</code>
      * @since 2.1
      */
+    @Impure
     public static boolean isSameInstant(Calendar cal1, Calendar cal2) {
         if (cal1 == null || cal2 == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -233,6 +241,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if either date is <code>null</code>
      * @since 2.1
      */
+    @Pure
     public static boolean isSameLocalTime(Calendar cal1, Calendar cal2) {
         if (cal1 == null || cal2 == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -262,6 +271,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date string or pattern array is null
      * @throws ParseException if none of the date patterns were suitable (or there were none)
      */
+    @Impure
     public static Date parseDate(String str, String... parsePatterns) throws ParseException {
         return parseDateWithLeniency(str, parsePatterns, true);
     }
@@ -282,6 +292,7 @@ public class DateUtils {
      * @throws ParseException if none of the date patterns were suitable
      * @since 2.5
      */
+    @Impure
     public static Date parseDateStrictly(String str, String... parsePatterns) throws ParseException {
         return parseDateWithLeniency(str, parsePatterns, false);
     }
@@ -301,6 +312,7 @@ public class DateUtils {
      * @throws ParseException if none of the date patterns were suitable
      * @see java.util.Calender#isLenient()
      */
+    @Impure
     private static Date parseDateWithLeniency(
             String str, String[] parsePatterns, boolean lenient) throws ParseException {
         if (str == null || parsePatterns == null) {
@@ -346,6 +358,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addYears(Date date, int amount) {
         return add(date, Calendar.YEAR, amount);
     }
@@ -360,6 +373,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addMonths(Date date, int amount) {
         return add(date, Calendar.MONTH, amount);
     }
@@ -374,6 +388,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addWeeks(Date date, int amount) {
         return add(date, Calendar.WEEK_OF_YEAR, amount);
     }
@@ -388,6 +403,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addDays(Date date, int amount) {
         return add(date, Calendar.DAY_OF_MONTH, amount);
     }
@@ -402,6 +418,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addHours(Date date, int amount) {
         return add(date, Calendar.HOUR_OF_DAY, amount);
     }
@@ -416,6 +433,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addMinutes(Date date, int amount) {
         return add(date, Calendar.MINUTE, amount);
     }
@@ -430,6 +448,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addSeconds(Date date, int amount) {
         return add(date, Calendar.SECOND, amount);
     }
@@ -444,6 +463,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     public static Date addMilliseconds(Date date, int amount) {
         return add(date, Calendar.MILLISECOND, amount);
     }
@@ -459,6 +479,7 @@ public class DateUtils {
      * @return the new {@code Date} with the amount added
      * @throws IllegalArgumentException if the date is null
      */
+    @Impure
     private static Date add(Date date, int calendarField, int amount) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -480,6 +501,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     public static Date setYears(Date date, int amount) {
         return set(date, Calendar.YEAR, amount);
     }
@@ -495,6 +517,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     public static Date setMonths(Date date, int amount) {
         return set(date, Calendar.MONTH, amount);
     }
@@ -510,6 +533,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     public static Date setDays(Date date, int amount) {
         return set(date, Calendar.DAY_OF_MONTH, amount);
     }
@@ -526,6 +550,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     public static Date setHours(Date date, int amount) {
         return set(date, Calendar.HOUR_OF_DAY, amount);
     }
@@ -541,6 +566,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     public static Date setMinutes(Date date, int amount) {
         return set(date, Calendar.MINUTE, amount);
     }
@@ -556,6 +582,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     public static Date setSeconds(Date date, int amount) {
         return set(date, Calendar.SECOND, amount);
     }
@@ -571,6 +598,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     public static Date setMilliseconds(Date date, int amount) {
         return set(date, Calendar.MILLISECOND, amount);
     } 
@@ -588,6 +616,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is null
      * @since 2.4
      */
+    @Impure
     private static Date set(Date date, int calendarField, int amount) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -609,6 +638,7 @@ public class DateUtils {
      * @throws NullPointerException if null is passed in
      * @since 3.0
      */
+    @Impure
     public static Calendar toCalendar(Date date) {
         Calendar c = Calendar.getInstance();
         c.setTime(date);
@@ -642,6 +672,7 @@ public class DateUtils {
      * @return the different rounded date, not null
      * @throws ArithmeticException if the year is over 280 million
      */
+    @Impure
     public static Date round(Date date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -679,6 +710,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is <code>null</code>
      * @throws ArithmeticException if the year is over 280 million
      */
+    @Impure
     public static Calendar round(Calendar date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -716,6 +748,7 @@ public class DateUtils {
      * @throws ClassCastException if the object type is not a {@code Date} or {@code Calendar}
      * @throws ArithmeticException if the year is over 280 million
      */
+    @Impure
     public static Date round(Object date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -745,6 +778,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is <code>null</code>
      * @throws ArithmeticException if the year is over 280 million
      */
+    @Impure
     public static Date truncate(Date date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -770,6 +804,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is <code>null</code>
      * @throws ArithmeticException if the year is over 280 million
      */
+    @Impure
     public static Calendar truncate(Calendar date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -795,6 +830,7 @@ public class DateUtils {
      * @throws ClassCastException if the object type is not a {@code Date} or {@code Calendar}
      * @throws ArithmeticException if the year is over 280 million
      */
+    @Impure
     public static Date truncate(Object date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -825,6 +861,7 @@ public class DateUtils {
      * @throws ArithmeticException if the year is over 280 million
      * @since 2.5
      */
+    @Impure
     public static Date ceiling(Date date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -851,6 +888,7 @@ public class DateUtils {
      * @throws ArithmeticException if the year is over 280 million
      * @since 2.5
      */
+    @Impure
     public static Calendar ceiling(Calendar date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -877,6 +915,7 @@ public class DateUtils {
      * @throws ArithmeticException if the year is over 280 million
      * @since 2.5
      */
+    @Impure
     public static Date ceiling(Object date, int field) {
         if (date == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -899,6 +938,7 @@ public class DateUtils {
      * @param modType  type to truncate, round or ceiling
      * @throws ArithmeticException if the year is over 280 million
      */
+    @Impure
     private static void modify(Calendar val, int field, int modType) {
         if (val.get(Calendar.YEAR) > 280000000) {
             throw new ArithmeticException("Calendar value too large for accurate calculations");
@@ -1062,6 +1102,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is <code>null</code>
      * @throws IllegalArgumentException if the rangeStyle is invalid
      */
+    @Impure
     public static Iterator<Calendar> iterator(Date focus, int rangeStyle) {
         if (focus == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -1095,6 +1136,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is <code>null</code>
      * @throws IllegalArgumentException if the rangeStyle is invalid
      */
+    @Impure
     public static Iterator<Calendar> iterator(Calendar focus, int rangeStyle) {
         if (focus == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -1183,6 +1225,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if the date is <code>null</code>
      * @throws ClassCastException if the object type is not a {@code Date} or {@code Calendar}
      */
+    @Impure
     public static Iterator<?> iterator(Object focus, int rangeStyle) {
         if (focus == null) {
             throw new IllegalArgumentException("The date must not be null");
@@ -1229,6 +1272,7 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Impure
     public static long getFragmentInMilliseconds(Date date, int fragment) {
         return getFragment(date, fragment, Calendar.MILLISECOND);    
     }
@@ -1269,6 +1313,7 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Impure
     public static long getFragmentInSeconds(Date date, int fragment) {
         return getFragment(date, fragment, Calendar.SECOND);
     }
@@ -1309,6 +1354,7 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Impure
     public static long getFragmentInMinutes(Date date, int fragment) {
         return getFragment(date, fragment, Calendar.MINUTE);
     }
@@ -1349,6 +1395,7 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Impure
     public static long getFragmentInHours(Date date, int fragment) {
         return getFragment(date, fragment, Calendar.HOUR_OF_DAY);
     }
@@ -1389,6 +1436,7 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Impure
     public static long getFragmentInDays(Date date, int fragment) {
         return getFragment(date, fragment, Calendar.DAY_OF_YEAR);
     }
@@ -1429,6 +1477,8 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+  @Pure
+  @Impure
   public static long getFragmentInMilliseconds(Calendar calendar, int fragment) {
     return getFragment(calendar, fragment, Calendar.MILLISECOND);
   }
@@ -1468,6 +1518,8 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Pure
+    @Impure
     public static long getFragmentInSeconds(Calendar calendar, int fragment) {
         return getFragment(calendar, fragment, Calendar.SECOND);
     }
@@ -1508,6 +1560,8 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Pure
+    @Impure
     public static long getFragmentInMinutes(Calendar calendar, int fragment) {
         return getFragment(calendar, fragment, Calendar.MINUTE);
     }
@@ -1548,6 +1602,8 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Pure
+    @Impure
     public static long getFragmentInHours(Calendar calendar, int fragment) {
         return getFragment(calendar, fragment, Calendar.HOUR_OF_DAY);
     }
@@ -1590,6 +1646,8 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Pure
+    @Impure
     public static long getFragmentInDays(Calendar calendar, int fragment) {
         return getFragment(calendar, fragment, Calendar.DAY_OF_YEAR);
     }
@@ -1605,6 +1663,7 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Impure
     private static long getFragment(Date date, int fragment, int unit) {
         if(date == null) {
             throw  new IllegalArgumentException("The date must not be null");
@@ -1625,6 +1684,8 @@ public class DateUtils {
      * fragment is not supported
      * @since 2.4
      */
+    @Pure
+    @Impure
     private static long getFragment(Calendar calendar, int fragment, int unit) {
         if(calendar == null) {
             throw  new IllegalArgumentException("The date must not be null"); 
@@ -1680,6 +1741,7 @@ public class DateUtils {
      * @see #truncatedEquals(Date, Date, int)
      * @since 3.0
      */
+    @Impure
     public static boolean truncatedEquals(Calendar cal1, Calendar cal2, int field) {
         return truncatedCompareTo(cal1, cal2, field) == 0;
     }
@@ -1697,6 +1759,7 @@ public class DateUtils {
      * @see #truncatedEquals(Calendar, Calendar, int)
      * @since 3.0
      */
+    @Impure
     public static boolean truncatedEquals(Date date1, Date date2, int field) {
         return truncatedCompareTo(date1, date2, field) == 0;
     }
@@ -1715,6 +1778,7 @@ public class DateUtils {
      * @see #truncatedCompareTo(Date, Date, int)
      * @since 3.0
      */
+    @Impure
     public static int truncatedCompareTo(Calendar cal1, Calendar cal2, int field) {
         Calendar truncatedCal1 = truncate(cal1, field);
         Calendar truncatedCal2 = truncate(cal2, field);
@@ -1735,6 +1799,7 @@ public class DateUtils {
      * @see #truncatedCompareTo(Date, Date, int)
      * @since 3.0
      */
+    @Impure
     public static int truncatedCompareTo(Date date1, Date date2, int field) {
         Date truncatedDate1 = truncate(date1, field);
         Date truncatedDate2 = truncate(date2, field);
@@ -1750,6 +1815,7 @@ public class DateUtils {
      * @throws IllegalArgumentException if date can't be represented in milliseconds
      * @since 2.4 
      */
+    @Pure
     private static long getMillisPerUnit(int unit) {
         long result = Long.MAX_VALUE;
         switch (unit) {
@@ -1788,6 +1854,7 @@ public class DateUtils {
          * @param startFinal start date (inclusive)
          * @param endFinal end date (not inclusive)
          */
+        @Impure
         DateIterator(Calendar startFinal, Calendar endFinal) {
             super();
             this.endFinal = endFinal;
@@ -1800,6 +1867,7 @@ public class DateUtils {
          *
          * @return <code>true</code> if the iterator has yet to reach the end date
          */
+        @Impure
         public boolean hasNext() {
             return spot.before(endFinal);
         }
@@ -1809,6 +1877,7 @@ public class DateUtils {
          *
          * @return Object calendar for the next date
          */
+        @Impure
         public Calendar next() {
             if (spot.equals(endFinal)) {
                 throw new NoSuchElementException();
@@ -1823,6 +1892,7 @@ public class DateUtils {
          * @throws UnsupportedOperationException
          * @see java.util.Iterator#remove()
          */
+        @SideEffectFree
         public void remove() {
             throw new UnsupportedOperationException();
         }

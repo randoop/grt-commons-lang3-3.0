@@ -16,6 +16,9 @@
  */
 package org.apache.commons.lang3;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.lang.reflect.Array;
 import java.util.HashMap;
 import java.util.Map;
@@ -131,6 +134,7 @@ public class ArrayUtils {
      * <p>This constructor is public to permit tools that require a JavaBean instance
      * to operate.</p>
      */
+    @SideEffectFree
     public ArrayUtils() {
       super();
     }
@@ -152,6 +156,7 @@ public class ArrayUtils {
      * @param array  the array to get a toString for, may be {@code null}
      * @return a String representation of the array, '{}' if null array input
      */
+    @Impure
     public static String toString(Object array) {
         return toString(array, "{}");
     }
@@ -168,6 +173,7 @@ public class ArrayUtils {
      * @param stringIfNull  the String to return if the array is {@code null}
      * @return a String representation of the array
      */
+    @Impure
     public static String toString(Object array, String stringIfNull) {
         if (array == null) {
             return stringIfNull;
@@ -183,6 +189,7 @@ public class ArrayUtils {
      * @param array  the array to get a hash code for, {@code null} returns zero
      * @return a hash code for the array
      */
+    @Impure
     public static int hashCode(Object array) {
         return new HashCodeBuilder().append(array).toHashCode();
     }
@@ -197,6 +204,7 @@ public class ArrayUtils {
      * @param array2  the right hand array to compare, may be {@code null}
      * @return {@code true} if the arrays are equal
      */
+    @Impure
     public static boolean isEquals(Object array1, Object array2) {
         return new EqualsBuilder().append(array1, array2).isEquals();
     }
@@ -228,6 +236,7 @@ public class ArrayUtils {
      * @throws IllegalArgumentException  if the array contains elements other
      *  than {@link java.util.Map.Entry} and an Array
      */
+    @Impure
     public static Map<Object, Object> toMap(Object[] array) {
         if (array == null) {
             return null;
@@ -294,6 +303,7 @@ public class ArrayUtils {
      * @return the array, not null unless a null array is passed in
      * @since  3.0
      */
+    @Pure
     public static <T> T[] toArray(final T... items) {
         return items;
     }
@@ -313,6 +323,7 @@ public class ArrayUtils {
      * @param array  the array to shallow clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static <T> T[] clone(T[] array) {
         if (array == null) {
             return null;
@@ -329,6 +340,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static long[] clone(long[] array) {
         if (array == null) {
             return null;
@@ -345,6 +357,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static int[] clone(int[] array) {
         if (array == null) {
             return null;
@@ -361,6 +374,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static short[] clone(short[] array) {
         if (array == null) {
             return null;
@@ -377,6 +391,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static char[] clone(char[] array) {
         if (array == null) {
             return null;
@@ -393,6 +408,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static byte[] clone(byte[] array) {
         if (array == null) {
             return null;
@@ -409,6 +425,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static double[] clone(double[] array) {
         if (array == null) {
             return null;
@@ -425,6 +442,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static float[] clone(float[] array) {
         if (array == null) {
             return null;
@@ -441,6 +459,7 @@ public class ArrayUtils {
      * @param array  the array to clone, may be {@code null}
      * @return the cloned array, {@code null} if {@code null} input
      */
+    @SideEffectFree
     public static boolean[] clone(boolean[] array) {
         if (array == null) {
             return null;
@@ -463,6 +482,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Object[] nullToEmpty(Object[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_OBJECT_ARRAY;
@@ -483,6 +503,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static String[] nullToEmpty(String[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_STRING_ARRAY;
@@ -503,6 +524,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static long[] nullToEmpty(long[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_LONG_ARRAY;
@@ -523,6 +545,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static int[] nullToEmpty(int[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_INT_ARRAY;
@@ -543,6 +566,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static short[] nullToEmpty(short[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_SHORT_ARRAY;
@@ -563,6 +587,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static char[] nullToEmpty(char[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_CHAR_ARRAY;
@@ -583,6 +608,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static byte[] nullToEmpty(byte[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_BYTE_ARRAY;
@@ -603,6 +629,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static double[] nullToEmpty(double[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_DOUBLE_ARRAY;
@@ -623,6 +650,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static float[] nullToEmpty(float[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_FLOAT_ARRAY;
@@ -643,6 +671,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static boolean[] nullToEmpty(boolean[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_BOOLEAN_ARRAY;
@@ -663,6 +692,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Long[] nullToEmpty(Long[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_LONG_OBJECT_ARRAY;
@@ -683,6 +713,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Integer[] nullToEmpty(Integer[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_INTEGER_OBJECT_ARRAY;
@@ -703,6 +734,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Short[] nullToEmpty(Short[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_SHORT_OBJECT_ARRAY;
@@ -723,6 +755,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Character[] nullToEmpty(Character[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_CHARACTER_OBJECT_ARRAY;
@@ -743,6 +776,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Byte[] nullToEmpty(Byte[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_BYTE_OBJECT_ARRAY;
@@ -763,6 +797,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Double[] nullToEmpty(Double[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_DOUBLE_OBJECT_ARRAY;
@@ -783,6 +818,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Float[] nullToEmpty(Float[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_FLOAT_OBJECT_ARRAY;
@@ -803,6 +839,7 @@ public class ArrayUtils {
      * @return the same array, {@code public static} empty array if {@code null} or empty input
      * @since 2.5
      */
+    @Pure
     public static Boolean[] nullToEmpty(Boolean[] array) {
         if (array == null || array.length == 0) {
             return EMPTY_BOOLEAN_OBJECT_ARRAY;
@@ -840,6 +877,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static <T> T[] subarray(T[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -882,6 +920,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static long[] subarray(long[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -921,6 +960,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static int[] subarray(int[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -960,6 +1000,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static short[] subarray(short[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -999,6 +1040,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static char[] subarray(char[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -1038,6 +1080,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static byte[] subarray(byte[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -1077,6 +1120,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static double[] subarray(double[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -1116,6 +1160,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static float[] subarray(float[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -1155,6 +1200,7 @@ public class ArrayUtils {
      *      the start and end indices.
      * @since 2.1
      */
+    @SideEffectFree
     public static boolean[] subarray(boolean[] array, int startIndexInclusive, int endIndexExclusive) {
         if (array == null) {
             return null;
@@ -1188,6 +1234,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(Object[] array1, Object[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1206,6 +1253,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(long[] array1, long[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1224,6 +1272,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(int[] array1, int[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1242,6 +1291,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(short[] array1, short[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1260,6 +1310,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(char[] array1, char[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1278,6 +1329,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(byte[] array1, byte[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1296,6 +1348,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(double[] array1, double[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1314,6 +1367,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(float[] array1, float[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1332,6 +1386,7 @@ public class ArrayUtils {
      * @return {@code true} if length of arrays matches, treating
      *  {@code null} as an empty array
      */
+    @Pure
     public static boolean isSameLength(boolean[] array1, boolean[] array2) {
         if ((array1 == null && array2 != null && array2.length > 0) ||
             (array2 == null && array1 != null && array1.length > 0) ||
@@ -1362,6 +1417,7 @@ public class ArrayUtils {
      * @throws IllegalArgumentException if the object arguement is not an array.
      * @since 2.1
      */
+    @Pure
     public static int getLength(Object array) {
         if (array == null) {
             return 0;
@@ -1378,6 +1434,7 @@ public class ArrayUtils {
      * @return {@code true} if type of arrays matches
      * @throws IllegalArgumentException if either array is {@code null}
      */
+    @Pure
     public static boolean isSameType(Object array1, Object array2) {
         if (array1 == null || array2 == null) {
             throw new IllegalArgumentException("The Array must not be null");
@@ -1396,6 +1453,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(Object[] array) {
         if (array == null) {
             return;
@@ -1419,6 +1477,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(long[] array) {
         if (array == null) {
             return;
@@ -1442,6 +1501,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(int[] array) {
         if (array == null) {
             return;
@@ -1465,6 +1525,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(short[] array) {
         if (array == null) {
             return;
@@ -1488,6 +1549,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(char[] array) {
         if (array == null) {
             return;
@@ -1511,6 +1573,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(byte[] array) {
         if (array == null) {
             return;
@@ -1534,6 +1597,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(double[] array) {
         if (array == null) {
             return;
@@ -1557,6 +1621,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(float[] array) {
         if (array == null) {
             return;
@@ -1580,6 +1645,7 @@ public class ArrayUtils {
      *
      * @param array  the array to reverse, may be {@code null}
      */
+    @Impure
     public static void reverse(boolean[] array) {
         if (array == null) {
             return;
@@ -1611,6 +1677,8 @@ public class ArrayUtils {
      * @return the index of the object within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(Object[] array, Object objectToFind) {
         return indexOf(array, objectToFind, 0);
     }
@@ -1629,6 +1697,7 @@ public class ArrayUtils {
      * @return the index of the object within the array starting at the index,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int indexOf(Object[] array, Object objectToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -1662,6 +1731,8 @@ public class ArrayUtils {
      * @return the last index of the object within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(Object[] array, Object objectToFind) {
         return lastIndexOf(array, objectToFind, Integer.MAX_VALUE);
     }
@@ -1680,6 +1751,7 @@ public class ArrayUtils {
      * @return the last index of the object within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int lastIndexOf(Object[] array, Object objectToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -1714,6 +1786,8 @@ public class ArrayUtils {
      * @param objectToFind  the object to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(Object[] array, Object objectToFind) {
         return indexOf(array, objectToFind) != INDEX_NOT_FOUND;
     }
@@ -1730,6 +1804,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(long[] array, long valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -1748,6 +1824,7 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int indexOf(long[] array, long valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -1773,6 +1850,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(long[] array, long valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -1791,6 +1870,7 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int lastIndexOf(long[] array, long valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -1817,6 +1897,8 @@ public class ArrayUtils {
      * @param valueToFind  the value to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(long[] array, long valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -1833,6 +1915,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(int[] array, int valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -1851,6 +1935,7 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int indexOf(int[] array, int valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -1876,6 +1961,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(int[] array, int valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -1894,6 +1981,7 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int lastIndexOf(int[] array, int valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -1920,6 +2008,8 @@ public class ArrayUtils {
      * @param valueToFind  the value to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(int[] array, int valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -1936,6 +2026,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(short[] array, short valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -1954,6 +2046,7 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int indexOf(short[] array, short valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -1979,6 +2072,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(short[] array, short valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -1997,6 +2092,7 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int lastIndexOf(short[] array, short valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -2023,6 +2119,8 @@ public class ArrayUtils {
      * @param valueToFind  the value to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(short[] array, short valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -2040,6 +2138,8 @@ public class ArrayUtils {
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      * @since 2.1
      */
+    @Pure
+    @Impure
     public static int indexOf(char[] array, char valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -2059,6 +2159,7 @@ public class ArrayUtils {
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      * @since 2.1
      */
+    @Pure
     public static int indexOf(char[] array, char valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -2085,6 +2186,8 @@ public class ArrayUtils {
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      * @since 2.1
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(char[] array, char valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -2104,6 +2207,7 @@ public class ArrayUtils {
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      * @since 2.1
      */
+    @Pure
     public static int lastIndexOf(char[] array, char valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -2131,6 +2235,8 @@ public class ArrayUtils {
      * @return {@code true} if the array contains the object
      * @since 2.1
      */
+    @Pure
+    @Impure
     public static boolean contains(char[] array, char valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -2147,6 +2253,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(byte[] array, byte valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -2165,6 +2273,7 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int indexOf(byte[] array, byte valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -2190,6 +2299,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(byte[] array, byte valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -2208,6 +2319,7 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
     public static int lastIndexOf(byte[] array, byte valueToFind, int startIndex) {
         if (array == null) {
             return INDEX_NOT_FOUND;
@@ -2234,6 +2346,8 @@ public class ArrayUtils {
      * @param valueToFind  the value to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(byte[] array, byte valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -2250,6 +2364,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(double[] array, double valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -2267,6 +2383,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(double[] array, double valueToFind, double tolerance) {
         return indexOf(array, valueToFind, 0, tolerance);
     }
@@ -2285,6 +2403,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(double[] array, double valueToFind, int startIndex) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2317,6 +2437,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(double[] array, double valueToFind, int startIndex, double tolerance) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2344,6 +2466,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(double[] array, double valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -2361,6 +2485,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(double[] array, double valueToFind, double tolerance) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE, tolerance);
     }
@@ -2379,6 +2505,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(double[] array, double valueToFind, int startIndex) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2413,6 +2541,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(double[] array, double valueToFind, int startIndex, double tolerance) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2441,6 +2571,8 @@ public class ArrayUtils {
      * @param valueToFind  the value to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(double[] array, double valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -2458,6 +2590,8 @@ public class ArrayUtils {
      * @param tolerance  the array contains the tolerance of the search
      * @return true if value falling within tolerance is in array
      */
+    @Pure
+    @Impure
     public static boolean contains(double[] array, double valueToFind, double tolerance) {
         return indexOf(array, valueToFind, 0, tolerance) != INDEX_NOT_FOUND;
     }
@@ -2474,6 +2608,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(float[] array, float valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -2492,6 +2628,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(float[] array, float valueToFind, int startIndex) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2517,6 +2655,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(float[] array, float valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -2535,6 +2675,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(float[] array, float valueToFind, int startIndex) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2561,6 +2703,8 @@ public class ArrayUtils {
      * @param valueToFind  the value to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(float[] array, float valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -2577,6 +2721,8 @@ public class ArrayUtils {
      * @return the index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int indexOf(boolean[] array, boolean valueToFind) {
         return indexOf(array, valueToFind, 0);
     }
@@ -2596,6 +2742,8 @@ public class ArrayUtils {
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null}
      *  array input
      */
+    @Pure
+    @Impure
     public static int indexOf(boolean[] array, boolean valueToFind, int startIndex) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2622,6 +2770,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(boolean[] array, boolean valueToFind) {
         return lastIndexOf(array, valueToFind, Integer.MAX_VALUE);
     }
@@ -2640,6 +2790,8 @@ public class ArrayUtils {
      * @return the last index of the value within the array,
      *  {@link #INDEX_NOT_FOUND} ({@code -1}) if not found or {@code null} array input
      */
+    @Pure
+    @Impure
     public static int lastIndexOf(boolean[] array, boolean valueToFind, int startIndex) {
         if (ArrayUtils.isEmpty(array)) {
             return INDEX_NOT_FOUND;
@@ -2666,6 +2818,8 @@ public class ArrayUtils {
      * @param valueToFind  the value to find
      * @return {@code true} if the array contains the object
      */
+    @Pure
+    @Impure
     public static boolean contains(boolean[] array, boolean valueToFind) {
         return indexOf(array, valueToFind) != INDEX_NOT_FOUND;
     }
@@ -2684,6 +2838,7 @@ public class ArrayUtils {
      * @return a {@code char} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static char[] toPrimitive(Character[] array) {
         if (array == null) {
             return null;
@@ -2706,6 +2861,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return a {@code char} array, {@code null} if null array input
      */
+    @Impure
     public static char[] toPrimitive(Character[] array, char valueForNull) {
         if (array == null) {
             return null;
@@ -2728,6 +2884,7 @@ public class ArrayUtils {
      * @param array a {@code char} array
      * @return a {@code Character} array, {@code null} if null array input
      */
+    @Impure
     public static Character[] toObject(char[] array) {
         if (array == null) {
             return null;
@@ -2752,6 +2909,7 @@ public class ArrayUtils {
      * @return a {@code long} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static long[] toPrimitive(Long[] array) {
         if (array == null) {
             return null;
@@ -2774,6 +2932,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return a {@code long} array, {@code null} if null array input
      */
+    @Impure
     public static long[] toPrimitive(Long[] array, long valueForNull) {
         if (array == null) {
             return null;
@@ -2796,6 +2955,7 @@ public class ArrayUtils {
      * @param array  a {@code long} array
      * @return a {@code Long} array, {@code null} if null array input
      */
+    @Impure
     public static Long[] toObject(long[] array) {
         if (array == null) {
             return null;
@@ -2820,6 +2980,7 @@ public class ArrayUtils {
      * @return an {@code int} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static int[] toPrimitive(Integer[] array) {
         if (array == null) {
             return null;
@@ -2842,6 +3003,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return an {@code int} array, {@code null} if null array input
      */
+    @Impure
     public static int[] toPrimitive(Integer[] array, int valueForNull) {
         if (array == null) {
             return null;
@@ -2864,6 +3026,7 @@ public class ArrayUtils {
      * @param array  an {@code int} array
      * @return an {@code Integer} array, {@code null} if null array input
      */
+    @Impure
     public static Integer[] toObject(int[] array) {
         if (array == null) {
             return null;
@@ -2888,6 +3051,7 @@ public class ArrayUtils {
      * @return a {@code byte} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static short[] toPrimitive(Short[] array) {
         if (array == null) {
             return null;
@@ -2910,6 +3074,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return a {@code byte} array, {@code null} if null array input
      */
+    @Impure
     public static short[] toPrimitive(Short[] array, short valueForNull) {
         if (array == null) {
             return null;
@@ -2932,6 +3097,7 @@ public class ArrayUtils {
      * @param array  a {@code short} array
      * @return a {@code Short} array, {@code null} if null array input
      */
+    @Impure
     public static Short[] toObject(short[] array) {
         if (array == null) {
             return null;
@@ -2956,6 +3122,7 @@ public class ArrayUtils {
      * @return a {@code byte} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static byte[] toPrimitive(Byte[] array) {
         if (array == null) {
             return null;
@@ -2978,6 +3145,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return a {@code byte} array, {@code null} if null array input
      */
+    @Impure
     public static byte[] toPrimitive(Byte[] array, byte valueForNull) {
         if (array == null) {
             return null;
@@ -3000,6 +3168,7 @@ public class ArrayUtils {
      * @param array  a {@code byte} array
      * @return a {@code Byte} array, {@code null} if null array input
      */
+    @Impure
     public static Byte[] toObject(byte[] array) {
         if (array == null) {
             return null;
@@ -3024,6 +3193,7 @@ public class ArrayUtils {
      * @return a {@code double} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static double[] toPrimitive(Double[] array) {
         if (array == null) {
             return null;
@@ -3046,6 +3216,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return a {@code double} array, {@code null} if null array input
      */
+    @Impure
     public static double[] toPrimitive(Double[] array, double valueForNull) {
         if (array == null) {
             return null;
@@ -3068,6 +3239,7 @@ public class ArrayUtils {
      * @param array  a {@code double} array
      * @return a {@code Double} array, {@code null} if null array input
      */
+    @Impure
     public static Double[] toObject(double[] array) {
         if (array == null) {
             return null;
@@ -3092,6 +3264,7 @@ public class ArrayUtils {
      * @return a {@code float} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static float[] toPrimitive(Float[] array) {
         if (array == null) {
             return null;
@@ -3114,6 +3287,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return a {@code float} array, {@code null} if null array input
      */
+    @Impure
     public static float[] toPrimitive(Float[] array, float valueForNull) {
         if (array == null) {
             return null;
@@ -3136,6 +3310,7 @@ public class ArrayUtils {
      * @param array  a {@code float} array
      * @return a {@code Float} array, {@code null} if null array input
      */
+    @Impure
     public static Float[] toObject(float[] array) {
         if (array == null) {
             return null;
@@ -3160,6 +3335,7 @@ public class ArrayUtils {
      * @return a {@code boolean} array, {@code null} if null array input
      * @throws NullPointerException if array content is {@code null}
      */
+    @Impure
     public static boolean[] toPrimitive(Boolean[] array) {
         if (array == null) {
             return null;
@@ -3182,6 +3358,7 @@ public class ArrayUtils {
      * @param valueForNull  the value to insert if {@code null} found
      * @return a {@code boolean} array, {@code null} if null array input
      */
+    @Impure
     public static boolean[] toPrimitive(Boolean[] array, boolean valueForNull) {
         if (array == null) {
             return null;
@@ -3204,6 +3381,7 @@ public class ArrayUtils {
      * @param array  a {@code boolean} array
      * @return a {@code Boolean} array, {@code null} if null array input
      */
+    @Impure
     public static Boolean[] toObject(boolean[] array) {
         if (array == null) {
             return null;
@@ -3225,6 +3403,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(Object[] array) {
         return array == null || array.length == 0;
     }
@@ -3236,6 +3415,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(long[] array) {
         return array == null || array.length == 0;
     }
@@ -3247,6 +3427,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(int[] array) {
         return array == null || array.length == 0;
     }
@@ -3258,6 +3439,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(short[] array) {
         return array == null || array.length == 0;
     }
@@ -3269,6 +3451,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(char[] array) {
         return array == null || array.length == 0;
     }
@@ -3280,6 +3463,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(byte[] array) {
         return array == null || array.length == 0;
     }
@@ -3291,6 +3475,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(double[] array) {
         return array == null || array.length == 0;
     }
@@ -3302,6 +3487,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(float[] array) {
         return array == null || array.length == 0;
     }
@@ -3313,6 +3499,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is empty or {@code null}
      * @since 2.1
      */
+    @Pure
     public static boolean isEmpty(boolean[] array) {
         return array == null || array.length == 0;
     }
@@ -3326,6 +3513,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+     @Pure
      public static <T> boolean isNotEmpty(T[] array) {
          return (array != null && array.length != 0);
      }
@@ -3337,6 +3525,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(long[] array) {
         return (array != null && array.length != 0);
     }
@@ -3348,6 +3537,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(int[] array) {
         return (array != null && array.length != 0);
     }
@@ -3359,6 +3549,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(short[] array) {
         return (array != null && array.length != 0);
     }
@@ -3370,6 +3561,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(char[] array) {
         return (array != null && array.length != 0);
     }
@@ -3381,6 +3573,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(byte[] array) {
         return (array != null && array.length != 0);
     }
@@ -3392,6 +3585,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(double[] array) {
         return (array != null && array.length != 0);
     }
@@ -3403,6 +3597,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(float[] array) {
         return (array != null && array.length != 0);
     }
@@ -3414,6 +3609,7 @@ public class ArrayUtils {
      * @return {@code true} if the array is not empty or not {@code null}
      * @since 2.5
      */
+    @Pure
     public static boolean isNotEmpty(boolean[] array) {
         return (array != null && array.length != 0);
     }
@@ -3442,6 +3638,8 @@ public class ArrayUtils {
      * @since 2.1
      * @throws IllegalArgumentException if the array types are incompatible
      */
+    @SideEffectFree
+    @Impure
     public static <T> T[] addAll(T[] array1, T... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3488,6 +3686,8 @@ public class ArrayUtils {
      * @return The new boolean[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static boolean[] addAll(boolean[] array1, boolean... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3517,6 +3717,8 @@ public class ArrayUtils {
      * @return The new char[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static char[] addAll(char[] array1, char... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3546,6 +3748,8 @@ public class ArrayUtils {
      * @return The new byte[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static byte[] addAll(byte[] array1, byte... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3575,6 +3779,8 @@ public class ArrayUtils {
      * @return The new short[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static short[] addAll(short[] array1, short... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3604,6 +3810,8 @@ public class ArrayUtils {
      * @return The new int[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static int[] addAll(int[] array1, int... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3633,6 +3841,8 @@ public class ArrayUtils {
      * @return The new long[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static long[] addAll(long[] array1, long... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3662,6 +3872,8 @@ public class ArrayUtils {
      * @return The new float[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static float[] addAll(float[] array1, float... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3691,6 +3903,8 @@ public class ArrayUtils {
      * @return The new double[] array.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static double[] addAll(double[] array1, double... array2) {
         if (array1 == null) {
             return clone(array2);
@@ -3732,6 +3946,7 @@ public class ArrayUtils {
      * @since 2.1
      * @throws IllegalArgumentException if both arguments are null
      */
+    @Impure
     public static <T> T[] add(T[] array, T element) {
         Class<?> type;
         if (array != null){
@@ -3768,6 +3983,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static boolean[] add(boolean[] array, boolean element) {
         boolean[] newArray = (boolean[])copyArrayGrow1(array, Boolean.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3795,6 +4011,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static byte[] add(byte[] array, byte element) {
         byte[] newArray = (byte[])copyArrayGrow1(array, Byte.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3822,6 +4039,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static char[] add(char[] array, char element) {
         char[] newArray = (char[])copyArrayGrow1(array, Character.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3849,6 +4067,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static double[] add(double[] array, double element) {
         double[] newArray = (double[])copyArrayGrow1(array, Double.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3876,6 +4095,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static float[] add(float[] array, float element) {
         float[] newArray = (float[])copyArrayGrow1(array, Float.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3903,6 +4123,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static int[] add(int[] array, int element) {
         int[] newArray = (int[])copyArrayGrow1(array, Integer.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3930,6 +4151,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static long[] add(long[] array, long element) {
         long[] newArray = (long[])copyArrayGrow1(array, Long.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3957,6 +4179,7 @@ public class ArrayUtils {
      * @return A new array containing the existing elements plus the new element
      * @since 2.1
      */
+    @Impure
     public static short[] add(short[] array, short element) {
         short[] newArray = (short[])copyArrayGrow1(array, Short.TYPE);
         newArray[newArray.length - 1] = element;
@@ -3972,6 +4195,7 @@ public class ArrayUtils {
      * size 1 array of this type.
      * @return A new copy of the array of size 1 greater than the input.
      */
+    @SideEffectFree
     private static Object copyArrayGrow1(Object array, Class<?> newArrayComponentType) {
         if (array != null) {
             int arrayLength = Array.getLength(array);
@@ -4012,6 +4236,7 @@ public class ArrayUtils {
      * (index < 0 || index > array.length).
      * @throws IllegalArgumentException if both array and element are null
      */
+    @Impure
     public static <T> T[] add(T[] array, int index, T element) {
         Class<?> clss = null;
         if (array != null) {
@@ -4053,6 +4278,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static boolean[] add(boolean[] array, int index, boolean element) {
         return (boolean[]) add(array, index, Boolean.valueOf(element), Boolean.TYPE);
     }
@@ -4085,6 +4311,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static char[] add(char[] array, int index, char element) {
         return (char[]) add(array, index, Character.valueOf(element), Character.TYPE);
     }
@@ -4116,6 +4343,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static byte[] add(byte[] array, int index, byte element) {
         return (byte[]) add(array, index, Byte.valueOf(element), Byte.TYPE);
     }
@@ -4147,6 +4375,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static short[] add(short[] array, int index, short element) {
         return (short[]) add(array, index, Short.valueOf(element), Short.TYPE);
     }
@@ -4178,6 +4407,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static int[] add(int[] array, int index, int element) {
         return (int[]) add(array, index, Integer.valueOf(element), Integer.TYPE);
     }
@@ -4209,6 +4439,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static long[] add(long[] array, int index, long element) {
         return (long[]) add(array, index, Long.valueOf(element), Long.TYPE);
     }
@@ -4240,6 +4471,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static float[] add(float[] array, int index, float element) {
         return (float[]) add(array, index, Float.valueOf(element), Float.TYPE);
     }
@@ -4271,6 +4503,7 @@ public class ArrayUtils {
      * @throws IndexOutOfBoundsException if the index is out of range
      * (index < 0 || index > array.length).
      */
+    @Impure
     public static double[] add(double[] array, int index, double element) {
         return (double[]) add(array, index, Double.valueOf(element), Double.TYPE);
     }
@@ -4286,6 +4519,7 @@ public class ArrayUtils {
      * @param clss the type of the element being added
      * @return A new array containing the existing elements and the new element
      */
+    @Impure
     private static Object add(Object array, int index, Object element, Class<?> clss) {
         if (array == null) {
             if (index != 0) {
@@ -4337,6 +4571,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     @SuppressWarnings("unchecked") // remove() always creates an array of the same type as its input
     public static <T> T[] remove(T[] array, int index) {
         return (T[]) remove((Object) array, index);
@@ -4368,6 +4604,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static <T> T[] removeElement(T[] array, Object element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4404,6 +4642,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static boolean[] remove(boolean[] array, int index) {
         return (boolean[]) remove((Object) array, index);
     }
@@ -4433,6 +4673,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static boolean[] removeElement(boolean[] array, boolean element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4469,6 +4711,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static byte[] remove(byte[] array, int index) {
         return (byte[]) remove((Object) array, index);
     }
@@ -4498,6 +4742,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static byte[] removeElement(byte[] array, byte element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4534,6 +4780,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static char[] remove(char[] array, int index) {
         return (char[]) remove((Object) array, index);
     }
@@ -4563,6 +4811,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static char[] removeElement(char[] array, char element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4599,6 +4849,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static double[] remove(double[] array, int index) {
         return (double[]) remove((Object) array, index);
     }
@@ -4628,6 +4880,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static double[] removeElement(double[] array, double element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4664,6 +4918,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static float[] remove(float[] array, int index) {
         return (float[]) remove((Object) array, index);
     }
@@ -4693,6 +4949,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static float[] removeElement(float[] array, float element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4729,6 +4987,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static int[] remove(int[] array, int index) {
         return (int[]) remove((Object) array, index);
     }
@@ -4758,6 +5018,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static int[] removeElement(int[] array, int element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4794,6 +5056,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static long[] remove(long[] array, int index) {
         return (long[]) remove((Object) array, index);
     }
@@ -4823,6 +5087,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static long[] removeElement(long[] array, long element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4859,6 +5125,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static short[] remove(short[] array, int index) {
         return (short[]) remove((Object) array, index);
     }
@@ -4888,6 +5156,8 @@ public class ArrayUtils {
      *         occurrence of the specified element.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     public static short[] removeElement(short[] array, short element) {
         int index = indexOf(array, element);
         if (index == INDEX_NOT_FOUND) {
@@ -4917,6 +5187,8 @@ public class ArrayUtils {
      * (index < 0 || index >= array.length), or if the array is {@code null}.
      * @since 2.1
      */
+    @SideEffectFree
+    @Impure
     private static Object remove(Object array, int index) {
         int length = getLength(array);
         if (index < 0 || index >= length) {
